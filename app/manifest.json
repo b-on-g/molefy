@@ -7,14 +7,26 @@
 	"scope": "./",
 	"start_url": "./",
 	"display": "standalone",
-	"background_color": "#3b2f63",
-	"theme_color": "#3b2f63",
+	"background_color": "#f0fcf4",
+	"theme_color": "#7bc995",
 	"icons": [
 		{
 			"src": "bog/molefy/assets/logo.svg",
 			"type": "image/svg+xml",
 			"sizes": "any",
 			"purpose": "any"
+		},
+		{
+			"src": "bog/molefy/assets/icon-192.png",
+			"type": "image/png",
+			"sizes": "192x192",
+			"purpose": "any maskable"
+		},
+		{
+			"src": "bog/molefy/assets/icon-512.png",
+			"type": "image/png",
+			"sizes": "512x512",
+			"purpose": "any maskable"
 		}
 	]
 }
