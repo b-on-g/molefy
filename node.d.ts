@@ -40124,6 +40124,38 @@ declare namespace $ {
 
 declare namespace $ {
 
+	export class $mol_image extends $mol_view {
+		uri( ): string
+		title( ): string
+		loading( ): string
+		decoding( ): string
+		cors( ): any
+		natural_width( ): number
+		natural_height( ): number
+		load( next?: any ): any
+		dom_name( ): string
+		attr( ): Record<string, any> & ReturnType< $mol_view['attr'] >
+		event( ): Record<string, any>
+		minimal_width( ): number
+		minimal_height( ): number
+	}
+	
+}
+
+//# sourceMappingURL=image.view.tree.d.ts.map
+declare namespace $.$$ {
+    class $mol_image extends $.$mol_image {
+        natural_width(next?: null): number;
+        natural_height(next?: null): number;
+        load(): void;
+    }
+}
+
+declare namespace $ {
+}
+
+declare namespace $ {
+
 	export class $mol_paragraph extends $mol_view {
 		line_height( ): number
 		letter_width( ): number
@@ -40395,15 +40427,22 @@ declare namespace $ {
 declare namespace $ {
 
 	export class $bog_molefy_swipe extends $mol_plugin {
+		dragging( ): boolean
+		drag_px( ): string
 		start( next?: any ): any
 		move( next?: any ): any
 		end( next?: any ): any
 		cancel( next?: any ): any
 		to_left( next?: any ): any
 		to_right( next?: any ): any
+		drag( next?: number ): number
+		attr( ): ({ 
+			'bog_molefy_swipe_dragging': ReturnType< $bog_molefy_swipe['dragging'] >,
+		})  & ReturnType< $mol_plugin['attr'] >
 		style( ): ({ 
 			'touch-action': string,
 			'user-select': string,
+			'--bog_molefy_drag': ReturnType< $bog_molefy_swipe['drag_px'] >,
 		})  & ReturnType< $mol_plugin['style'] >
 		event( ): ({ 
 			pointerdown( next?: ReturnType< $bog_molefy_swipe['start'] > ): ReturnType< $bog_molefy_swipe['start'] >,
@@ -40422,6 +40461,10 @@ declare namespace $.$$ {
             x: number;
             y: number;
         };
+        locked: boolean;
+        drag(next?: number): number;
+        dragging(): boolean;
+        drag_px(): string;
         start(event: PointerEvent): void;
         move(event: PointerEvent): void;
         end(event: PointerEvent): void;
@@ -43344,6 +43387,7 @@ declare namespace $.$$ {
         arc_geometry(id: string): string;
         edge_geometry(id: string): string;
         hollow_geometry(): string;
+        line_near(id: string): boolean;
         line_clear(id: string): boolean;
         line_geometry(id: string): string;
         spot_place(id: string): number[];
@@ -43585,916 +43629,6 @@ declare namespace $ {
 
 //# sourceMappingURL=page.view.tree.d.ts.map
 declare namespace $.$$ {
-}
-
-declare namespace $ {
-    /** Public Giper ID profile of Lord, stored under own key in home Land */
-    function $bog_id_profile_of(this: $, lord: string, auto?: 'auto'): $bog_id_profile | null;
-}
-
-declare namespace $ {
-    const $bog_id_grant_base: Omit<typeof $giper_baza_dict, "prototype"> & {
-        new (...args: any[]): $mol_type_override<$giper_baza_dict, {
-            readonly App: (auto?: any) => $giper_baza_atom_text | null;
-            readonly Scope: (auto?: any) => $giper_baza_atom_text | null;
-            readonly Pointer: (auto?: any) => $giper_baza_atom_text | null;
-            readonly Land: (auto?: any) => $giper_baza_atom_text | null;
-            readonly Lands: (auto?: any) => $giper_baza_list_str | null;
-            readonly Apps: (auto?: any) => $giper_baza_list_str | null;
-        }>;
-        path: string;
-    } & {
-        schema: {
-            [x: string]: typeof $giper_baza_pawn;
-        } & {
-            readonly App: typeof $giper_baza_atom_text;
-            readonly Scope: typeof $giper_baza_atom_text;
-            readonly Pointer: typeof $giper_baza_atom_text;
-            readonly Land: typeof $giper_baza_atom_text;
-            readonly Lands: typeof $giper_baza_list_str;
-            readonly Apps: typeof $giper_baza_list_str;
-        };
-    };
-    export class $bog_id_grant extends $bog_id_grant_base {
-    }
-    const $bog_id_store_base: Omit<typeof $giper_baza_dict, "prototype"> & {
-        new (...args: any[]): $mol_type_override<$giper_baza_dict, {
-            readonly Grants: (auto?: any) => {
-                Value: Value;
-                remote_list(next?: readonly $bog_id_grant[] | undefined): readonly $bog_id_grant[];
-                remote_add(item: $bog_id_grant & $giper_baza_pawn): void;
-                make(config: null | number | $giper_baza_rank_preset | $giper_baza_land): $bog_id_grant;
-                items(next?: readonly $giper_baza_link[] | undefined): readonly $giper_baza_link[];
-                items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
-                splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
-                has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
-                add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                cut(vary: $giper_baza_vary_type): void;
-                move(from: number, to: number): void;
-                wipe(seat: number): void;
-                pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
-                [$mol_dev_format_head](): any[];
-                land(): $giper_baza_land;
-                head(): $giper_baza_link;
-                land_link(): $giper_baza_link;
-                link(): $giper_baza_link;
-                toJSON(): string;
-                cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
-                pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
-                units(): $giper_baza_unit_sand[];
-                units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
-                meta(next?: $giper_baza_link): $giper_baza_link | null;
-                meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
-                filled(): boolean;
-                can_change(): boolean;
-                last_change(): $mol_time_moment | null;
-                authors(): $giper_baza_auth_pass[];
-                get $(): $;
-                set $(next: $);
-                destructor(): void;
-                toString(): string;
-                [Symbol.toStringTag]: string;
-                [$mol_ambient_ref]: $;
-                [Symbol.dispose](): void;
-            } | null;
-        }>;
-        path: string;
-    } & {
-        schema: {
-            [x: string]: typeof $giper_baza_pawn;
-        } & {
-            readonly Grants: {
-                new (): {
-                    Value: () => typeof $bog_id_grant;
-                    remote_list(next?: readonly $bog_id_grant[] | undefined): readonly $bog_id_grant[];
-                    remote_add(item: $bog_id_grant & $giper_baza_pawn): void;
-                    make(config: null | number | $giper_baza_rank_preset | $giper_baza_land): $bog_id_grant;
-                    items(next?: readonly $giper_baza_link[] | undefined): readonly $giper_baza_link[];
-                    items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
-                    splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                    find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
-                    has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
-                    add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                    cut(vary: $giper_baza_vary_type): void;
-                    move(from: number, to: number): void;
-                    wipe(seat: number): void;
-                    pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
-                    [$mol_dev_format_head](): any[];
-                    land(): $giper_baza_land;
-                    head(): $giper_baza_link;
-                    land_link(): $giper_baza_link;
-                    link(): $giper_baza_link;
-                    toJSON(): string;
-                    cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
-                    pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
-                    units(): $giper_baza_unit_sand[];
-                    units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
-                    meta(next?: $giper_baza_link): $giper_baza_link | null;
-                    meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
-                    filled(): boolean;
-                    can_change(): boolean;
-                    last_change(): $mol_time_moment | null;
-                    authors(): $giper_baza_auth_pass[];
-                    get $(): $;
-                    set $(next: $);
-                    destructor(): void;
-                    toString(): string;
-                    [Symbol.toStringTag]: string;
-                    [$mol_ambient_ref]: $;
-                    [Symbol.dispose](): void;
-                };
-                toString(): any;
-                to<const Value extends unknown>(Value: Value): {
-                    new (): {
-                        Value: Value;
-                        remote_list(next?: readonly $mol_type_result<$mol_type_result<Value>>[] | undefined): readonly $mol_type_result<$mol_type_result<Value>>[];
-                        remote_add(item: $mol_type_result<$mol_type_result<Value>> & $giper_baza_pawn): void;
-                        make(config: null | number | $giper_baza_rank_preset | $giper_baza_land): $mol_type_result<$mol_type_result<Value>>;
-                        items(next?: readonly $giper_baza_link[] | undefined): readonly $giper_baza_link[];
-                        items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
-                        splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                        find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
-                        has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
-                        add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                        cut(vary: $giper_baza_vary_type): void;
-                        move(from: number, to: number): void;
-                        wipe(seat: number): void;
-                        pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
-                        [$mol_dev_format_head](): any[];
-                        land(): $giper_baza_land;
-                        head(): $giper_baza_link;
-                        land_link(): $giper_baza_link;
-                        link(): $giper_baza_link;
-                        toJSON(): string;
-                        cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
-                        pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
-                        units(): $giper_baza_unit_sand[];
-                        units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
-                        meta(next?: $giper_baza_link): $giper_baza_link | null;
-                        meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
-                        filled(): boolean;
-                        can_change(): boolean;
-                        last_change(): $mol_time_moment | null;
-                        authors(): $giper_baza_auth_pass[];
-                        get $(): $;
-                        set $(next: $);
-                        destructor(): void;
-                        toString(): string;
-                        [Symbol.toStringTag]: string;
-                        [$mol_ambient_ref]: $;
-                        [Symbol.dispose](): void;
-                    };
-                    toString(): any;
-                    to<const Value extends unknown>(Value: Value): /*elided*/ any;
-                    Item: {
-                        new (value?: any): {
-                            constructor: Function;
-                            toString(): string;
-                            toLocaleString(): string;
-                            valueOf(): Object;
-                            hasOwnProperty(v: PropertyKey): boolean;
-                            isPrototypeOf(v: Object): boolean;
-                            propertyIsEnumerable(v: PropertyKey): boolean;
-                        };
-                        Class: typeof $giper_baza_link;
-                        toString(): string;
-                        guard<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): Value_1 & This["default"];
-                        cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
-                        default: $giper_baza_link;
-                        check<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
-                        [Symbol.toStringTag]: string;
-                        [$mol_key_handle](): string;
-                        [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_3>(this: This, value: Value_3): value is Value_3 & This["default"];
-                        getPrototypeOf(o: any): any;
-                        getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
-                        getOwnPropertyNames(o: any): string[];
-                        create(o: object | null): any;
-                        create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
-                        defineProperty<T>(o: T, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T;
-                        defineProperties<T>(o: T, properties: PropertyDescriptorMap & ThisType<any>): T;
-                        seal<T>(o: T): T;
-                        freeze<T extends Function>(f: T): T;
-                        freeze<T extends {
-                            [idx: string]: U | null | undefined | object;
-                        }, U extends string | bigint | number | boolean | symbol>(o: T): Readonly<T>;
-                        freeze<T>(o: T): Readonly<T>;
-                        preventExtensions<T>(o: T): T;
-                        isSealed(o: any): boolean;
-                        isFrozen(o: any): boolean;
-                        isExtensible(o: any): boolean;
-                        keys(o: object): string[];
-                        keys(o: {}): string[];
-                        assign<T extends {}, U_1>(target: T, source: U_1): T & U_1;
-                        assign<T extends {}, U_2, V>(target: T, source1: U_2, source2: V): T & U_2 & V;
-                        assign<T extends {}, U_3, V_1, W>(target: T, source1: U_3, source2: V_1, source3: W): T & U_3 & V_1 & W;
-                        assign(target: object, ...sources: any[]): any;
-                        getOwnPropertySymbols(o: any): symbol[];
-                        is(value1: any, value2: any): boolean;
-                        setPrototypeOf(o: any, proto: object | null): any;
-                        values<T>(o: {
-                            [s: string]: T;
-                        } | ArrayLike<T>): T[];
-                        values(o: {}): any[];
-                        entries<T>(o: {
-                            [s: string]: T;
-                        } | ArrayLike<T>): [string, T][];
-                        entries(o: {}): [string, any][];
-                        getOwnPropertyDescriptors<T>(o: T): { [P in keyof T]: TypedPropertyDescriptor<T[P]>; } & {
-                            [x: string]: PropertyDescriptor;
-                        };
-                        fromEntries<T = any>(entries: Iterable<readonly [PropertyKey, T]>): {
-                            [k: string]: T;
-                        };
-                        fromEntries(entries: Iterable<readonly any[]>): any;
-                        hasOwn(o: object, v: PropertyKey): boolean;
-                        groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
-                    };
-                    tag: keyof typeof $giper_baza_unit_sand_tag;
-                    of<Init extends new (...args: any[]) => any>(init: Init): {
-                        new (): {
-                            items(next?: readonly (Init extends typeof $mol_schema_any ? Init : {
-                                new (value?: any): {
-                                    constructor: Function;
-                                    toString(): string;
-                                    toLocaleString(): string;
-                                    valueOf(): Object;
-                                    hasOwnProperty(v: PropertyKey): boolean;
-                                    isPrototypeOf(v: Object): boolean;
-                                    propertyIsEnumerable(v: PropertyKey): boolean;
-                                };
-                                Class: Init;
-                                toString(): string;
-                                guard<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): Value_1 & This["default"];
-                                cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
-                                default: InstanceType<Init>;
-                                check<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
-                                [Symbol.toStringTag]: string;
-                                [$mol_key_handle](): string;
-                                [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_3>(this: This, value: Value_3): value is Value_3 & This["default"];
-                                getPrototypeOf(o: any): any;
-                                getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
-                                getOwnPropertyNames(o: any): string[];
-                                create(o: object | null): any;
-                                create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
-                                defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
-                                defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
-                                seal<T_1>(o: T_1): T_1;
-                                freeze<T_1 extends Function>(f: T_1): T_1;
-                                freeze<T_1 extends {
-                                    [idx: string]: U | null | undefined | object;
-                                }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
-                                freeze<T_1>(o: T_1): Readonly<T_1>;
-                                preventExtensions<T_1>(o: T_1): T_1;
-                                isSealed(o: any): boolean;
-                                isFrozen(o: any): boolean;
-                                isExtensible(o: any): boolean;
-                                keys(o: object): string[];
-                                keys(o: {}): string[];
-                                assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
-                                assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
-                                assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
-                                assign(target: object, ...sources: any[]): any;
-                                getOwnPropertySymbols(o: any): symbol[];
-                                is(value1: any, value2: any): boolean;
-                                setPrototypeOf(o: any, proto: object | null): any;
-                                values<T_1>(o: {
-                                    [s: string]: T_1;
-                                } | ArrayLike<T_1>): T_1[];
-                                values(o: {}): any[];
-                                entries<T_1>(o: {
-                                    [s: string]: T_1;
-                                } | ArrayLike<T_1>): [string, T_1][];
-                                entries(o: {}): [string, any][];
-                                getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
-                                    [x: string]: PropertyDescriptor;
-                                };
-                                fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
-                                    [k: string]: T_1;
-                                };
-                                fromEntries(entries: Iterable<readonly any[]>): any;
-                                hasOwn(o: object, v: PropertyKey): boolean;
-                                groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
-                            })["default"][]): readonly (Init extends typeof $mol_schema_any ? Init : {
-                                new (value?: any): {
-                                    constructor: Function;
-                                    toString(): string;
-                                    toLocaleString(): string;
-                                    valueOf(): Object;
-                                    hasOwnProperty(v: PropertyKey): boolean;
-                                    isPrototypeOf(v: Object): boolean;
-                                    propertyIsEnumerable(v: PropertyKey): boolean;
-                                };
-                                Class: Init;
-                                toString(): string;
-                                guard<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): Value_1 & This["default"];
-                                cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
-                                default: InstanceType<Init>;
-                                check<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
-                                [Symbol.toStringTag]: string;
-                                [$mol_key_handle](): string;
-                                [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_3>(this: This, value: Value_3): value is Value_3 & This["default"];
-                                getPrototypeOf(o: any): any;
-                                getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
-                                getOwnPropertyNames(o: any): string[];
-                                create(o: object | null): any;
-                                create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
-                                defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
-                                defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
-                                seal<T_1>(o: T_1): T_1;
-                                freeze<T_1 extends Function>(f: T_1): T_1;
-                                freeze<T_1 extends {
-                                    [idx: string]: U | null | undefined | object;
-                                }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
-                                freeze<T_1>(o: T_1): Readonly<T_1>;
-                                preventExtensions<T_1>(o: T_1): T_1;
-                                isSealed(o: any): boolean;
-                                isFrozen(o: any): boolean;
-                                isExtensible(o: any): boolean;
-                                keys(o: object): string[];
-                                keys(o: {}): string[];
-                                assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
-                                assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
-                                assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
-                                assign(target: object, ...sources: any[]): any;
-                                getOwnPropertySymbols(o: any): symbol[];
-                                is(value1: any, value2: any): boolean;
-                                setPrototypeOf(o: any, proto: object | null): any;
-                                values<T_1>(o: {
-                                    [s: string]: T_1;
-                                } | ArrayLike<T_1>): T_1[];
-                                values(o: {}): any[];
-                                entries<T_1>(o: {
-                                    [s: string]: T_1;
-                                } | ArrayLike<T_1>): [string, T_1][];
-                                entries(o: {}): [string, any][];
-                                getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
-                                    [x: string]: PropertyDescriptor;
-                                };
-                                fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
-                                    [k: string]: T_1;
-                                };
-                                fromEntries(entries: Iterable<readonly any[]>): any;
-                                hasOwn(o: object, v: PropertyKey): boolean;
-                                groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
-                            })["default"][];
-                            items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
-                            splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                            find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
-                            has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
-                            add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                            cut(vary: $giper_baza_vary_type): void;
-                            move(from: number, to: number): void;
-                            wipe(seat: number): void;
-                            pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
-                            [$mol_dev_format_head](): any[];
-                            land(): $giper_baza_land;
-                            head(): $giper_baza_link;
-                            land_link(): $giper_baza_link;
-                            link(): $giper_baza_link;
-                            toJSON(): string;
-                            cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
-                            pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
-                            units(): $giper_baza_unit_sand[];
-                            units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
-                            meta(next?: $giper_baza_link): $giper_baza_link | null;
-                            meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
-                            filled(): boolean;
-                            can_change(): boolean;
-                            last_change(): $mol_time_moment | null;
-                            authors(): $giper_baza_auth_pass[];
-                            get $(): $;
-                            set $(next: $);
-                            destructor(): void;
-                            toString(): string;
-                            [Symbol.toStringTag]: string;
-                            [$mol_ambient_ref]: $;
-                            [Symbol.dispose](): void;
-                        };
-                        Item: Init extends typeof $mol_schema_any ? Init : {
-                            new (value?: any): {
-                                constructor: Function;
-                                toString(): string;
-                                toLocaleString(): string;
-                                valueOf(): Object;
-                                hasOwnProperty(v: PropertyKey): boolean;
-                                isPrototypeOf(v: Object): boolean;
-                                propertyIsEnumerable(v: PropertyKey): boolean;
-                            };
-                            Class: Init;
-                            toString(): string;
-                            guard<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): Value_1 & This["default"];
-                            cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
-                            default: InstanceType<Init>;
-                            check<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
-                            [Symbol.toStringTag]: string;
-                            [$mol_key_handle](): string;
-                            [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_3>(this: This, value: Value_3): value is Value_3 & This["default"];
-                            getPrototypeOf(o: any): any;
-                            getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
-                            getOwnPropertyNames(o: any): string[];
-                            create(o: object | null): any;
-                            create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
-                            defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
-                            defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
-                            seal<T_1>(o: T_1): T_1;
-                            freeze<T_1 extends Function>(f: T_1): T_1;
-                            freeze<T_1 extends {
-                                [idx: string]: U | null | undefined | object;
-                            }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
-                            freeze<T_1>(o: T_1): Readonly<T_1>;
-                            preventExtensions<T_1>(o: T_1): T_1;
-                            isSealed(o: any): boolean;
-                            isFrozen(o: any): boolean;
-                            isExtensible(o: any): boolean;
-                            keys(o: object): string[];
-                            keys(o: {}): string[];
-                            assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
-                            assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
-                            assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
-                            assign(target: object, ...sources: any[]): any;
-                            getOwnPropertySymbols(o: any): symbol[];
-                            is(value1: any, value2: any): boolean;
-                            setPrototypeOf(o: any, proto: object | null): any;
-                            values<T_1>(o: {
-                                [s: string]: T_1;
-                            } | ArrayLike<T_1>): T_1[];
-                            values(o: {}): any[];
-                            entries<T_1>(o: {
-                                [s: string]: T_1;
-                            } | ArrayLike<T_1>): [string, T_1][];
-                            entries(o: {}): [string, any][];
-                            getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
-                                [x: string]: PropertyDescriptor;
-                            };
-                            fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
-                                [k: string]: T_1;
-                            };
-                            fromEntries(entries: Iterable<readonly any[]>): any;
-                            hasOwn(o: object, v: PropertyKey): boolean;
-                            groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
-                        };
-                        toString(): any;
-                        tag: keyof typeof $giper_baza_unit_sand_tag;
-                        of<Init extends new (...args: any[]) => any>(init: Init): /*elided*/ any;
-                        meta: null | $giper_baza_link;
-                        make<This extends typeof $mol_object>(this: This, config: Partial<InstanceType<This>>): InstanceType<This>;
-                        $: $;
-                        create<Instance>(this: new (init?: (instance: any) => void) => Instance, init?: (instance: $mol_type_writable<Instance>) => void): Instance;
-                        toJSON(): any;
-                        destructor(): void;
-                        [Symbol.toPrimitive](): any;
-                        [$mol_key_handle](): any;
-                    };
-                    meta: null | $giper_baza_link;
-                    make<This extends typeof $mol_object>(this: This, config: Partial<InstanceType<This>>): InstanceType<This>;
-                    $: $;
-                    create<Instance>(this: new (init?: (instance: any) => void) => Instance, init?: (instance: $mol_type_writable<Instance>) => void): Instance;
-                    toJSON(): any;
-                    destructor(): void;
-                    [Symbol.toPrimitive](): any;
-                    [$mol_key_handle](): any;
-                };
-                Item: {
-                    new (value?: any): {
-                        constructor: Function;
-                        toString(): string;
-                        toLocaleString(): string;
-                        valueOf(): Object;
-                        hasOwnProperty(v: PropertyKey): boolean;
-                        isPrototypeOf(v: Object): boolean;
-                        propertyIsEnumerable(v: PropertyKey): boolean;
-                    };
-                    Class: typeof $giper_baza_link;
-                    toString(): string;
-                    guard<This extends typeof $mol_schema_any, Value>(this: This, value: Value): Value & This["default"];
-                    cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
-                    default: $giper_baza_link;
-                    check<This extends typeof $mol_schema_any, Value>(this: This, value: Value): value is Value & This["default"];
-                    [Symbol.toStringTag]: string;
-                    [$mol_key_handle](): string;
-                    [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value>(this: This, value: Value): value is Value & This["default"];
-                    getPrototypeOf(o: any): any;
-                    getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
-                    getOwnPropertyNames(o: any): string[];
-                    create(o: object | null): any;
-                    create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
-                    defineProperty<T>(o: T, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T;
-                    defineProperties<T>(o: T, properties: PropertyDescriptorMap & ThisType<any>): T;
-                    seal<T>(o: T): T;
-                    freeze<T extends Function>(f: T): T;
-                    freeze<T extends {
-                        [idx: string]: U | null | undefined | object;
-                    }, U extends string | bigint | number | boolean | symbol>(o: T): Readonly<T>;
-                    freeze<T>(o: T): Readonly<T>;
-                    preventExtensions<T>(o: T): T;
-                    isSealed(o: any): boolean;
-                    isFrozen(o: any): boolean;
-                    isExtensible(o: any): boolean;
-                    keys(o: object): string[];
-                    keys(o: {}): string[];
-                    assign<T extends {}, U>(target: T, source: U): T & U;
-                    assign<T extends {}, U, V>(target: T, source1: U, source2: V): T & U & V;
-                    assign<T extends {}, U, V, W>(target: T, source1: U, source2: V, source3: W): T & U & V & W;
-                    assign(target: object, ...sources: any[]): any;
-                    getOwnPropertySymbols(o: any): symbol[];
-                    is(value1: any, value2: any): boolean;
-                    setPrototypeOf(o: any, proto: object | null): any;
-                    values<T>(o: {
-                        [s: string]: T;
-                    } | ArrayLike<T>): T[];
-                    values(o: {}): any[];
-                    entries<T>(o: {
-                        [s: string]: T;
-                    } | ArrayLike<T>): [string, T][];
-                    entries(o: {}): [string, any][];
-                    getOwnPropertyDescriptors<T>(o: T): { [P in keyof T]: TypedPropertyDescriptor<T[P]>; } & {
-                        [x: string]: PropertyDescriptor;
-                    };
-                    fromEntries<T = any>(entries: Iterable<readonly [PropertyKey, T]>): {
-                        [k: string]: T;
-                    };
-                    fromEntries(entries: Iterable<readonly any[]>): any;
-                    hasOwn(o: object, v: PropertyKey): boolean;
-                    groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
-                };
-                tag: keyof typeof $giper_baza_unit_sand_tag;
-                of<Init extends new (...args: any[]) => any>(init: Init): {
-                    new (): {
-                        items(next?: readonly (Init extends typeof $mol_schema_any ? Init : {
-                            new (value?: any): {
-                                constructor: Function;
-                                toString(): string;
-                                toLocaleString(): string;
-                                valueOf(): Object;
-                                hasOwnProperty(v: PropertyKey): boolean;
-                                isPrototypeOf(v: Object): boolean;
-                                propertyIsEnumerable(v: PropertyKey): boolean;
-                            };
-                            Class: Init;
-                            toString(): string;
-                            guard<This extends typeof $mol_schema_any, Value>(this: This, value: Value): Value & This["default"];
-                            cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
-                            default: InstanceType<Init>;
-                            check<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): value is Value_1 & This["default"];
-                            [Symbol.toStringTag]: string;
-                            [$mol_key_handle](): string;
-                            [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
-                            getPrototypeOf(o: any): any;
-                            getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
-                            getOwnPropertyNames(o: any): string[];
-                            create(o: object | null): any;
-                            create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
-                            defineProperty<T>(o: T, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T;
-                            defineProperties<T>(o: T, properties: PropertyDescriptorMap & ThisType<any>): T;
-                            seal<T>(o: T): T;
-                            freeze<T extends Function>(f: T): T;
-                            freeze<T extends {
-                                [idx: string]: U | null | undefined | object;
-                            }, U extends string | bigint | number | boolean | symbol>(o: T): Readonly<T>;
-                            freeze<T>(o: T): Readonly<T>;
-                            preventExtensions<T>(o: T): T;
-                            isSealed(o: any): boolean;
-                            isFrozen(o: any): boolean;
-                            isExtensible(o: any): boolean;
-                            keys(o: object): string[];
-                            keys(o: {}): string[];
-                            assign<T extends {}, U_1>(target: T, source: U_1): T & U_1;
-                            assign<T extends {}, U_2, V>(target: T, source1: U_2, source2: V): T & U_2 & V;
-                            assign<T extends {}, U_3, V_1, W>(target: T, source1: U_3, source2: V_1, source3: W): T & U_3 & V_1 & W;
-                            assign(target: object, ...sources: any[]): any;
-                            getOwnPropertySymbols(o: any): symbol[];
-                            is(value1: any, value2: any): boolean;
-                            setPrototypeOf(o: any, proto: object | null): any;
-                            values<T>(o: {
-                                [s: string]: T;
-                            } | ArrayLike<T>): T[];
-                            values(o: {}): any[];
-                            entries<T>(o: {
-                                [s: string]: T;
-                            } | ArrayLike<T>): [string, T][];
-                            entries(o: {}): [string, any][];
-                            getOwnPropertyDescriptors<T>(o: T): { [P in keyof T]: TypedPropertyDescriptor<T[P]>; } & {
-                                [x: string]: PropertyDescriptor;
-                            };
-                            fromEntries<T = any>(entries: Iterable<readonly [PropertyKey, T]>): {
-                                [k: string]: T;
-                            };
-                            fromEntries(entries: Iterable<readonly any[]>): any;
-                            hasOwn(o: object, v: PropertyKey): boolean;
-                            groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
-                        })["default"][]): readonly (Init extends typeof $mol_schema_any ? Init : {
-                            new (value?: any): {
-                                constructor: Function;
-                                toString(): string;
-                                toLocaleString(): string;
-                                valueOf(): Object;
-                                hasOwnProperty(v: PropertyKey): boolean;
-                                isPrototypeOf(v: Object): boolean;
-                                propertyIsEnumerable(v: PropertyKey): boolean;
-                            };
-                            Class: Init;
-                            toString(): string;
-                            guard<This extends typeof $mol_schema_any, Value>(this: This, value: Value): Value & This["default"];
-                            cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
-                            default: InstanceType<Init>;
-                            check<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): value is Value_1 & This["default"];
-                            [Symbol.toStringTag]: string;
-                            [$mol_key_handle](): string;
-                            [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
-                            getPrototypeOf(o: any): any;
-                            getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
-                            getOwnPropertyNames(o: any): string[];
-                            create(o: object | null): any;
-                            create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
-                            defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
-                            defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
-                            seal<T_1>(o: T_1): T_1;
-                            freeze<T_1 extends Function>(f: T_1): T_1;
-                            freeze<T_1 extends {
-                                [idx: string]: U | null | undefined | object;
-                            }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
-                            freeze<T_1>(o: T_1): Readonly<T_1>;
-                            preventExtensions<T_1>(o: T_1): T_1;
-                            isSealed(o: any): boolean;
-                            isFrozen(o: any): boolean;
-                            isExtensible(o: any): boolean;
-                            keys(o: object): string[];
-                            keys(o: {}): string[];
-                            assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
-                            assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
-                            assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
-                            assign(target: object, ...sources: any[]): any;
-                            getOwnPropertySymbols(o: any): symbol[];
-                            is(value1: any, value2: any): boolean;
-                            setPrototypeOf(o: any, proto: object | null): any;
-                            values<T_1>(o: {
-                                [s: string]: T_1;
-                            } | ArrayLike<T_1>): T_1[];
-                            values(o: {}): any[];
-                            entries<T_1>(o: {
-                                [s: string]: T_1;
-                            } | ArrayLike<T_1>): [string, T_1][];
-                            entries(o: {}): [string, any][];
-                            getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
-                                [x: string]: PropertyDescriptor;
-                            };
-                            fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
-                                [k: string]: T_1;
-                            };
-                            fromEntries(entries: Iterable<readonly any[]>): any;
-                            hasOwn(o: object, v: PropertyKey): boolean;
-                            groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
-                        })["default"][];
-                        items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
-                        splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                        find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
-                        has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
-                        add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
-                        cut(vary: $giper_baza_vary_type): void;
-                        move(from: number, to: number): void;
-                        wipe(seat: number): void;
-                        pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
-                        [$mol_dev_format_head](): any[];
-                        land(): $giper_baza_land;
-                        head(): $giper_baza_link;
-                        land_link(): $giper_baza_link;
-                        link(): $giper_baza_link;
-                        toJSON(): string;
-                        cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
-                        pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
-                        units(): $giper_baza_unit_sand[];
-                        units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
-                        meta(next?: $giper_baza_link): $giper_baza_link | null;
-                        meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
-                        filled(): boolean;
-                        can_change(): boolean;
-                        last_change(): $mol_time_moment | null;
-                        authors(): $giper_baza_auth_pass[];
-                        get $(): $;
-                        set $(next: $);
-                        destructor(): void;
-                        toString(): string;
-                        [Symbol.toStringTag]: string;
-                        [$mol_ambient_ref]: $;
-                        [Symbol.dispose](): void;
-                    };
-                    Item: Init extends typeof $mol_schema_any ? Init : {
-                        new (value?: any): {
-                            constructor: Function;
-                            toString(): string;
-                            toLocaleString(): string;
-                            valueOf(): Object;
-                            hasOwnProperty(v: PropertyKey): boolean;
-                            isPrototypeOf(v: Object): boolean;
-                            propertyIsEnumerable(v: PropertyKey): boolean;
-                        };
-                        Class: Init;
-                        toString(): string;
-                        guard<This extends typeof $mol_schema_any, Value>(this: This, value: Value): Value & This["default"];
-                        cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
-                        default: InstanceType<Init>;
-                        check<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): value is Value_1 & This["default"];
-                        [Symbol.toStringTag]: string;
-                        [$mol_key_handle](): string;
-                        [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
-                        getPrototypeOf(o: any): any;
-                        getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
-                        getOwnPropertyNames(o: any): string[];
-                        create(o: object | null): any;
-                        create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
-                        defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
-                        defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
-                        seal<T_1>(o: T_1): T_1;
-                        freeze<T_1 extends Function>(f: T_1): T_1;
-                        freeze<T_1 extends {
-                            [idx: string]: U | null | undefined | object;
-                        }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
-                        freeze<T_1>(o: T_1): Readonly<T_1>;
-                        preventExtensions<T_1>(o: T_1): T_1;
-                        isSealed(o: any): boolean;
-                        isFrozen(o: any): boolean;
-                        isExtensible(o: any): boolean;
-                        keys(o: object): string[];
-                        keys(o: {}): string[];
-                        assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
-                        assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
-                        assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
-                        assign(target: object, ...sources: any[]): any;
-                        getOwnPropertySymbols(o: any): symbol[];
-                        is(value1: any, value2: any): boolean;
-                        setPrototypeOf(o: any, proto: object | null): any;
-                        values<T_1>(o: {
-                            [s: string]: T_1;
-                        } | ArrayLike<T_1>): T_1[];
-                        values(o: {}): any[];
-                        entries<T_1>(o: {
-                            [s: string]: T_1;
-                        } | ArrayLike<T_1>): [string, T_1][];
-                        entries(o: {}): [string, any][];
-                        getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
-                            [x: string]: PropertyDescriptor;
-                        };
-                        fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
-                            [k: string]: T_1;
-                        };
-                        fromEntries(entries: Iterable<readonly any[]>): any;
-                        hasOwn(o: object, v: PropertyKey): boolean;
-                        groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
-                    };
-                    toString(): any;
-                    tag: keyof typeof $giper_baza_unit_sand_tag;
-                    of<Init extends new (...args: any[]) => any>(init: Init): /*elided*/ any;
-                    meta: null | $giper_baza_link;
-                    make<This extends typeof $mol_object>(this: This, config: Partial<InstanceType<This>>): InstanceType<This>;
-                    $: $;
-                    create<Instance>(this: new (init?: (instance: any) => void) => Instance, init?: (instance: $mol_type_writable<Instance>) => void): Instance;
-                    toJSON(): any;
-                    destructor(): void;
-                    [Symbol.toPrimitive](): any;
-                    [$mol_key_handle](): any;
-                };
-                meta: null | $giper_baza_link;
-                make<This extends typeof $mol_object>(this: This, config: Partial<InstanceType<This>>): InstanceType<This>;
-                $: $;
-                create<Instance>(this: new (init?: (instance: any) => void) => Instance, init?: (instance: $mol_type_writable<Instance>) => void): Instance;
-                toJSON(): any;
-                destructor(): void;
-                [Symbol.toPrimitive](): any;
-                [$mol_key_handle](): any;
-            };
-        };
-    };
-    export class $bog_id_store extends $bog_id_store_base {
-    }
-    const $bog_id_profile_base: Omit<typeof $giper_baza_dict, "prototype"> & {
-        new (...args: any[]): $mol_type_override<$giper_baza_dict, {
-            readonly Name: (auto?: any) => $giper_baza_atom_text | null;
-            readonly Vault: (auto?: any) => $giper_baza_atom_text | null;
-            readonly Stores: (auto?: any) => $giper_baza_list_str | null;
-        }>;
-        path: string;
-    } & {
-        schema: {
-            [x: string]: typeof $giper_baza_pawn;
-        } & {
-            readonly Name: typeof $giper_baza_atom_text;
-            readonly Vault: typeof $giper_baza_atom_text;
-            readonly Stores: typeof $giper_baza_list_str;
-        };
-    };
-    export class $bog_id_profile extends $bog_id_profile_base {
-    }
-    export {};
-}
-
-declare namespace $ {
-    type $bog_id_login_grant = {
-        lord: string;
-        name: string;
-        pointer: string;
-    };
-    /** Opens Giper ID popup, sends app Pass and resolves with Pointer to granted Land */
-    function $bog_id_login(provider: string, pass: string, scope: string): Promise<$bog_id_login_grant>;
-}
-
-declare namespace $ {
-
-	type $mol_paragraph__title_bog_molefy_login_1 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_paragraph['title'] >
-	>
-	type $mol_button_major__title_bog_molefy_login_2 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_major['title'] >
-	>
-	type $mol_button_major__click_bog_molefy_login_3 = $mol_type_enforce<
-		ReturnType< $bog_molefy_login['id_enter'] >
-		,
-		ReturnType< $mol_button_major['click'] >
-	>
-	type $mol_button_minor__title_bog_molefy_login_4 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['title'] >
-	>
-	type $mol_button_minor__click_bog_molefy_login_5 = $mol_type_enforce<
-		ReturnType< $bog_molefy_login['key_make'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_paragraph__title_bog_molefy_login_6 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_paragraph['title'] >
-	>
-	type $mol_string__hint_bog_molefy_login_7 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_string['hint'] >
-	>
-	type $mol_string__value_bog_molefy_login_8 = $mol_type_enforce<
-		ReturnType< $bog_molefy_login['key'] >
-		,
-		ReturnType< $mol_string['value'] >
-	>
-	type $mol_string__submit_bog_molefy_login_9 = $mol_type_enforce<
-		ReturnType< $bog_molefy_login['key_enter'] >
-		,
-		ReturnType< $mol_string['submit'] >
-	>
-	type $mol_button_minor__title_bog_molefy_login_10 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['title'] >
-	>
-	type $mol_button_minor__click_bog_molefy_login_11 = $mol_type_enforce<
-		ReturnType< $bog_molefy_login['key_enter'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_paragraph__title_bog_molefy_login_12 = $mol_type_enforce<
-		ReturnType< $bog_molefy_login['status'] >
-		,
-		ReturnType< $mol_paragraph['title'] >
-	>
-	type $mol_list__rows_bog_molefy_login_13 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_list['rows'] >
-	>
-	export class $bog_molefy_login extends $mol_page {
-		Intro( ): $mol_paragraph
-		id_enter( next?: any ): any
-		Id( ): $mol_button_major
-		key_make( next?: any ): any
-		Make( ): $mol_button_minor
-		Key_label( ): $mol_paragraph
-		key( next?: string ): string
-		key_enter( next?: any ): any
-		Key( ): $mol_string
-		Key_enter( ): $mol_button_minor
-		Status( ): $mol_paragraph
-		List( ): $mol_list
-		title( ): string
-		grant( next?: any ): any
-		own( next?: any ): any
-		status( next?: string ): string
-		provider( ): string
-		body( ): readonly(any)[]
-	}
-	
-}
-
-//# sourceMappingURL=login.view.tree.d.ts.map
-declare namespace $.$$ {
-    class $bog_molefy_login extends $.$bog_molefy_login {
-        id_enter(): void;
-        key_make(): void;
-        key_enter(): string | undefined;
-    }
 }
 
 declare namespace $ {
@@ -45507,6 +44641,931 @@ declare namespace $.$$ {
 }
 
 declare namespace $ {
+
+	export class $mol_icon_account_circle extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=circle.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_login extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=login.view.tree.d.ts.map
+declare namespace $ {
+    /** Public Giper ID profile of Lord, stored under own key in home Land */
+    function $bog_id_profile_of(this: $, lord: string, auto?: 'auto'): $bog_id_profile | null;
+}
+
+declare namespace $ {
+    const $bog_id_grant_base: Omit<typeof $giper_baza_dict, "prototype"> & {
+        new (...args: any[]): $mol_type_override<$giper_baza_dict, {
+            readonly App: (auto?: any) => $giper_baza_atom_text | null;
+            readonly Scope: (auto?: any) => $giper_baza_atom_text | null;
+            readonly Pointer: (auto?: any) => $giper_baza_atom_text | null;
+            readonly Land: (auto?: any) => $giper_baza_atom_text | null;
+            readonly Lands: (auto?: any) => $giper_baza_list_str | null;
+            readonly Apps: (auto?: any) => $giper_baza_list_str | null;
+        }>;
+        path: string;
+    } & {
+        schema: {
+            [x: string]: typeof $giper_baza_pawn;
+        } & {
+            readonly App: typeof $giper_baza_atom_text;
+            readonly Scope: typeof $giper_baza_atom_text;
+            readonly Pointer: typeof $giper_baza_atom_text;
+            readonly Land: typeof $giper_baza_atom_text;
+            readonly Lands: typeof $giper_baza_list_str;
+            readonly Apps: typeof $giper_baza_list_str;
+        };
+    };
+    export class $bog_id_grant extends $bog_id_grant_base {
+    }
+    const $bog_id_store_base: Omit<typeof $giper_baza_dict, "prototype"> & {
+        new (...args: any[]): $mol_type_override<$giper_baza_dict, {
+            readonly Grants: (auto?: any) => {
+                Value: Value;
+                remote_list(next?: readonly $bog_id_grant[] | undefined): readonly $bog_id_grant[];
+                remote_add(item: $bog_id_grant & $giper_baza_pawn): void;
+                make(config: null | number | $giper_baza_rank_preset | $giper_baza_land): $bog_id_grant;
+                items(next?: readonly $giper_baza_link[] | undefined): readonly $giper_baza_link[];
+                items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
+                splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
+                has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
+                add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                cut(vary: $giper_baza_vary_type): void;
+                move(from: number, to: number): void;
+                wipe(seat: number): void;
+                pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
+                [$mol_dev_format_head](): any[];
+                land(): $giper_baza_land;
+                head(): $giper_baza_link;
+                land_link(): $giper_baza_link;
+                link(): $giper_baza_link;
+                toJSON(): string;
+                cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
+                pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
+                units(): $giper_baza_unit_sand[];
+                units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
+                meta(next?: $giper_baza_link): $giper_baza_link | null;
+                meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
+                filled(): boolean;
+                can_change(): boolean;
+                last_change(): $mol_time_moment | null;
+                authors(): $giper_baza_auth_pass[];
+                get $(): $;
+                set $(next: $);
+                destructor(): void;
+                toString(): string;
+                [Symbol.toStringTag]: string;
+                [$mol_ambient_ref]: $;
+                [Symbol.dispose](): void;
+            } | null;
+        }>;
+        path: string;
+    } & {
+        schema: {
+            [x: string]: typeof $giper_baza_pawn;
+        } & {
+            readonly Grants: {
+                new (): {
+                    Value: () => typeof $bog_id_grant;
+                    remote_list(next?: readonly $bog_id_grant[] | undefined): readonly $bog_id_grant[];
+                    remote_add(item: $bog_id_grant & $giper_baza_pawn): void;
+                    make(config: null | number | $giper_baza_rank_preset | $giper_baza_land): $bog_id_grant;
+                    items(next?: readonly $giper_baza_link[] | undefined): readonly $giper_baza_link[];
+                    items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
+                    splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                    find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
+                    has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
+                    add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                    cut(vary: $giper_baza_vary_type): void;
+                    move(from: number, to: number): void;
+                    wipe(seat: number): void;
+                    pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
+                    [$mol_dev_format_head](): any[];
+                    land(): $giper_baza_land;
+                    head(): $giper_baza_link;
+                    land_link(): $giper_baza_link;
+                    link(): $giper_baza_link;
+                    toJSON(): string;
+                    cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
+                    pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
+                    units(): $giper_baza_unit_sand[];
+                    units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
+                    meta(next?: $giper_baza_link): $giper_baza_link | null;
+                    meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
+                    filled(): boolean;
+                    can_change(): boolean;
+                    last_change(): $mol_time_moment | null;
+                    authors(): $giper_baza_auth_pass[];
+                    get $(): $;
+                    set $(next: $);
+                    destructor(): void;
+                    toString(): string;
+                    [Symbol.toStringTag]: string;
+                    [$mol_ambient_ref]: $;
+                    [Symbol.dispose](): void;
+                };
+                toString(): any;
+                to<const Value extends unknown>(Value: Value): {
+                    new (): {
+                        Value: Value;
+                        remote_list(next?: readonly $mol_type_result<$mol_type_result<Value>>[] | undefined): readonly $mol_type_result<$mol_type_result<Value>>[];
+                        remote_add(item: $mol_type_result<$mol_type_result<Value>> & $giper_baza_pawn): void;
+                        make(config: null | number | $giper_baza_rank_preset | $giper_baza_land): $mol_type_result<$mol_type_result<Value>>;
+                        items(next?: readonly $giper_baza_link[] | undefined): readonly $giper_baza_link[];
+                        items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
+                        splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                        find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
+                        has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
+                        add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                        cut(vary: $giper_baza_vary_type): void;
+                        move(from: number, to: number): void;
+                        wipe(seat: number): void;
+                        pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
+                        [$mol_dev_format_head](): any[];
+                        land(): $giper_baza_land;
+                        head(): $giper_baza_link;
+                        land_link(): $giper_baza_link;
+                        link(): $giper_baza_link;
+                        toJSON(): string;
+                        cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
+                        pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
+                        units(): $giper_baza_unit_sand[];
+                        units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
+                        meta(next?: $giper_baza_link): $giper_baza_link | null;
+                        meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
+                        filled(): boolean;
+                        can_change(): boolean;
+                        last_change(): $mol_time_moment | null;
+                        authors(): $giper_baza_auth_pass[];
+                        get $(): $;
+                        set $(next: $);
+                        destructor(): void;
+                        toString(): string;
+                        [Symbol.toStringTag]: string;
+                        [$mol_ambient_ref]: $;
+                        [Symbol.dispose](): void;
+                    };
+                    toString(): any;
+                    to<const Value extends unknown>(Value: Value): /*elided*/ any;
+                    Item: {
+                        new (value?: any): {
+                            constructor: Function;
+                            toString(): string;
+                            toLocaleString(): string;
+                            valueOf(): Object;
+                            hasOwnProperty(v: PropertyKey): boolean;
+                            isPrototypeOf(v: Object): boolean;
+                            propertyIsEnumerable(v: PropertyKey): boolean;
+                        };
+                        Class: typeof $giper_baza_link;
+                        toString(): string;
+                        guard<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): Value_1 & This["default"];
+                        cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
+                        default: $giper_baza_link;
+                        check<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
+                        [Symbol.toStringTag]: string;
+                        [$mol_key_handle](): string;
+                        [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_3>(this: This, value: Value_3): value is Value_3 & This["default"];
+                        getPrototypeOf(o: any): any;
+                        getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
+                        getOwnPropertyNames(o: any): string[];
+                        create(o: object | null): any;
+                        create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
+                        defineProperty<T>(o: T, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T;
+                        defineProperties<T>(o: T, properties: PropertyDescriptorMap & ThisType<any>): T;
+                        seal<T>(o: T): T;
+                        freeze<T extends Function>(f: T): T;
+                        freeze<T extends {
+                            [idx: string]: U | null | undefined | object;
+                        }, U extends string | bigint | number | boolean | symbol>(o: T): Readonly<T>;
+                        freeze<T>(o: T): Readonly<T>;
+                        preventExtensions<T>(o: T): T;
+                        isSealed(o: any): boolean;
+                        isFrozen(o: any): boolean;
+                        isExtensible(o: any): boolean;
+                        keys(o: object): string[];
+                        keys(o: {}): string[];
+                        assign<T extends {}, U_1>(target: T, source: U_1): T & U_1;
+                        assign<T extends {}, U_2, V>(target: T, source1: U_2, source2: V): T & U_2 & V;
+                        assign<T extends {}, U_3, V_1, W>(target: T, source1: U_3, source2: V_1, source3: W): T & U_3 & V_1 & W;
+                        assign(target: object, ...sources: any[]): any;
+                        getOwnPropertySymbols(o: any): symbol[];
+                        is(value1: any, value2: any): boolean;
+                        setPrototypeOf(o: any, proto: object | null): any;
+                        values<T>(o: {
+                            [s: string]: T;
+                        } | ArrayLike<T>): T[];
+                        values(o: {}): any[];
+                        entries<T>(o: {
+                            [s: string]: T;
+                        } | ArrayLike<T>): [string, T][];
+                        entries(o: {}): [string, any][];
+                        getOwnPropertyDescriptors<T>(o: T): { [P in keyof T]: TypedPropertyDescriptor<T[P]>; } & {
+                            [x: string]: PropertyDescriptor;
+                        };
+                        fromEntries<T = any>(entries: Iterable<readonly [PropertyKey, T]>): {
+                            [k: string]: T;
+                        };
+                        fromEntries(entries: Iterable<readonly any[]>): any;
+                        hasOwn(o: object, v: PropertyKey): boolean;
+                        groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
+                    };
+                    tag: keyof typeof $giper_baza_unit_sand_tag;
+                    of<Init extends new (...args: any[]) => any>(init: Init): {
+                        new (): {
+                            items(next?: readonly (Init extends typeof $mol_schema_any ? Init : {
+                                new (value?: any): {
+                                    constructor: Function;
+                                    toString(): string;
+                                    toLocaleString(): string;
+                                    valueOf(): Object;
+                                    hasOwnProperty(v: PropertyKey): boolean;
+                                    isPrototypeOf(v: Object): boolean;
+                                    propertyIsEnumerable(v: PropertyKey): boolean;
+                                };
+                                Class: Init;
+                                toString(): string;
+                                guard<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): Value_1 & This["default"];
+                                cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
+                                default: InstanceType<Init>;
+                                check<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
+                                [Symbol.toStringTag]: string;
+                                [$mol_key_handle](): string;
+                                [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_3>(this: This, value: Value_3): value is Value_3 & This["default"];
+                                getPrototypeOf(o: any): any;
+                                getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
+                                getOwnPropertyNames(o: any): string[];
+                                create(o: object | null): any;
+                                create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
+                                defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
+                                defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
+                                seal<T_1>(o: T_1): T_1;
+                                freeze<T_1 extends Function>(f: T_1): T_1;
+                                freeze<T_1 extends {
+                                    [idx: string]: U | null | undefined | object;
+                                }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
+                                freeze<T_1>(o: T_1): Readonly<T_1>;
+                                preventExtensions<T_1>(o: T_1): T_1;
+                                isSealed(o: any): boolean;
+                                isFrozen(o: any): boolean;
+                                isExtensible(o: any): boolean;
+                                keys(o: object): string[];
+                                keys(o: {}): string[];
+                                assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
+                                assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
+                                assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
+                                assign(target: object, ...sources: any[]): any;
+                                getOwnPropertySymbols(o: any): symbol[];
+                                is(value1: any, value2: any): boolean;
+                                setPrototypeOf(o: any, proto: object | null): any;
+                                values<T_1>(o: {
+                                    [s: string]: T_1;
+                                } | ArrayLike<T_1>): T_1[];
+                                values(o: {}): any[];
+                                entries<T_1>(o: {
+                                    [s: string]: T_1;
+                                } | ArrayLike<T_1>): [string, T_1][];
+                                entries(o: {}): [string, any][];
+                                getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
+                                    [x: string]: PropertyDescriptor;
+                                };
+                                fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
+                                    [k: string]: T_1;
+                                };
+                                fromEntries(entries: Iterable<readonly any[]>): any;
+                                hasOwn(o: object, v: PropertyKey): boolean;
+                                groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
+                            })["default"][]): readonly (Init extends typeof $mol_schema_any ? Init : {
+                                new (value?: any): {
+                                    constructor: Function;
+                                    toString(): string;
+                                    toLocaleString(): string;
+                                    valueOf(): Object;
+                                    hasOwnProperty(v: PropertyKey): boolean;
+                                    isPrototypeOf(v: Object): boolean;
+                                    propertyIsEnumerable(v: PropertyKey): boolean;
+                                };
+                                Class: Init;
+                                toString(): string;
+                                guard<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): Value_1 & This["default"];
+                                cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
+                                default: InstanceType<Init>;
+                                check<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
+                                [Symbol.toStringTag]: string;
+                                [$mol_key_handle](): string;
+                                [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_3>(this: This, value: Value_3): value is Value_3 & This["default"];
+                                getPrototypeOf(o: any): any;
+                                getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
+                                getOwnPropertyNames(o: any): string[];
+                                create(o: object | null): any;
+                                create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
+                                defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
+                                defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
+                                seal<T_1>(o: T_1): T_1;
+                                freeze<T_1 extends Function>(f: T_1): T_1;
+                                freeze<T_1 extends {
+                                    [idx: string]: U | null | undefined | object;
+                                }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
+                                freeze<T_1>(o: T_1): Readonly<T_1>;
+                                preventExtensions<T_1>(o: T_1): T_1;
+                                isSealed(o: any): boolean;
+                                isFrozen(o: any): boolean;
+                                isExtensible(o: any): boolean;
+                                keys(o: object): string[];
+                                keys(o: {}): string[];
+                                assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
+                                assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
+                                assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
+                                assign(target: object, ...sources: any[]): any;
+                                getOwnPropertySymbols(o: any): symbol[];
+                                is(value1: any, value2: any): boolean;
+                                setPrototypeOf(o: any, proto: object | null): any;
+                                values<T_1>(o: {
+                                    [s: string]: T_1;
+                                } | ArrayLike<T_1>): T_1[];
+                                values(o: {}): any[];
+                                entries<T_1>(o: {
+                                    [s: string]: T_1;
+                                } | ArrayLike<T_1>): [string, T_1][];
+                                entries(o: {}): [string, any][];
+                                getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
+                                    [x: string]: PropertyDescriptor;
+                                };
+                                fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
+                                    [k: string]: T_1;
+                                };
+                                fromEntries(entries: Iterable<readonly any[]>): any;
+                                hasOwn(o: object, v: PropertyKey): boolean;
+                                groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
+                            })["default"][];
+                            items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
+                            splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                            find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
+                            has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
+                            add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                            cut(vary: $giper_baza_vary_type): void;
+                            move(from: number, to: number): void;
+                            wipe(seat: number): void;
+                            pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
+                            [$mol_dev_format_head](): any[];
+                            land(): $giper_baza_land;
+                            head(): $giper_baza_link;
+                            land_link(): $giper_baza_link;
+                            link(): $giper_baza_link;
+                            toJSON(): string;
+                            cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
+                            pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
+                            units(): $giper_baza_unit_sand[];
+                            units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
+                            meta(next?: $giper_baza_link): $giper_baza_link | null;
+                            meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
+                            filled(): boolean;
+                            can_change(): boolean;
+                            last_change(): $mol_time_moment | null;
+                            authors(): $giper_baza_auth_pass[];
+                            get $(): $;
+                            set $(next: $);
+                            destructor(): void;
+                            toString(): string;
+                            [Symbol.toStringTag]: string;
+                            [$mol_ambient_ref]: $;
+                            [Symbol.dispose](): void;
+                        };
+                        Item: Init extends typeof $mol_schema_any ? Init : {
+                            new (value?: any): {
+                                constructor: Function;
+                                toString(): string;
+                                toLocaleString(): string;
+                                valueOf(): Object;
+                                hasOwnProperty(v: PropertyKey): boolean;
+                                isPrototypeOf(v: Object): boolean;
+                                propertyIsEnumerable(v: PropertyKey): boolean;
+                            };
+                            Class: Init;
+                            toString(): string;
+                            guard<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): Value_1 & This["default"];
+                            cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
+                            default: InstanceType<Init>;
+                            check<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
+                            [Symbol.toStringTag]: string;
+                            [$mol_key_handle](): string;
+                            [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_3>(this: This, value: Value_3): value is Value_3 & This["default"];
+                            getPrototypeOf(o: any): any;
+                            getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
+                            getOwnPropertyNames(o: any): string[];
+                            create(o: object | null): any;
+                            create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
+                            defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
+                            defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
+                            seal<T_1>(o: T_1): T_1;
+                            freeze<T_1 extends Function>(f: T_1): T_1;
+                            freeze<T_1 extends {
+                                [idx: string]: U | null | undefined | object;
+                            }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
+                            freeze<T_1>(o: T_1): Readonly<T_1>;
+                            preventExtensions<T_1>(o: T_1): T_1;
+                            isSealed(o: any): boolean;
+                            isFrozen(o: any): boolean;
+                            isExtensible(o: any): boolean;
+                            keys(o: object): string[];
+                            keys(o: {}): string[];
+                            assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
+                            assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
+                            assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
+                            assign(target: object, ...sources: any[]): any;
+                            getOwnPropertySymbols(o: any): symbol[];
+                            is(value1: any, value2: any): boolean;
+                            setPrototypeOf(o: any, proto: object | null): any;
+                            values<T_1>(o: {
+                                [s: string]: T_1;
+                            } | ArrayLike<T_1>): T_1[];
+                            values(o: {}): any[];
+                            entries<T_1>(o: {
+                                [s: string]: T_1;
+                            } | ArrayLike<T_1>): [string, T_1][];
+                            entries(o: {}): [string, any][];
+                            getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
+                                [x: string]: PropertyDescriptor;
+                            };
+                            fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
+                                [k: string]: T_1;
+                            };
+                            fromEntries(entries: Iterable<readonly any[]>): any;
+                            hasOwn(o: object, v: PropertyKey): boolean;
+                            groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
+                        };
+                        toString(): any;
+                        tag: keyof typeof $giper_baza_unit_sand_tag;
+                        of<Init extends new (...args: any[]) => any>(init: Init): /*elided*/ any;
+                        meta: null | $giper_baza_link;
+                        make<This extends typeof $mol_object>(this: This, config: Partial<InstanceType<This>>): InstanceType<This>;
+                        $: $;
+                        create<Instance>(this: new (init?: (instance: any) => void) => Instance, init?: (instance: $mol_type_writable<Instance>) => void): Instance;
+                        toJSON(): any;
+                        destructor(): void;
+                        [Symbol.toPrimitive](): any;
+                        [$mol_key_handle](): any;
+                    };
+                    meta: null | $giper_baza_link;
+                    make<This extends typeof $mol_object>(this: This, config: Partial<InstanceType<This>>): InstanceType<This>;
+                    $: $;
+                    create<Instance>(this: new (init?: (instance: any) => void) => Instance, init?: (instance: $mol_type_writable<Instance>) => void): Instance;
+                    toJSON(): any;
+                    destructor(): void;
+                    [Symbol.toPrimitive](): any;
+                    [$mol_key_handle](): any;
+                };
+                Item: {
+                    new (value?: any): {
+                        constructor: Function;
+                        toString(): string;
+                        toLocaleString(): string;
+                        valueOf(): Object;
+                        hasOwnProperty(v: PropertyKey): boolean;
+                        isPrototypeOf(v: Object): boolean;
+                        propertyIsEnumerable(v: PropertyKey): boolean;
+                    };
+                    Class: typeof $giper_baza_link;
+                    toString(): string;
+                    guard<This extends typeof $mol_schema_any, Value>(this: This, value: Value): Value & This["default"];
+                    cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
+                    default: $giper_baza_link;
+                    check<This extends typeof $mol_schema_any, Value>(this: This, value: Value): value is Value & This["default"];
+                    [Symbol.toStringTag]: string;
+                    [$mol_key_handle](): string;
+                    [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value>(this: This, value: Value): value is Value & This["default"];
+                    getPrototypeOf(o: any): any;
+                    getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
+                    getOwnPropertyNames(o: any): string[];
+                    create(o: object | null): any;
+                    create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
+                    defineProperty<T>(o: T, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T;
+                    defineProperties<T>(o: T, properties: PropertyDescriptorMap & ThisType<any>): T;
+                    seal<T>(o: T): T;
+                    freeze<T extends Function>(f: T): T;
+                    freeze<T extends {
+                        [idx: string]: U | null | undefined | object;
+                    }, U extends string | bigint | number | boolean | symbol>(o: T): Readonly<T>;
+                    freeze<T>(o: T): Readonly<T>;
+                    preventExtensions<T>(o: T): T;
+                    isSealed(o: any): boolean;
+                    isFrozen(o: any): boolean;
+                    isExtensible(o: any): boolean;
+                    keys(o: object): string[];
+                    keys(o: {}): string[];
+                    assign<T extends {}, U>(target: T, source: U): T & U;
+                    assign<T extends {}, U, V>(target: T, source1: U, source2: V): T & U & V;
+                    assign<T extends {}, U, V, W>(target: T, source1: U, source2: V, source3: W): T & U & V & W;
+                    assign(target: object, ...sources: any[]): any;
+                    getOwnPropertySymbols(o: any): symbol[];
+                    is(value1: any, value2: any): boolean;
+                    setPrototypeOf(o: any, proto: object | null): any;
+                    values<T>(o: {
+                        [s: string]: T;
+                    } | ArrayLike<T>): T[];
+                    values(o: {}): any[];
+                    entries<T>(o: {
+                        [s: string]: T;
+                    } | ArrayLike<T>): [string, T][];
+                    entries(o: {}): [string, any][];
+                    getOwnPropertyDescriptors<T>(o: T): { [P in keyof T]: TypedPropertyDescriptor<T[P]>; } & {
+                        [x: string]: PropertyDescriptor;
+                    };
+                    fromEntries<T = any>(entries: Iterable<readonly [PropertyKey, T]>): {
+                        [k: string]: T;
+                    };
+                    fromEntries(entries: Iterable<readonly any[]>): any;
+                    hasOwn(o: object, v: PropertyKey): boolean;
+                    groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
+                };
+                tag: keyof typeof $giper_baza_unit_sand_tag;
+                of<Init extends new (...args: any[]) => any>(init: Init): {
+                    new (): {
+                        items(next?: readonly (Init extends typeof $mol_schema_any ? Init : {
+                            new (value?: any): {
+                                constructor: Function;
+                                toString(): string;
+                                toLocaleString(): string;
+                                valueOf(): Object;
+                                hasOwnProperty(v: PropertyKey): boolean;
+                                isPrototypeOf(v: Object): boolean;
+                                propertyIsEnumerable(v: PropertyKey): boolean;
+                            };
+                            Class: Init;
+                            toString(): string;
+                            guard<This extends typeof $mol_schema_any, Value>(this: This, value: Value): Value & This["default"];
+                            cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
+                            default: InstanceType<Init>;
+                            check<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): value is Value_1 & This["default"];
+                            [Symbol.toStringTag]: string;
+                            [$mol_key_handle](): string;
+                            [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
+                            getPrototypeOf(o: any): any;
+                            getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
+                            getOwnPropertyNames(o: any): string[];
+                            create(o: object | null): any;
+                            create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
+                            defineProperty<T>(o: T, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T;
+                            defineProperties<T>(o: T, properties: PropertyDescriptorMap & ThisType<any>): T;
+                            seal<T>(o: T): T;
+                            freeze<T extends Function>(f: T): T;
+                            freeze<T extends {
+                                [idx: string]: U | null | undefined | object;
+                            }, U extends string | bigint | number | boolean | symbol>(o: T): Readonly<T>;
+                            freeze<T>(o: T): Readonly<T>;
+                            preventExtensions<T>(o: T): T;
+                            isSealed(o: any): boolean;
+                            isFrozen(o: any): boolean;
+                            isExtensible(o: any): boolean;
+                            keys(o: object): string[];
+                            keys(o: {}): string[];
+                            assign<T extends {}, U_1>(target: T, source: U_1): T & U_1;
+                            assign<T extends {}, U_2, V>(target: T, source1: U_2, source2: V): T & U_2 & V;
+                            assign<T extends {}, U_3, V_1, W>(target: T, source1: U_3, source2: V_1, source3: W): T & U_3 & V_1 & W;
+                            assign(target: object, ...sources: any[]): any;
+                            getOwnPropertySymbols(o: any): symbol[];
+                            is(value1: any, value2: any): boolean;
+                            setPrototypeOf(o: any, proto: object | null): any;
+                            values<T>(o: {
+                                [s: string]: T;
+                            } | ArrayLike<T>): T[];
+                            values(o: {}): any[];
+                            entries<T>(o: {
+                                [s: string]: T;
+                            } | ArrayLike<T>): [string, T][];
+                            entries(o: {}): [string, any][];
+                            getOwnPropertyDescriptors<T>(o: T): { [P in keyof T]: TypedPropertyDescriptor<T[P]>; } & {
+                                [x: string]: PropertyDescriptor;
+                            };
+                            fromEntries<T = any>(entries: Iterable<readonly [PropertyKey, T]>): {
+                                [k: string]: T;
+                            };
+                            fromEntries(entries: Iterable<readonly any[]>): any;
+                            hasOwn(o: object, v: PropertyKey): boolean;
+                            groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
+                        })["default"][]): readonly (Init extends typeof $mol_schema_any ? Init : {
+                            new (value?: any): {
+                                constructor: Function;
+                                toString(): string;
+                                toLocaleString(): string;
+                                valueOf(): Object;
+                                hasOwnProperty(v: PropertyKey): boolean;
+                                isPrototypeOf(v: Object): boolean;
+                                propertyIsEnumerable(v: PropertyKey): boolean;
+                            };
+                            Class: Init;
+                            toString(): string;
+                            guard<This extends typeof $mol_schema_any, Value>(this: This, value: Value): Value & This["default"];
+                            cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
+                            default: InstanceType<Init>;
+                            check<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): value is Value_1 & This["default"];
+                            [Symbol.toStringTag]: string;
+                            [$mol_key_handle](): string;
+                            [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
+                            getPrototypeOf(o: any): any;
+                            getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
+                            getOwnPropertyNames(o: any): string[];
+                            create(o: object | null): any;
+                            create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
+                            defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
+                            defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
+                            seal<T_1>(o: T_1): T_1;
+                            freeze<T_1 extends Function>(f: T_1): T_1;
+                            freeze<T_1 extends {
+                                [idx: string]: U | null | undefined | object;
+                            }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
+                            freeze<T_1>(o: T_1): Readonly<T_1>;
+                            preventExtensions<T_1>(o: T_1): T_1;
+                            isSealed(o: any): boolean;
+                            isFrozen(o: any): boolean;
+                            isExtensible(o: any): boolean;
+                            keys(o: object): string[];
+                            keys(o: {}): string[];
+                            assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
+                            assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
+                            assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
+                            assign(target: object, ...sources: any[]): any;
+                            getOwnPropertySymbols(o: any): symbol[];
+                            is(value1: any, value2: any): boolean;
+                            setPrototypeOf(o: any, proto: object | null): any;
+                            values<T_1>(o: {
+                                [s: string]: T_1;
+                            } | ArrayLike<T_1>): T_1[];
+                            values(o: {}): any[];
+                            entries<T_1>(o: {
+                                [s: string]: T_1;
+                            } | ArrayLike<T_1>): [string, T_1][];
+                            entries(o: {}): [string, any][];
+                            getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
+                                [x: string]: PropertyDescriptor;
+                            };
+                            fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
+                                [k: string]: T_1;
+                            };
+                            fromEntries(entries: Iterable<readonly any[]>): any;
+                            hasOwn(o: object, v: PropertyKey): boolean;
+                            groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
+                        })["default"][];
+                        items_vary(next?: readonly $giper_baza_vary_type[], tag?: keyof typeof $giper_baza_unit_sand_tag): readonly $giper_baza_vary_type[];
+                        splice(next: readonly $giper_baza_vary_type[], from?: number, to?: number, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                        find(vary: $giper_baza_vary_type): $giper_baza_unit_sand | null;
+                        has(vary: $giper_baza_vary_type, next?: boolean, tag?: keyof typeof $giper_baza_unit_sand_tag): boolean;
+                        add(vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): void;
+                        cut(vary: $giper_baza_vary_type): void;
+                        move(from: number, to: number): void;
+                        wipe(seat: number): void;
+                        pawn_make<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1, vary: $giper_baza_vary_type, tag?: keyof typeof $giper_baza_unit_sand_tag): InstanceType<Pawn_1>;
+                        [$mol_dev_format_head](): any[];
+                        land(): $giper_baza_land;
+                        head(): $giper_baza_link;
+                        land_link(): $giper_baza_link;
+                        link(): $giper_baza_link;
+                        toJSON(): string;
+                        cast<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1): InstanceType<Pawn_1>;
+                        pawns<Pawn_1 extends typeof $giper_baza_pawn>(Pawn: Pawn_1 | null): readonly InstanceType<Pawn_1>[];
+                        units(): $giper_baza_unit_sand[];
+                        units_of(peer: $giper_baza_link | null): $giper_baza_unit_sand[];
+                        meta(next?: $giper_baza_link): $giper_baza_link | null;
+                        meta_of(peer: $giper_baza_link | null): $giper_baza_link | null;
+                        filled(): boolean;
+                        can_change(): boolean;
+                        last_change(): $mol_time_moment | null;
+                        authors(): $giper_baza_auth_pass[];
+                        get $(): $;
+                        set $(next: $);
+                        destructor(): void;
+                        toString(): string;
+                        [Symbol.toStringTag]: string;
+                        [$mol_ambient_ref]: $;
+                        [Symbol.dispose](): void;
+                    };
+                    Item: Init extends typeof $mol_schema_any ? Init : {
+                        new (value?: any): {
+                            constructor: Function;
+                            toString(): string;
+                            toLocaleString(): string;
+                            valueOf(): Object;
+                            hasOwnProperty(v: PropertyKey): boolean;
+                            isPrototypeOf(v: Object): boolean;
+                            propertyIsEnumerable(v: PropertyKey): boolean;
+                        };
+                        Class: Init;
+                        toString(): string;
+                        guard<This extends typeof $mol_schema_any, Value>(this: This, value: Value): Value & This["default"];
+                        cast<This extends typeof $mol_schema_any>(this: This, value: unknown): This["default"];
+                        default: InstanceType<Init>;
+                        check<This extends typeof $mol_schema_any, Value_1>(this: This, value: Value_1): value is Value_1 & This["default"];
+                        [Symbol.toStringTag]: string;
+                        [$mol_key_handle](): string;
+                        [Symbol.hasInstance]<This extends typeof $mol_schema_any, Value_2>(this: This, value: Value_2): value is Value_2 & This["default"];
+                        getPrototypeOf(o: any): any;
+                        getOwnPropertyDescriptor(o: any, p: PropertyKey): PropertyDescriptor | undefined;
+                        getOwnPropertyNames(o: any): string[];
+                        create(o: object | null): any;
+                        create(o: object | null, properties: PropertyDescriptorMap & ThisType<any>): any;
+                        defineProperty<T_1>(o: T_1, p: PropertyKey, attributes: PropertyDescriptor & ThisType<any>): T_1;
+                        defineProperties<T_1>(o: T_1, properties: PropertyDescriptorMap & ThisType<any>): T_1;
+                        seal<T_1>(o: T_1): T_1;
+                        freeze<T_1 extends Function>(f: T_1): T_1;
+                        freeze<T_1 extends {
+                            [idx: string]: U | null | undefined | object;
+                        }, U extends string | bigint | number | boolean | symbol>(o: T_1): Readonly<T_1>;
+                        freeze<T_1>(o: T_1): Readonly<T_1>;
+                        preventExtensions<T_1>(o: T_1): T_1;
+                        isSealed(o: any): boolean;
+                        isFrozen(o: any): boolean;
+                        isExtensible(o: any): boolean;
+                        keys(o: object): string[];
+                        keys(o: {}): string[];
+                        assign<T_1 extends {}, U_1>(target: T_1, source: U_1): T_1 & U_1;
+                        assign<T_1 extends {}, U_2, V>(target: T_1, source1: U_2, source2: V): T_1 & U_2 & V;
+                        assign<T_1 extends {}, U_3, V_1, W>(target: T_1, source1: U_3, source2: V_1, source3: W): T_1 & U_3 & V_1 & W;
+                        assign(target: object, ...sources: any[]): any;
+                        getOwnPropertySymbols(o: any): symbol[];
+                        is(value1: any, value2: any): boolean;
+                        setPrototypeOf(o: any, proto: object | null): any;
+                        values<T_1>(o: {
+                            [s: string]: T_1;
+                        } | ArrayLike<T_1>): T_1[];
+                        values(o: {}): any[];
+                        entries<T_1>(o: {
+                            [s: string]: T_1;
+                        } | ArrayLike<T_1>): [string, T_1][];
+                        entries(o: {}): [string, any][];
+                        getOwnPropertyDescriptors<T_1>(o: T_1): { [P in keyof T_1]: TypedPropertyDescriptor<T_1[P]>; } & {
+                            [x: string]: PropertyDescriptor;
+                        };
+                        fromEntries<T_1 = any>(entries: Iterable<readonly [PropertyKey, T_1]>): {
+                            [k: string]: T_1;
+                        };
+                        fromEntries(entries: Iterable<readonly any[]>): any;
+                        hasOwn(o: object, v: PropertyKey): boolean;
+                        groupBy<K extends PropertyKey, T>(items: Iterable<T>, keySelector: (item: T, index: number) => K): Partial<Record<K, T[]>>;
+                    };
+                    toString(): any;
+                    tag: keyof typeof $giper_baza_unit_sand_tag;
+                    of<Init extends new (...args: any[]) => any>(init: Init): /*elided*/ any;
+                    meta: null | $giper_baza_link;
+                    make<This extends typeof $mol_object>(this: This, config: Partial<InstanceType<This>>): InstanceType<This>;
+                    $: $;
+                    create<Instance>(this: new (init?: (instance: any) => void) => Instance, init?: (instance: $mol_type_writable<Instance>) => void): Instance;
+                    toJSON(): any;
+                    destructor(): void;
+                    [Symbol.toPrimitive](): any;
+                    [$mol_key_handle](): any;
+                };
+                meta: null | $giper_baza_link;
+                make<This extends typeof $mol_object>(this: This, config: Partial<InstanceType<This>>): InstanceType<This>;
+                $: $;
+                create<Instance>(this: new (init?: (instance: any) => void) => Instance, init?: (instance: $mol_type_writable<Instance>) => void): Instance;
+                toJSON(): any;
+                destructor(): void;
+                [Symbol.toPrimitive](): any;
+                [$mol_key_handle](): any;
+            };
+        };
+    };
+    export class $bog_id_store extends $bog_id_store_base {
+    }
+    const $bog_id_profile_base: Omit<typeof $giper_baza_dict, "prototype"> & {
+        new (...args: any[]): $mol_type_override<$giper_baza_dict, {
+            readonly Name: (auto?: any) => $giper_baza_atom_text | null;
+            readonly Vault: (auto?: any) => $giper_baza_atom_text | null;
+            readonly Stores: (auto?: any) => $giper_baza_list_str | null;
+        }>;
+        path: string;
+    } & {
+        schema: {
+            [x: string]: typeof $giper_baza_pawn;
+        } & {
+            readonly Name: typeof $giper_baza_atom_text;
+            readonly Vault: typeof $giper_baza_atom_text;
+            readonly Stores: typeof $giper_baza_list_str;
+        };
+    };
+    export class $bog_id_profile extends $bog_id_profile_base {
+    }
+    export {};
+}
+
+declare namespace $ {
+    type $bog_id_login_grant = {
+        lord: string;
+        name: string;
+        pointer: string;
+    };
+    /** Opens Giper ID popup, sends app Pass and resolves with Pointer to granted Land */
+    function $bog_id_login(provider: string, pass: string, scope: string): Promise<$bog_id_login_grant>;
+}
+
+declare namespace $ {
+
+	type $mol_view__sub_bog_molefy_login_1 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_button_minor__click_bog_molefy_login_2 = $mol_type_enforce<
+		ReturnType< $bog_molefy_login['id_enter'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_bog_molefy_login_3 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_paragraph__title_bog_molefy_login_4 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_paragraph['title'] >
+	>
+	type $mol_string__hint_bog_molefy_login_5 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_string['hint'] >
+	>
+	type $mol_string__value_bog_molefy_login_6 = $mol_type_enforce<
+		ReturnType< $bog_molefy_login['key'] >
+		,
+		ReturnType< $mol_string['value'] >
+	>
+	type $mol_string__submit_bog_molefy_login_7 = $mol_type_enforce<
+		ReturnType< $bog_molefy_login['key_enter'] >
+		,
+		ReturnType< $mol_string['submit'] >
+	>
+	type $mol_button_minor__hint_bog_molefy_login_8 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__click_bog_molefy_login_9 = $mol_type_enforce<
+		ReturnType< $bog_molefy_login['key_enter'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_bog_molefy_login_10 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_view__sub_bog_molefy_login_11 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_paragraph__title_bog_molefy_login_12 = $mol_type_enforce<
+		ReturnType< $bog_molefy_login['status'] >
+		,
+		ReturnType< $mol_paragraph['title'] >
+	>
+	export class $bog_molefy_login extends $mol_list {
+		id_enter( next?: any ): any
+		id_title( ): string
+		Id_title( ): $mol_view
+		Id_icon( ): $mol_icon_account_circle
+		Id( ): $mol_button_minor
+		Key_label( ): $mol_paragraph
+		key( next?: string ): string
+		key_enter( next?: any ): any
+		Key( ): $mol_string
+		Key_enter_icon( ): $mol_icon_login
+		Key_enter( ): $mol_button_minor
+		Key_row( ): $mol_view
+		Status( ): $mol_paragraph
+		grant( next?: any ): any
+		own( next?: any ): any
+		status( next?: string ): string
+		provider( ): string
+		rows( ): readonly(any)[]
+	}
+	
+}
+
+//# sourceMappingURL=login.view.tree.d.ts.map
+declare namespace $.$$ {
+    class $bog_molefy_login extends $.$bog_molefy_login {
+        id_enter(): void;
+        key_enter(): string | undefined;
+    }
+}
+
+declare namespace $.$$ {
+}
+
+declare namespace $ {
     type $bog_molefy_sqlite_row = Record<string, string | number | bigint | null | Uint8Array>;
     /** Read only access to tables of SQLite file */
     class $bog_molefy_sqlite extends Object {
@@ -45971,170 +46030,170 @@ declare namespace $ {
 		,
 		ReturnType< $bog_keyqr['Scan'] >
 	>
-	type $mol_button_minor__title_bog_molefy_settings_83 = $mol_type_enforce<
+	type $bog_molefy_login__grant_bog_molefy_settings_83 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['grant'] >
+		,
+		ReturnType< $bog_molefy_login['grant'] >
+	>
+	type $bog_molefy_login__own_bog_molefy_settings_84 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['own'] >
+		,
+		ReturnType< $bog_molefy_login['own'] >
+	>
+	type $mol_button_minor__title_bog_molefy_settings_85 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_84 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_86 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['leave'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_list__rows_bog_molefy_settings_85 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_settings_87 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['key_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_86 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_88 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_87 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_89 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_88 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_90 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__value_bog_molefy_settings_89 = $mol_type_enforce<
+	type $mol_string__value_bog_molefy_settings_91 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_name'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_90 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_92 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['option_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_91 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_93 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_select__value_bog_molefy_settings_92 = $mol_type_enforce<
+	type $mol_select__value_bog_molefy_settings_94 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_icon'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__options_bog_molefy_settings_93 = $mol_type_enforce<
+	type $mol_select__options_bog_molefy_settings_95 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['icon_names'] >
 		,
 		ReturnType< $mol_select['options'] >
 	>
-	type $mol_select__option_content_bog_molefy_settings_94 = $mol_type_enforce<
+	type $mol_select__option_content_bog_molefy_settings_96 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_select['option_content'] >
 	>
-	type $mol_check_box__title_bog_molefy_settings_95 = $mol_type_enforce<
+	type $mol_check_box__title_bog_molefy_settings_97 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_check_box['title'] >
 	>
-	type $mol_check_box__checked_bog_molefy_settings_96 = $mol_type_enforce<
+	type $mol_check_box__checked_bog_molefy_settings_98 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_off'] >
 		,
 		ReturnType< $mol_check_box['checked'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_97 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_99 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
-	>
-	type $mol_view__sub_bog_molefy_settings_98 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $bog_molefy_amount__value_bog_molefy_settings_99 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['account_balance'] >
-		,
-		ReturnType< $bog_molefy_amount['value'] >
 	>
 	type $mol_view__sub_bog_molefy_settings_100 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_101 = $mol_type_enforce<
-		string
+	type $bog_molefy_amount__value_bog_molefy_settings_101 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['account_balance'] >
 		,
-		ReturnType< $mol_string['hint'] >
+		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_string__value_bog_molefy_settings_102 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['account_name'] >
-		,
-		ReturnType< $mol_string['value'] >
-	>
-	type $mol_select__value_bog_molefy_settings_103 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['account_cur'] >
-		,
-		ReturnType< $mol_select['value'] >
-	>
-	type $mol_select__dictionary_bog_molefy_settings_104 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['currency_names'] >
-		,
-		ReturnType< $mol_select['dictionary'] >
-	>
-	type $mol_select__filter_hint_bog_molefy_settings_105 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_select['filter_hint'] >
-	>
-	type $mol_string__hint_bog_molefy_settings_106 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_string['hint'] >
-	>
-	type $mol_string__keyboard_bog_molefy_settings_107 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_string['keyboard'] >
-	>
-	type $mol_string__value_bog_molefy_settings_108 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['account_init'] >
-		,
-		ReturnType< $mol_string['value'] >
-	>
-	type $bog_molefy_icon__name_bog_molefy_settings_109 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['option_icon'] >
-		,
-		ReturnType< $bog_molefy_icon['name'] >
-	>
-	type $mol_view__sub_bog_molefy_settings_110 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_102 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_select__value_bog_molefy_settings_111 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_103 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_string['hint'] >
+	>
+	type $mol_string__value_bog_molefy_settings_104 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['account_name'] >
+		,
+		ReturnType< $mol_string['value'] >
+	>
+	type $mol_select__value_bog_molefy_settings_105 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['account_cur'] >
+		,
+		ReturnType< $mol_select['value'] >
+	>
+	type $mol_select__dictionary_bog_molefy_settings_106 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['currency_names'] >
+		,
+		ReturnType< $mol_select['dictionary'] >
+	>
+	type $mol_select__filter_hint_bog_molefy_settings_107 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_select['filter_hint'] >
+	>
+	type $mol_string__hint_bog_molefy_settings_108 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_string['hint'] >
+	>
+	type $mol_string__keyboard_bog_molefy_settings_109 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_string['keyboard'] >
+	>
+	type $mol_string__value_bog_molefy_settings_110 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['account_init'] >
+		,
+		ReturnType< $mol_string['value'] >
+	>
+	type $bog_molefy_icon__name_bog_molefy_settings_111 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['option_icon'] >
+		,
+		ReturnType< $bog_molefy_icon['name'] >
+	>
+	type $mol_view__sub_bog_molefy_settings_112 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_select__value_bog_molefy_settings_113 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_icon'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__options_bog_molefy_settings_112 = $mol_type_enforce<
+	type $mol_select__options_bog_molefy_settings_114 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['icon_names'] >
 		,
 		ReturnType< $mol_select['options'] >
 	>
-	type $mol_select__option_content_bog_molefy_settings_113 = $mol_type_enforce<
+	type $mol_select__option_content_bog_molefy_settings_115 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_select['option_content'] >
-	>
-	type $mol_check_box__title_bog_molefy_settings_114 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_check_box['title'] >
-	>
-	type $mol_check_box__checked_bog_molefy_settings_115 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['account_total'] >
-		,
-		ReturnType< $mol_check_box['checked'] >
 	>
 	type $mol_check_box__title_bog_molefy_settings_116 = $mol_type_enforce<
 		string
@@ -46142,19 +46201,19 @@ declare namespace $ {
 		ReturnType< $mol_check_box['title'] >
 	>
 	type $mol_check_box__checked_bog_molefy_settings_117 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['account_off'] >
+		ReturnType< $bog_molefy_settings['account_total'] >
 		,
 		ReturnType< $mol_check_box['checked'] >
 	>
-	type $mol_expander__label_bog_molefy_settings_118 = $mol_type_enforce<
-		readonly(any)[]
+	type $mol_check_box__title_bog_molefy_settings_118 = $mol_type_enforce<
+		string
 		,
-		ReturnType< $mol_expander['label'] >
+		ReturnType< $mol_check_box['title'] >
 	>
-	type $mol_expander__content_bog_molefy_settings_119 = $mol_type_enforce<
-		readonly(any)[]
+	type $mol_check_box__checked_bog_molefy_settings_119 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['account_off'] >
 		,
-		ReturnType< $mol_expander['content'] >
+		ReturnType< $mol_check_box['checked'] >
 	>
 	type $mol_expander__label_bog_molefy_settings_120 = $mol_type_enforce<
 		readonly(any)[]
@@ -46162,6 +46221,16 @@ declare namespace $ {
 		ReturnType< $mol_expander['label'] >
 	>
 	type $mol_expander__content_bog_molefy_settings_121 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_expander['content'] >
+	>
+	type $mol_expander__label_bog_molefy_settings_122 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_expander['label'] >
+	>
+	type $mol_expander__content_bog_molefy_settings_123 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
@@ -46274,6 +46343,7 @@ declare namespace $ {
 		Lord( ): $mol_paragraph
 		Key_hint( ): $mol_paragraph
 		Qr( ): $bog_keyqr
+		Login( ): $bog_molefy_login
 		Leave( ): $mol_button_minor
 		key_rows( ): readonly(any)[]
 		Key_list( ): $mol_list
@@ -46312,6 +46382,8 @@ declare namespace $ {
 		book( ): $bog_molefy_book
 		close( next?: any ): any
 		leave( next?: any ): any
+		grant( next?: any ): any
+		own( next?: any ): any
 		section( next?: string ): string
 		plugins( ): readonly(any)[]
 		account_key( ): string
@@ -46379,7 +46451,7 @@ declare namespace $.$$ {
         restore_replace(): void;
         restore(replace: boolean): void;
         export(): void;
-        key_rows(): ($mol_button_minor | $.$mol_paragraph | $.$bog_keyqr)[];
+        key_rows(): readonly $mol_view[];
     }
 }
 
@@ -46620,154 +46692,166 @@ declare namespace $ {
 
 declare namespace $ {
 
-	type $mol_view__sub_bog_molefy_app_1 = $mol_type_enforce<
+	type $mol_view__attr_bog_molefy_app_1 = $mol_type_enforce<
+		({ 
+			'bog_molefy_app_leaving': ReturnType< $bog_molefy_app['leaving'] >,
+		})  & ReturnType< $mol_view['attr'] >
+		,
+		ReturnType< $mol_view['attr'] >
+	>
+	type $mol_view__sub_bog_molefy_app_2 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['pages'] >
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_paragraph__title_bog_molefy_app_2 = $mol_type_enforce<
+	type $mol_image__uri_bog_molefy_app_3 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_image['uri'] >
+	>
+	type $mol_paragraph__title_bog_molefy_app_4 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_button_minor__title_bog_molefy_app_3 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_app_5 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_4 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_6 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['leave'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $bog_molefy_swipe__to_left_bog_molefy_app_5 = $mol_type_enforce<
+	type $bog_molefy_swipe__to_left_bog_molefy_app_7 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['close'] >
 		,
 		ReturnType< $bog_molefy_swipe['to_left'] >
 	>
-	type $mol_paragraph__title_bog_molefy_app_6 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_app_8 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_button_major__title_bog_molefy_app_7 = $mol_type_enforce<
+	type $mol_button_major__title_bog_molefy_app_9 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_major['title'] >
 	>
-	type $mol_button_major__click_bog_molefy_app_8 = $mol_type_enforce<
+	type $mol_button_major__click_bog_molefy_app_10 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['merge'] >
 		,
 		ReturnType< $mol_button_major['click'] >
 	>
-	type $mol_button_minor__title_bog_molefy_app_9 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_app_11 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_10 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_12 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['merge_skip'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_list__rows_bog_molefy_app_11 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_app_13 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['merge_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_app_12 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_app_14 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_current_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
-	>
-	type $mol_view__sub_bog_molefy_app_13 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $bog_molefy_amount__value_bog_molefy_app_14 = $mol_type_enforce<
-		ReturnType< $bog_molefy_app['account_current_balance'] >
-		,
-		ReturnType< $bog_molefy_amount['value'] >
 	>
 	type $mol_view__sub_bog_molefy_app_15 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_16 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_16 = $mol_type_enforce<
+		ReturnType< $bog_molefy_app['account_current_balance'] >
+		,
+		ReturnType< $bog_molefy_amount['value'] >
+	>
+	type $mol_view__sub_bog_molefy_app_17 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_app_17 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_18 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $bog_molefy_icon__name_bog_molefy_app_19 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $bog_molefy_icon__style_bog_molefy_app_18 = $mol_type_enforce<
+	type $bog_molefy_icon__style_bog_molefy_app_20 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_app['account_color'] >,
 		})  & ReturnType< $bog_molefy_icon['style'] >
 		,
 		ReturnType< $bog_molefy_icon['style'] >
 	>
-	type $mol_view__sub_bog_molefy_app_19 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $bog_molefy_amount__value_bog_molefy_app_20 = $mol_type_enforce<
-		ReturnType< $bog_molefy_app['account_balance'] >
-		,
-		ReturnType< $bog_molefy_amount['value'] >
-	>
 	type $mol_view__sub_bog_molefy_app_21 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_link__arg_bog_molefy_app_22 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_22 = $mol_type_enforce<
+		ReturnType< $bog_molefy_app['account_balance'] >
+		,
+		ReturnType< $bog_molefy_amount['value'] >
+	>
+	type $mol_view__sub_bog_molefy_app_23 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_link__arg_bog_molefy_app_24 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_23 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_25 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_list__rows_bog_molefy_app_24 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_app_26 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_links'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_pick__hint_bog_molefy_app_25 = $mol_type_enforce<
+	type $mol_pick__hint_bog_molefy_app_27 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_pick['hint'] >
 	>
-	type $mol_pick__showed_bog_molefy_app_26 = $mol_type_enforce<
+	type $mol_pick__showed_bog_molefy_app_28 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_pick_showed'] >
 		,
 		ReturnType< $mol_pick['showed'] >
 	>
-	type $mol_pick__trigger_content_bog_molefy_app_27 = $mol_type_enforce<
+	type $mol_pick__trigger_content_bog_molefy_app_29 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_pick['trigger_content'] >
 	>
-	type $mol_pick__bubble_content_bog_molefy_app_28 = $mol_type_enforce<
+	type $mol_pick__bubble_content_bog_molefy_app_30 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_pick['bubble_content'] >
 	>
-	type $mol_switch__value_bog_molefy_app_29 = $mol_type_enforce<
+	type $mol_switch__value_bog_molefy_app_31 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['period'] >
 		,
 		ReturnType< $mol_switch['value'] >
 	>
-	type $mol_switch__options_bog_molefy_app_30 = $mol_type_enforce<
+	type $mol_switch__options_bog_molefy_app_32 = $mol_type_enforce<
 		({ 
 			'day': string,
 			'week': string,
@@ -46779,476 +46863,466 @@ declare namespace $ {
 		,
 		ReturnType< $mol_switch['options'] >
 	>
-	type $mol_date__hint_bog_molefy_app_31 = $mol_type_enforce<
+	type $mol_date__hint_bog_molefy_app_33 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_date['hint'] >
 	>
-	type $mol_date__value_bog_molefy_app_32 = $mol_type_enforce<
+	type $mol_date__value_bog_molefy_app_34 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['day'] >
 		,
 		ReturnType< $mol_date['value'] >
 	>
-	type $mol_date__value_bog_molefy_app_33 = $mol_type_enforce<
+	type $mol_date__value_bog_molefy_app_35 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['range_from'] >
 		,
 		ReturnType< $mol_date['value'] >
 	>
-	type $mol_date__value_bog_molefy_app_34 = $mol_type_enforce<
+	type $mol_date__value_bog_molefy_app_36 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['range_till'] >
 		,
 		ReturnType< $mol_date['value'] >
 	>
-	type $mol_view__sub_bog_molefy_app_35 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_37 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['range_fields'] >
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_theme_toggle__theme_auto_bog_molefy_app_36 = $mol_type_enforce<
+	type $bog_theme_toggle__theme_auto_bog_molefy_app_38 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['Theme'] >
 		,
 		ReturnType< $bog_theme_toggle['theme_auto'] >
 	>
-	type $mol_view__sub_bog_molefy_app_37 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_39 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_38 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_40 = $mol_type_enforce<
 		string
 		,
-		ReturnType< $mol_link['hint'] >
+		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_39 = $mol_type_enforce<
-		ReturnType< $bog_molefy_app['menu_arg'] >
+	type $mol_button_minor__click_bog_molefy_app_41 = $mol_type_enforce<
+		ReturnType< $bog_molefy_app['menu_toggle'] >
 		,
-		ReturnType< $mol_link['arg'] >
+		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_link__sub_bog_molefy_app_40 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_app_42 = $mol_type_enforce<
 		readonly(any)[]
 		,
-		ReturnType< $mol_link['sub'] >
-	>
-	type $mol_view__sub_bog_molefy_app_41 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_view__sub_bog_molefy_app_42 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
+		ReturnType< $mol_button_minor['sub'] >
 	>
 	type $mol_view__sub_bog_molefy_app_43 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_44 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_44 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_view__sub_bog_molefy_app_45 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_link__hint_bog_molefy_app_46 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_45 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_47 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['search_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_46 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_48 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_47 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_49 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_48 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_50 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['transfer_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_49 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_51 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_50 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_52 = $mol_type_enforce<
 		string
 		,
-		ReturnType< $mol_link['hint'] >
+		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_51 = $mol_type_enforce<
-		ReturnType< $bog_molefy_app['settings_arg'] >
+	type $mol_button_minor__click_bog_molefy_app_53 = $mol_type_enforce<
+		ReturnType< $bog_molefy_app['settings_toggle'] >
 		,
-		ReturnType< $mol_link['arg'] >
+		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_link__sub_bog_molefy_app_52 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_app_54 = $mol_type_enforce<
 		readonly(any)[]
 		,
-		ReturnType< $mol_link['sub'] >
+		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $bog_molefy_swipe__to_left_bog_molefy_app_53 = $mol_type_enforce<
+	type $bog_molefy_swipe__to_left_bog_molefy_app_55 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['next'] >
 		,
 		ReturnType< $bog_molefy_swipe['to_left'] >
 	>
-	type $bog_molefy_swipe__to_right_bog_molefy_app_54 = $mol_type_enforce<
+	type $bog_molefy_swipe__to_right_bog_molefy_app_56 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['prev'] >
 		,
 		ReturnType< $bog_molefy_swipe['to_right'] >
 	>
-	type $mol_button_major__title_bog_molefy_app_55 = $mol_type_enforce<
+	type $mol_button_major__title_bog_molefy_app_57 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_major['title'] >
 	>
-	type $mol_button_major__click_bog_molefy_app_56 = $mol_type_enforce<
+	type $mol_button_major__click_bog_molefy_app_58 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['seed'] >
 		,
 		ReturnType< $mol_button_major['click'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_app_57 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_59 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_58 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_60 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['prev'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__title_bog_molefy_app_59 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_app_61 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['prev_title'] >
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_view__sub_bog_molefy_app_60 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_62 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_app_61 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_63 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_62 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_64 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['next'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__title_bog_molefy_app_63 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_app_65 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['next_title'] >
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_view__sub_bog_molefy_app_64 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_66 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_ring__parts_bog_molefy_app_65 = $mol_type_enforce<
+	type $bog_molefy_ring__parts_bog_molefy_app_67 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['parts'] >
 		,
 		ReturnType< $bog_molefy_ring['parts'] >
 	>
-	type $bog_molefy_ring__income_bog_molefy_app_66 = $mol_type_enforce<
+	type $bog_molefy_ring__income_bog_molefy_app_68 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['income_text'] >
 		,
 		ReturnType< $bog_molefy_ring['income'] >
 	>
-	type $bog_molefy_ring__expense_bog_molefy_app_67 = $mol_type_enforce<
+	type $bog_molefy_ring__expense_bog_molefy_app_69 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['expense_text'] >
 		,
 		ReturnType< $bog_molefy_ring['expense'] >
 	>
-	type $bog_molefy_ring__pick_bog_molefy_app_68 = $mol_type_enforce<
+	type $bog_molefy_ring__pick_bog_molefy_app_70 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['part_pick'] >
 		,
 		ReturnType< $bog_molefy_ring['pick'] >
 	>
-	type $mol_paragraph__title_bog_molefy_app_69 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_app_71 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['budget_text'] >
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_link__hint_bog_molefy_app_70 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_72 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['list_hint'] >
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_71 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_73 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['view_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_72 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_74 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_73 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_75 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_app_74 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_76 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['balance_sum'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_link__attr_bog_molefy_app_75 = $mol_type_enforce<
+	type $mol_link__attr_bog_molefy_app_77 = $mol_type_enforce<
 		({ 
 			'bog_molefy_app_negative': ReturnType< $bog_molefy_app['balance_minus'] >,
 		})  & ReturnType< $mol_link['attr'] >
 		,
 		ReturnType< $mol_link['attr'] >
 	>
-	type $mol_link__arg_bog_molefy_app_76 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_78 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['view_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_77 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_79 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_78 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_80 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['list_hint'] >
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_79 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_81 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['view_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_80 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_82 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_81 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_83 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_app_82 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_app_84 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $bog_molefy_icon__style_bog_molefy_app_83 = $mol_type_enforce<
+	type $bog_molefy_icon__style_bog_molefy_app_85 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_app['group_color'] >,
 		})  & ReturnType< $bog_molefy_icon['style'] >
 		,
 		ReturnType< $bog_molefy_icon['style'] >
 	>
-	type $mol_view__style_bog_molefy_app_84 = $mol_type_enforce<
+	type $mol_view__style_bog_molefy_app_86 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_app['group_ink'] >,
 		})  & ReturnType< $mol_view['style'] >
 		,
 		ReturnType< $mol_view['style'] >
 	>
-	type $mol_view__sub_bog_molefy_app_85 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_87 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_86 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_88 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_amount__attr_bog_molefy_app_87 = $mol_type_enforce<
+	type $bog_molefy_amount__attr_bog_molefy_app_89 = $mol_type_enforce<
 		({ 
 			'bog_molefy_app_negative': ReturnType< $bog_molefy_app['group_minus'] >,
 		})  & ReturnType< $bog_molefy_amount['attr'] >
 		,
 		ReturnType< $bog_molefy_amount['attr'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_app_88 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_90 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_sum'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_list__rows_bog_molefy_app_89 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_app_91 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_ops'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_expander__label_bog_molefy_app_90 = $mol_type_enforce<
+	type $mol_expander__label_bog_molefy_app_92 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['label'] >
 	>
-	type $mol_expander__content_bog_molefy_app_91 = $mol_type_enforce<
+	type $mol_expander__content_bog_molefy_app_93 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
 	>
-	type $mol_paragraph__title_bog_molefy_app_92 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_app_94 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_list__rows_bog_molefy_app_93 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_app_95 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_list__Empty_bog_molefy_app_94 = $mol_type_enforce<
+	type $mol_list__Empty_bog_molefy_app_96 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['Groups_empty'] >
 		,
 		ReturnType< $mol_list['Empty'] >
 	>
-	type $mol_link__hint_bog_molefy_app_95 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_97 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_96 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_98 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['minus_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_97 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_99 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_98 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_100 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_99 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_101 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['plus_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_100 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_102 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_101 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_103 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__attr_bog_molefy_app_102 = $mol_type_enforce<
+	type $mol_view__attr_bog_molefy_app_104 = $mol_type_enforce<
 		({ 
 			'bog_molefy_app_negative': ReturnType< $bog_molefy_app['op_minus'] >,
 		})  & ReturnType< $mol_view['attr'] >
 		,
 		ReturnType< $mol_view['attr'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_app_103 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_105 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_sum'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_view__sub_bog_molefy_app_104 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_106 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_105 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_107 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_app_106 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_108 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_107 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_109 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['close'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_app_108 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_app_110 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_search__hint_bog_molefy_app_109 = $mol_type_enforce<
+	type $mol_search__hint_bog_molefy_app_111 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_search['hint'] >
 	>
-	type $mol_search__query_bog_molefy_app_110 = $mol_type_enforce<
+	type $mol_search__query_bog_molefy_app_112 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['query'] >
 		,
 		ReturnType< $mol_search['query'] >
 	>
-	type $mol_list__rows_bog_molefy_app_111 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_app_113 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['found_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_app_112 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_app_114 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $bog_molefy_icon__style_bog_molefy_app_113 = $mol_type_enforce<
+	type $bog_molefy_icon__style_bog_molefy_app_115 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_app['op_color'] >,
 		})  & ReturnType< $bog_molefy_icon['style'] >
 		,
 		ReturnType< $bog_molefy_icon['style'] >
 	>
-	type $mol_view__sub_bog_molefy_app_114 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_116 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_amount__attr_bog_molefy_app_115 = $mol_type_enforce<
+	type $bog_molefy_amount__attr_bog_molefy_app_117 = $mol_type_enforce<
 		({ 
 			'bog_molefy_app_negative': ReturnType< $bog_molefy_app['op_minus'] >,
 		})  & ReturnType< $bog_molefy_amount['attr'] >
 		,
 		ReturnType< $bog_molefy_amount['attr'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_app_116 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_118 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_sum'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_view__event_bog_molefy_app_117 = $mol_type_enforce<
+	type $mol_view__event_bog_molefy_app_119 = $mol_type_enforce<
 		({ 
 			click( next?: ReturnType< $bog_molefy_app['close'] > ): ReturnType< $bog_molefy_app['close'] >,
 		}) 
 		,
 		ReturnType< $mol_view['event'] >
 	>
-	type $bog_molefy_book__store_bog_molefy_app_118 = $mol_type_enforce<
+	type $bog_molefy_book__store_bog_molefy_app_120 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['store'] >
 		,
 		ReturnType< $bog_molefy_book['store'] >
 	>
-	type $bog_molefy_book__store_bog_molefy_app_119 = $mol_type_enforce<
+	type $bog_molefy_book__store_bog_molefy_app_121 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['own_store'] >
 		,
 		ReturnType< $bog_molefy_book['store'] >
-	>
-	type $bog_molefy_login__grant_bog_molefy_app_120 = $mol_type_enforce<
-		ReturnType< $bog_molefy_app['grant'] >
-		,
-		ReturnType< $bog_molefy_login['grant'] >
-	>
-	type $bog_molefy_login__own_bog_molefy_app_121 = $mol_type_enforce<
-		ReturnType< $bog_molefy_app['own_enter'] >
-		,
-		ReturnType< $bog_molefy_login['own'] >
 	>
 	type $mol_page__title_bog_molefy_app_122 = $mol_type_enforce<
 		string
@@ -47256,7 +47330,7 @@ declare namespace $ {
 		ReturnType< $mol_page['title'] >
 	>
 	type $mol_page__body_bog_molefy_app_123 = $mol_type_enforce<
-		readonly(any)[]
+		ReturnType< $bog_molefy_app['wait_rows'] >
 		,
 		ReturnType< $mol_page['body'] >
 	>
@@ -47280,128 +47354,147 @@ declare namespace $ {
 		,
 		ReturnType< $mol_page['title'] >
 	>
-	type $mol_page__head_bog_molefy_app_128 = $mol_type_enforce<
+	type $mol_page__attr_bog_molefy_app_128 = $mol_type_enforce<
+		({ 
+			'bog_molefy_app_slide': ReturnType< $bog_molefy_app['slide'] >,
+			'bog_molefy_app_listed': ReturnType< $bog_molefy_app['listed'] >,
+		})  & ReturnType< $mol_page['attr'] >
+		,
+		ReturnType< $mol_page['attr'] >
+	>
+	type $mol_page__head_bog_molefy_app_129 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['head'] >
 	>
-	type $mol_page__plugins_bog_molefy_app_129 = $mol_type_enforce<
+	type $mol_page__plugins_bog_molefy_app_130 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['plugins'] >
 	>
-	type $mol_page__body_bog_molefy_app_130 = $mol_type_enforce<
+	type $mol_page__body_bog_molefy_app_131 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['main_body'] >
 		,
 		ReturnType< $mol_page['body'] >
 	>
-	type $mol_page__foot_bog_molefy_app_131 = $mol_type_enforce<
+	type $mol_page__foot_bog_molefy_app_132 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['foot'] >
 	>
-	type $mol_link__arg_bog_molefy_app_132 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_133 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_133 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_134 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_page__title_bog_molefy_app_134 = $mol_type_enforce<
+	type $mol_page__title_bog_molefy_app_135 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_page['title'] >
 	>
-	type $mol_page__tools_bog_molefy_app_135 = $mol_type_enforce<
+	type $mol_page__tools_bog_molefy_app_136 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['tools'] >
 	>
-	type $mol_page__body_bog_molefy_app_136 = $mol_type_enforce<
+	type $mol_page__body_bog_molefy_app_137 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['body'] >
 	>
-	type $mol_link__arg_bog_molefy_app_137 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_138 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_138 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_139 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $bog_molefy_entry__book_bog_molefy_app_139 = $mol_type_enforce<
+	type $bog_molefy_entry__book_bog_molefy_app_140 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['Book'] >
 		,
 		ReturnType< $bog_molefy_entry['book'] >
 	>
-	type $bog_molefy_entry__id_bog_molefy_app_140 = $mol_type_enforce<
+	type $bog_molefy_entry__id_bog_molefy_app_141 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['entry_id'] >
 		,
 		ReturnType< $bog_molefy_entry['id'] >
 	>
-	type $bog_molefy_entry__kind_bog_molefy_app_141 = $mol_type_enforce<
+	type $bog_molefy_entry__kind_bog_molefy_app_142 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['entry_kind'] >
 		,
 		ReturnType< $bog_molefy_entry['kind'] >
 	>
-	type $bog_molefy_entry__category_bog_molefy_app_142 = $mol_type_enforce<
+	type $bog_molefy_entry__category_bog_molefy_app_143 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['entry_category'] >
 		,
 		ReturnType< $bog_molefy_entry['category'] >
 	>
-	type $bog_molefy_entry__account_bog_molefy_app_143 = $mol_type_enforce<
+	type $bog_molefy_entry__account_bog_molefy_app_144 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account'] >
 		,
 		ReturnType< $bog_molefy_entry['account'] >
 	>
-	type $bog_molefy_entry__close_bog_molefy_app_144 = $mol_type_enforce<
+	type $bog_molefy_entry__close_bog_molefy_app_145 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['close'] >
 		,
 		ReturnType< $bog_molefy_entry['close'] >
 	>
-	type $bog_molefy_settings__book_bog_molefy_app_145 = $mol_type_enforce<
+	type $bog_molefy_settings__book_bog_molefy_app_146 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['Book'] >
 		,
 		ReturnType< $bog_molefy_settings['book'] >
 	>
-	type $bog_molefy_settings__close_bog_molefy_app_146 = $mol_type_enforce<
+	type $bog_molefy_settings__close_bog_molefy_app_147 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['close'] >
 		,
 		ReturnType< $bog_molefy_settings['close'] >
 	>
-	type $bog_molefy_settings__leave_bog_molefy_app_147 = $mol_type_enforce<
+	type $bog_molefy_settings__leave_bog_molefy_app_148 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['leave'] >
 		,
 		ReturnType< $bog_molefy_settings['leave'] >
 	>
-	type $bog_molefy_settings__account_key_bog_molefy_app_148 = $mol_type_enforce<
+	type $bog_molefy_settings__grant_bog_molefy_app_149 = $mol_type_enforce<
+		ReturnType< $bog_molefy_app['grant'] >
+		,
+		ReturnType< $bog_molefy_settings['grant'] >
+	>
+	type $bog_molefy_settings__own_bog_molefy_app_150 = $mol_type_enforce<
+		ReturnType< $bog_molefy_app['own_enter'] >
+		,
+		ReturnType< $bog_molefy_settings['own'] >
+	>
+	type $bog_molefy_settings__account_key_bog_molefy_app_151 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_key'] >
 		,
 		ReturnType< $bog_molefy_settings['account_key'] >
 	>
-	type $bog_molefy_settings__account_lord_bog_molefy_app_149 = $mol_type_enforce<
+	type $bog_molefy_settings__account_lord_bog_molefy_app_152 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_lord'] >
 		,
 		ReturnType< $bog_molefy_settings['account_lord'] >
 	>
 	export class $bog_molefy_app extends $mol_view {
 		Theme( ): $bog_theme_auto
+		leaving( next?: string ): string
 		pages( ): readonly(any)[]
 		Frame( ): $mol_view
 		close( next?: any ): any
 		store( ): any
 		own_store( ): any
-		grant( next?: any ): any
-		own_enter( next?: any ): any
+		Wait_logo( ): $mol_image
 		Wait_text( ): $mol_paragraph
 		leave( next?: any ): any
 		Wait_leave( ): $mol_button_minor
+		wait_rows( ): readonly(any)[]
 		Menu_swipe( ): $bog_molefy_swipe
 		Merge_text( ): $mol_paragraph
 		merge( next?: any ): any
@@ -47445,9 +47538,11 @@ declare namespace $ {
 		Theme_toggle( ): $bog_theme_toggle
 		Menu_tools( ): $mol_view
 		account_title( ): string
-		menu_arg( ): Record<string, any>
+		slide( next?: string ): string
+		listed( ): boolean
+		menu_toggle( next?: any ): any
 		Menu_icon( ): $mol_icon_filter
-		Menu_link( ): $mol_link
+		Menu_link( ): $mol_button_minor
 		Logo( ): $mol_view
 		Account_name_head( ): $mol_view
 		Account_title( ): $mol_view
@@ -47457,9 +47552,9 @@ declare namespace $ {
 		transfer_arg( ): Record<string, any>
 		Transfer_icon( ): $mol_icon_swap_horizontal
 		Transfer_link( ): $mol_link
-		settings_arg( ): Record<string, any>
+		settings_toggle( next?: any ): any
 		Settings_icon( ): $mol_icon_dots_vertical
-		Settings_link( ): $mol_link
+		Settings_link( ): $mol_button_minor
 		next( next?: any ): any
 		prev( next?: any ): any
 		Main_swipe( ): $bog_molefy_swipe
@@ -47540,6 +47635,8 @@ declare namespace $ {
 		entry_kind( id: any): string
 		entry_category( id: any): string
 		account( ): string
+		grant( next?: any ): any
+		own_enter( next?: any ): any
 		account_key( ): string
 		account_lord( ): string
 		title( ): string
@@ -47548,7 +47645,6 @@ declare namespace $ {
 		Shade( ): $mol_view
 		Book( ): $bog_molefy_book
 		Own_book( ): $bog_molefy_book
-		Login( ): $bog_molefy_login
 		Wait( ): $mol_page
 		Menu( ): $mol_page
 		Main( ): $mol_page
@@ -47565,6 +47661,7 @@ declare namespace $ {
 declare namespace $.$$ {
     class $bog_molefy_app extends $.$bog_molefy_app {
         auto(): void;
+        own_start(): $mol_after_timeout;
         repeats_start(): $mol_after_tick;
         arg(key: string, next?: string | null): string;
         mode(next?: 'own' | null): "own" | null;
@@ -47583,7 +47680,8 @@ declare namespace $.$$ {
         merge(): void;
         merge_run(): void;
         merge_skip(): void;
-        pages(): $.$bog_molefy_login[] | ($mol_view | $.$bog_molefy_entry | $mol_page | $.$bog_molefy_settings)[];
+        wait_rows(): ($mol_button_minor | $.$mol_paragraph | $.$mol_image)[];
+        pages(): ($mol_view | $.$bog_molefy_entry | $mol_page | $.$bog_molefy_settings)[];
         main_body(): ($mol_view | $.$mol_paragraph | $.$bog_molefy_ring)[];
         listed(): boolean;
         view_arg(): {
@@ -47596,20 +47694,15 @@ declare namespace $.$$ {
         list_hint(): string;
         seed(): Promise<void>;
         details(): ($mol_view | $mol_page)[] | ($mol_view | $.$bog_molefy_settings)[] | $.$bog_molefy_entry[];
-        close(): void;
+        close(): Readonly<{
+            [key: string]: string;
+        }> | undefined;
+        leaving(next?: string): string;
+        drawer_toggle(open: string): void;
+        menu_toggle(): void;
+        settings_toggle(): void;
+        slide(next?: string): string;
         target(open: string, kind?: string, op?: string, category?: string): {
-            open: string | null;
-            kind: string | null;
-            op: string | null;
-            category: string | null;
-        };
-        toggle(open: string): {
-            open: string | null;
-            kind: string | null;
-            op: string | null;
-            category: string | null;
-        };
-        menu_arg(): {
             open: string | null;
             kind: string | null;
             op: string | null;
@@ -47619,12 +47712,6 @@ declare namespace $.$$ {
         account_current_icon(): string;
         account_current_balance(): string;
         account_pick_showed(next?: boolean): boolean;
-        settings_arg(): {
-            open: string | null;
-            kind: string | null;
-            op: string | null;
-            category: string | null;
-        };
         search_arg(): {
             open: string | null;
             kind: string | null;

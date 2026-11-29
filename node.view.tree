@@ -10,6 +10,23 @@ $bog_theme_auto $mol_plugin
 	is_light_now false
 	attr * mol_theme <= theme \
 
+$mol_image $mol_view
+	dom_name \img
+	attr *any
+		^
+		src <= uri \
+		title <= hint
+		alt <= title \
+		loading <= loading \lazy
+		decoding <= decoding \async
+		crossOrigin <= cors null
+		width <= natural_width 0
+		height <= natural_height 0
+	event *any
+		load? <=> load? null
+	minimal_width 16
+	minimal_height 16
+
 $mol_paragraph $mol_view
 	line_height 24
 	letter_width 7
@@ -52,10 +69,15 @@ $mol_button_minor $mol_button_typed
 $bog_molefy_swipe $mol_plugin
 	to_left? null
 	to_right? null
+	drag? 0
+	attr *
+		^
+		bog_molefy_swipe_dragging <= dragging false
 	style *
 		^
 		touch-action \pan-y
 		user-select \none
+		--bog_molefy_drag <= drag_px \0px
 	event *
 		^
 		pointerdown? <=> start? null
@@ -828,35 +850,6 @@ $mol_page $mol_view
 			dom_name \footer
 			sub <= foot /$mol_view
 
-$bog_molefy_login $mol_page
-	title @ \Molefy
-	grant? null
-	own? null
-	status? \
-	provider \https://dev-cmyser.github.io/id/
-	body /
-		<= List $mol_list
-			rows /
-				<= Intro $mol_paragraph
-					title @ \Учёт расходов в зашифрованной базе. Данные видите только вы.
-				<= Id $mol_button_major
-					title @ \Войти через Гипер ID
-					click? <=> id_enter? null
-				<= Make $mol_button_minor
-					title @ \Создать ключ
-					click? <=> key_make? null
-				<= Key_label $mol_paragraph
-					title @ \Или вход по своему ключу:
-				<= Key $mol_string
-					hint @ \Ключ с другого устройства
-					value? <=> key? \
-					submit? <=> key_enter? null
-				<= Key_enter $mol_button_minor
-					title @ \Войти по ключу
-					click? <=> key_enter? null
-				<= Status $mol_paragraph
-					title <= status?
-
 $mol_icon_delete $mol_icon path \M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z
 
 $mol_icon_delete_outline $mol_icon path \M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19M8,9H16V19H8V9M15.5,4L14.5,3H9.5L8.5,4H5V6H19V4H15.5Z
@@ -1143,10 +1136,45 @@ $bog_keyqr $mol_list
 		<= Scan $bog_keyqr_scan
 			found? <=> found?
 
+$mol_icon_account_circle $mol_icon path \M12,19.2C9.5,19.2 7.29,17.92 6,16C6.03,14 10,12.9 12,12.9C14,12.9 17.97,14 18,16C16.71,17.92 14.5,19.2 12,19.2M12,5A3,3 0 0,1 15,8A3,3 0 0,1 12,11A3,3 0 0,1 9,8A3,3 0 0,1 12,5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z
+
+$mol_icon_login $mol_icon path \M11 7L9.6 8.4L12.2 11H2V13H12.2L9.6 15.6L11 17L16 12L11 7M20 19H12V21H20C21.1 21 22 20.1 22 19V5C22 3.9 21.1 3 20 3H12V5H20V19Z
+
+$bog_molefy_login $mol_list
+	grant? null
+	own? null
+	status? \
+	provider \https://dev-cmyser.github.io/id/
+	rows /
+		<= Id $mol_button_minor
+			click? <=> id_enter? null
+			sub /
+				<= Id_title $mol_view
+					sub /
+						<= id_title @ \Привязать Гипер ID
+				<= Id_icon $mol_icon_account_circle
+		<= Key_label $mol_paragraph
+			title @ \Ключ с другого устройства:
+		<= Key_row $mol_view
+			sub /
+				<= Key $mol_string
+					hint @ \Вставьте ключ
+					value? <=> key? \
+					submit? <=> key_enter? null
+				<= Key_enter $mol_button_minor
+					hint @ \Войти по ключу
+					click? <=> key_enter? null
+					sub /
+						<= Key_enter_icon $mol_icon_login
+		<= Status $mol_paragraph
+			title <= status?
+
 $bog_molefy_settings $mol_page
 	book $bog_molefy_book
 	close? null
 	leave? null
+	grant? null
+	own? null
 	section? \
 	plugins /
 		<= Swipe $bog_molefy_swipe
@@ -1308,7 +1336,7 @@ $bog_molefy_settings $mol_page
 					title <= restore_status? \
 		<= Key_head $mol_view
 			sub /
-				<= key_title @ \Вход
+				<= key_title @ \Вход и Гипер ID
 		<= Key_list $mol_list
 			rows <= key_rows /
 				<= Lord $mol_paragraph
@@ -1318,8 +1346,11 @@ $bog_molefy_settings $mol_page
 				<= Qr $bog_keyqr
 					key <= account_key
 					Scan null
+				<= Login $bog_molefy_login
+					grant? <=> grant?
+					own? <=> own?
 				<= Leave $mol_button_minor
-					title @ \Выйти
+					title @ \Отвязать Гипер ID
 					click? <=> leave?
 	Category* $mol_expander
 		label /
@@ -1389,6 +1420,9 @@ $bog_molefy_app $mol_view
 		<= Theme $bog_theme_auto
 	sub /
 		<= Frame $mol_view
+			attr *
+				^
+				bog_molefy_app_leaving <= leaving? \
 			sub <= pages /
 	Shade $mol_view
 		event *
@@ -1397,12 +1431,11 @@ $bog_molefy_app $mol_view
 		store <= store null
 	Own_book $bog_molefy_book
 		store <= own_store null
-	Login $bog_molefy_login
-		grant? <=> grant? null
-		own? <=> own_enter? null
 	Wait $mol_page
 		title @ \Molefy
-		body /
+		body <= wait_rows /
+			<= Wait_logo $mol_image
+				uri \bog/molefy/assets/logo.svg
 			<= Wait_text $mol_paragraph
 				title @ \Ждём данные. Если долго, проверьте сеть, ключ или доступ в Гипер ID.
 			<= Wait_leave $mol_button_minor
@@ -1482,10 +1515,14 @@ $bog_molefy_app $mol_view
 						theme_auto <= Theme
 	Main $mol_page
 		title <= account_title @ \Все счета
+		attr *
+			^
+			bog_molefy_app_slide <= slide? \
+			bog_molefy_app_listed <= listed false
 		head /
-			<= Menu_link $mol_link
+			<= Menu_link $mol_button_minor
 				hint @ \Период и счёт
-				arg <= menu_arg *
+				click? <=> menu_toggle? null
 				sub /
 					<= Menu_icon $mol_icon_filter
 			<= Account_title $mol_view
@@ -1506,9 +1543,9 @@ $bog_molefy_app $mol_view
 				arg <= transfer_arg *
 				sub /
 					<= Transfer_icon $mol_icon_swap_horizontal
-			<= Settings_link $mol_link
+			<= Settings_link $mol_button_minor
 				hint @ \Меню
-				arg <= settings_arg *
+				click? <=> settings_toggle? null
 				sub /
 					<= Settings_icon $mol_icon_dots_vertical
 		plugins /
@@ -1657,6 +1694,8 @@ $bog_molefy_app $mol_view
 		book <= Book
 		close? <=> close?
 		leave? <=> leave?
+		grant? <=> grant? null
+		own? <=> own_enter? null
 		account_key <= account_key \
 		account_lord <= account_lord \
 

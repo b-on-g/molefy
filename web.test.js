@@ -7492,6 +7492,17 @@ var $;
             drag(80, 70);
             $mol_assert_equal(log, ['left', 'right']);
         },
+        'content follows finger only along swipe and returns on release'($) {
+            const swipe = $bog_molefy_swipe.make({ $, dom_node: () => $.$mol_dom_context.document.createElement('div') });
+            const at = (x, y) => ({ isPrimary: true, button: 0, clientX: x, clientY: y, pointerId: 1 });
+            swipe.start(at(100, 100));
+            swipe.move(at(95, 140));
+            $mol_assert_equal(swipe.drag(), 0);
+            swipe.move(at(40, 105));
+            $mol_assert_equal(swipe.drag_px(), '-60px');
+            swipe.end(at(40, 105));
+            $mol_assert_equal(swipe.dragging(), false);
+        },
     });
 })($ || ($ = {}));
 
@@ -7526,6 +7537,9 @@ var $;
             $mol_assert_equal($bog_molefy_amount_split('1 027 000,00 ₽'), ['1 027 000', ',00 ₽']);
             $mol_assert_equal($bog_molefy_amount_split('-50,5'), ['-50', ',5']);
             $mol_assert_equal($bog_molefy_amount_split('12'), ['12', '']);
+        },
+        'zero has no minus'() {
+            $mol_assert_equal($bog_molefy_money(-0, ''), $bog_molefy_money(0, ''));
         },
     });
 })($ || ($ = {}));
@@ -7846,25 +7860,33 @@ var $;
         },
         'drawers open over main and swipe turns period'($) {
             const app = app_make($);
-            app.mode('own');
-            $.$mol_state_arg.dict(app.menu_arg());
+            app.menu_toggle();
             $mol_assert_equal(app.pages(), [app.Main(), app.Shade(), app.Menu()]);
-            $.$mol_state_arg.dict(app.menu_arg());
+            app.menu_toggle();
+            $mol_assert_equal(app.leaving(), 'menu');
+            $mol_assert_equal(app.pages(), [app.Main(), app.Shade(), app.Menu()]);
+            $mol_after_mock_warp();
+            $mol_assert_equal(app.leaving(), '');
             $mol_assert_equal(app.pages(), [app.Main()]);
-            $.$mol_state_arg.dict(app.menu_arg());
+            app.menu_toggle();
             app.Menu_swipe().to_left(null);
+            $mol_after_mock_warp();
             $mol_assert_equal(app.pages(), [app.Main()]);
             app.day('2025-03-10');
             app.Main_swipe().to_left(null);
             $mol_assert_equal(app.day(), '2025-04-10');
+            $mol_assert_equal(app.slide(), 'next0');
             app.Main_swipe().to_right(null);
             $mol_assert_equal(app.day(), '2025-03-10');
+            $mol_assert_equal(app.slide(), 'prev1');
         },
-        'choice of entrance'($) {
-            const app = $bog_molefy_app.make({ $ });
-            $mol_assert_equal(app.pages(), [app.Login()]);
-            app.mode('own');
-            $mol_assert_equal(app.pages(), [app.Wait()]);
+        'no entrance screen, Hyper ID lives in settings'($) {
+            const fresh = $bog_molefy_app.make({ $ });
+            $mol_assert_equal(fresh.pages(), [fresh.Wait()]);
+            $mol_assert_equal(fresh.wait_rows(), [fresh.Wait_logo()]);
+            const app = app_make($);
+            const settings = app.Settings();
+            $mol_assert_equal(settings.key_rows().includes(settings.Login()), true);
         },
         async 'own key makes encrypted book, data moves to granted land'($) {
             const app = $bog_molefy_app.make({ $ });
