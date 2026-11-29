@@ -30846,8 +30846,7 @@ var $;
     }
     $.$bog_molefy_range = $bog_molefy_range;
     function $bog_molefy_money(cents, cur) {
-        const digits = cents % 100 ? 2 : 0;
-        const options = { minimumFractionDigits: digits, maximumFractionDigits: digits };
+        const options = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
         if (!/^[A-Z]{3}$/.test(cur))
             return new Intl.NumberFormat('ru-RU', options).format(cents / 100);
         return new Intl.NumberFormat('ru-RU', { ...options, style: 'currency', currency: cur }).format(cents / 100);
@@ -31234,6 +31233,853 @@ var $;
             }
         }
         $$.$bog_molefy_swipe = $bog_molefy_swipe;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$mol_button_major) = class $mol_button_major extends ($.$mol_button_minor) {
+		theme(){
+			return "$mol_theme_base";
+		}
+	};
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/button/major/major.view.css", "[mol_button_major] {\n\tbackground-color: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text);\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+
+
+;
+	($.$bog_molefy_icon) = class $bog_molefy_icon extends ($.$mol_icon) {
+		name(){
+			return "tag";
+		}
+	};
+
+
+;
+	($.$mol_icon_basket) = class $mol_icon_basket extends ($.$mol_icon) {
+		path(){
+			return "M5.5,21C4.72,21 4.04,20.55 3.71,19.9V19.9L1.1,10.44L1,10A1,1 0 0,1 2,9H6.58L11.18,2.43C11.36,2.17 11.66,2 12,2C12.34,2 12.65,2.17 12.83,2.44L17.42,9H22A1,1 0 0,1 23,10L22.96,10.29L20.29,19.9C19.96,20.55 19.28,21 18.5,21H5.5M12,4.74L9,9H15L12,4.74M12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17A2,2 0 0,0 14,15A2,2 0 0,0 12,13Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_home) = class $mol_icon_home extends ($.$mol_icon) {
+		path(){
+			return "M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_car) = class $mol_icon_car extends ($.$mol_icon) {
+		path(){
+			return "M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_silverware) = class $mol_icon_silverware extends ($.$mol_icon) {
+		path(){
+			return "M8.1,13.34L3.91,9.16C2.35,7.59 2.35,5.06 3.91,3.5L10.93,10.5L8.1,13.34M14.88,11.53L13.41,13L20.29,19.88L18.88,21.29L12,14.41L5.12,21.29L3.71,19.88L13.47,10.12C12.76,8.59 13.26,6.44 14.85,4.85C16.76,2.93 19.5,2.57 20.96,4.03C22.43,5.5 22.07,8.24 20.15,10.15C18.56,11.74 16.41,12.24 14.88,11.53Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_silverware_fork) = class $mol_icon_silverware_fork extends ($.$mol_icon) {
+		path(){
+			return "M5.12,21.29L3.71,19.88L13.36,10.22L13.16,10C12.38,9.23 12.38,7.97 13.16,7.19L17.5,2.82L18.43,3.74L15.19,7L16.15,7.94L19.39,4.69L20.31,5.61L17.06,8.85L18,9.81L21.26,6.56L22.18,7.5L17.81,11.84C17.03,12.62 15.77,12.62 15,11.84L14.78,11.64L5.12,21.29Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_silverware_fork_knife) = class $mol_icon_silverware_fork_knife extends ($.$mol_icon) {
+		path(){
+			return "M11,9H9V2H7V9H5V2H3V9C3,11.12 4.66,12.84 6.75,12.97V22H9.25V12.97C11.34,12.84 13,11.12 13,9V2H11V9M16,6V14H18.5V22H21V2C18.24,2 16,4.24 16,6Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_train) = class $mol_icon_train extends ($.$mol_icon) {
+		path(){
+			return "M12,2C8,2 4,2.5 4,6V15.5A3.5,3.5 0 0,0 7.5,19L6,20.5V21H8.23L10.23,19H14L16,21H18V20.5L16.5,19A3.5,3.5 0 0,0 20,15.5V6C20,2.5 16.42,2 12,2M7.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,14A1.5,1.5 0 0,1 9,15.5A1.5,1.5 0 0,1 7.5,17M11,10H6V6H11V10M13,10V6H18V10H13M16.5,17A1.5,1.5 0 0,1 15,15.5A1.5,1.5 0 0,1 16.5,14A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 16.5,17Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_toothbrush) = class $mol_icon_toothbrush extends ($.$mol_icon) {
+		path(){
+			return "M12.91 6.43L15.03 8.55L16.09 7.5L15.03 6.43L17.86 3.6L18.92 4.66L20 3.6L17.86 1.5M3 20.57L4.43 22L14.5 11.9L16.63 11.19L21.4 6.43C22.18 5.65 22.18 4.38 21.4 3.6L15.55 9.44L13.43 10.15Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_glass_cocktail) = class $mol_icon_glass_cocktail extends ($.$mol_icon) {
+		path(){
+			return "M7.5,7L5.5,5H18.5L16.5,7M11,13V19H6V21H18V19H13V13L21,5V3H3V5L11,13Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_soccer) = class $mol_icon_soccer extends ($.$mol_icon) {
+		path(){
+			return "M16.93 17.12L16.13 15.76L17.59 11.39L19 10.92L20 11.67C20 11.7 20 11.75 20 11.81C20 11.88 20.03 11.94 20.03 12C20.03 13.97 19.37 15.71 18.06 17.21L16.93 17.12M9.75 15L8.38 10.97L12 8.43L15.62 10.97L14.25 15H9.75M12 20.03C11.12 20.03 10.29 19.89 9.5 19.61L8.81 18.1L9.47 17H14.58L15.19 18.1L14.5 19.61C13.71 19.89 12.88 20.03 12 20.03M5.94 17.21C5.41 16.59 4.95 15.76 4.56 14.75C4.17 13.73 3.97 12.81 3.97 12C3.97 11.94 4 11.88 4 11.81C4 11.75 4 11.7 4 11.67L5 10.92L6.41 11.39L7.87 15.76L7.07 17.12L5.94 17.21M11 5.29V6.69L7 9.46L5.66 9.04L5.24 7.68C5.68 7 6.33 6.32 7.19 5.66S8.87 4.57 9.65 4.35L11 5.29M14.35 4.35C15.13 4.57 15.95 5 16.81 5.66C17.67 6.32 18.32 7 18.76 7.68L18.34 9.04L17 9.47L13 6.7V5.29L14.35 4.35M4.93 4.93C3 6.89 2 9.25 2 12S3 17.11 4.93 19.07 9.25 22 12 22 17.11 21 19.07 19.07 22 14.75 22 12 21 6.89 19.07 4.93 14.75 2 12 2 6.89 3 4.93 4.93Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_taxi) = class $mol_icon_taxi extends ($.$mol_icon) {
+		path(){
+			return "M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H15V3H9V5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_thermometer) = class $mol_icon_thermometer extends ($.$mol_icon) {
+		path(){
+			return "M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 4A1 1 0 0 1 13 5V8H11V5A1 1 0 0 1 12 4Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_tshirt_crew) = class $mol_icon_tshirt_crew extends ($.$mol_icon) {
+		path(){
+			return "M16,21H8A1,1 0 0,1 7,20V12.07L5.7,13.07C5.31,13.46 4.68,13.46 4.29,13.07L1.46,10.29C1.07,9.9 1.07,9.27 1.46,8.88L7.34,3H9C9,4.1 10.34,5 12,5C13.66,5 15,4.1 15,3H16.66L22.54,8.88C22.93,9.27 22.93,9.9 22.54,10.29L19.71,13.12C19.32,13.5 18.69,13.5 18.3,13.12L17,12.12V20A1,1 0 0,1 16,21";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_phone) = class $mol_icon_phone extends ($.$mol_icon) {
+		path(){
+			return "M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_gift) = class $mol_icon_gift extends ($.$mol_icon) {
+		path(){
+			return "M9.06,1.93C7.17,1.92 5.33,3.74 6.17,6H3A2,2 0 0,0 1,8V10A1,1 0 0,0 2,11H11V8H13V11H22A1,1 0 0,0 23,10V8A2,2 0 0,0 21,6H17.83C19,2.73 14.6,0.42 12.57,3.24L12,4L11.43,3.22C10.8,2.33 9.93,1.94 9.06,1.93M9,4C9.89,4 10.34,5.08 9.71,5.71C9.08,6.34 8,5.89 8,5A1,1 0 0,1 9,4M15,4C15.89,4 16.34,5.08 15.71,5.71C15.08,6.34 14,5.89 14,5A1,1 0 0,1 15,4M2,12V20A2,2 0 0,0 4,22H20A2,2 0 0,0 22,20V12H13V20H11V12H2Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_cat) = class $mol_icon_cat extends ($.$mol_icon) {
+		path(){
+			return "M12,8L10.67,8.09C9.81,7.07 7.4,4.5 5,4.5C5,4.5 3.03,7.46 4.96,11.41C4.41,12.24 4.07,12.67 4,13.66L2.07,13.95L2.28,14.93L4.04,14.67L4.18,15.38L2.61,16.32L3.08,17.21L4.53,16.32C5.68,18.76 8.59,20 12,20C15.41,20 18.32,18.76 19.47,16.32L20.92,17.21L21.39,16.32L19.82,15.38L19.96,14.67L21.72,14.93L21.93,13.95L20,13.66C19.93,12.67 19.59,12.24 19.04,11.41C20.97,7.46 19,4.5 19,4.5C16.6,4.5 14.19,7.07 13.33,8.09L12,8M9,11A1,1 0 0,1 10,12A1,1 0 0,1 9,13A1,1 0 0,1 8,12A1,1 0 0,1 9,11M15,11A1,1 0 0,1 16,12A1,1 0 0,1 15,13A1,1 0 0,1 14,12A1,1 0 0,1 15,11M11,14H13L12.3,15.39C12.5,16.03 13.06,16.5 13.75,16.5A1.5,1.5 0 0,0 15.25,15H15.75A2,2 0 0,1 13.75,17C13,17 12.35,16.59 12,16V16H12C11.65,16.59 11,17 10.25,17A2,2 0 0,1 8.25,15H8.75A1.5,1.5 0 0,0 10.25,16.5C10.94,16.5 11.5,16.03 11.7,15.39L11,14Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_circle_multiple) = class $mol_icon_circle_multiple extends ($.$mol_icon) {
+		path(){
+			return "M15 4A8 8 0 1 1 7 12A8 8 0 0 1 15 4M3 12A6 6 0 0 0 7 17.65V19.74A8 8 0 0 1 7 4.26V6.35A6 6 0 0 0 3 12Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_piggy_bank) = class $mol_icon_piggy_bank extends ($.$mol_icon) {
+		path(){
+			return "M19.83 7.5L17.56 5.23C17.63 4.81 17.74 4.42 17.88 4.08C17.96 3.9 18 3.71 18 3.5C18 2.67 17.33 2 16.5 2C14.86 2 13.41 2.79 12.5 4H7.5C4.46 4 2 6.46 2 9.5S4.5 21 4.5 21H10V19H12V21H17.5L19.18 15.41L22 14.47V7.5H19.83M13 9H8V7H13V9M16 11C15.45 11 15 10.55 15 10S15.45 9 16 9C16.55 9 17 9.45 17 10S16.55 11 16 11Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_bank) = class $mol_icon_bank extends ($.$mol_icon) {
+		path(){
+			return "M11.5,1L2,6V8H21V6M16,10V17H19V10M2,22H21V19H2M10,10V17H13V10M4,10V17H7V10H4Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_file) = class $mol_icon_file extends ($.$mol_icon) {
+		path(){
+			return "M13,9V3.5L18.5,9M6,2C4.89,2 4,2.89 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2H6Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_file_document) = class $mol_icon_file_document extends ($.$mol_icon) {
+		path(){
+			return "M13,9H18.5L13,3.5V9M6,2H14L20,8V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V4C4,2.89 4.89,2 6,2M15,18V16H6V18H15M18,14V12H6V14H18Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_devices) = class $mol_icon_devices extends ($.$mol_icon) {
+		path(){
+			return "M3 6H21V4H3C1.9 4 1 4.9 1 6V18C1 19.1 1.9 20 3 20H7V18H3V6M13 12H9V13.78C8.39 14.33 8 15.11 8 16C8 16.89 8.39 17.67 9 18.22V20H13V18.22C13.61 17.67 14 16.88 14 16S13.61 14.33 13 13.78V12M11 17.5C10.17 17.5 9.5 16.83 9.5 16S10.17 14.5 11 14.5 12.5 15.17 12.5 16 11.83 17.5 11 17.5M22 8H16C15.5 8 15 8.5 15 9V19C15 19.5 15.5 20 16 20H22C22.5 20 23 19.5 23 19V9C23 8.5 22.5 8 22 8M21 18H17V10H21V18Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_account_group) = class $mol_icon_account_group extends ($.$mol_icon) {
+		path(){
+			return "M12,5.5A3.5,3.5 0 0,1 15.5,9A3.5,3.5 0 0,1 12,12.5A3.5,3.5 0 0,1 8.5,9A3.5,3.5 0 0,1 12,5.5M5,8C5.56,8 6.08,8.15 6.53,8.42C6.38,9.85 6.8,11.27 7.66,12.38C7.16,13.34 6.16,14 5,14A3,3 0 0,1 2,11A3,3 0 0,1 5,8M19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14C17.84,14 16.84,13.34 16.34,12.38C17.2,11.27 17.62,9.85 17.47,8.42C17.92,8.15 18.44,8 19,8M5.5,18.25C5.5,16.18 8.41,14.5 12,14.5C15.59,14.5 18.5,16.18 18.5,18.25V20H5.5V18.25M0,20V18.5C0,17.11 1.89,15.94 4.45,15.6C3.86,16.28 3.5,17.22 3.5,18.25V20H0M24,20H20.5V18.25C20.5,17.22 20.14,16.28 19.55,15.6C22.11,15.94 24,17.11 24,18.5V20Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_bullhorn) = class $mol_icon_bullhorn extends ($.$mol_icon) {
+		path(){
+			return "M12,8H4A2,2 0 0,0 2,10V14A2,2 0 0,0 4,16H5V20A1,1 0 0,0 6,21H8A1,1 0 0,0 9,20V16H12L17,20V4L12,8M21.5,12C21.5,13.71 20.54,15.26 19,16V8C20.53,8.75 21.5,10.3 21.5,12Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_briefcase) = class $mol_icon_briefcase extends ($.$mol_icon) {
+		path(){
+			return "M10,2H14A2,2 0 0,1 16,4V6H20A2,2 0 0,1 22,8V19A2,2 0 0,1 20,21H4C2.89,21 2,20.1 2,19V8C2,6.89 2.89,6 4,6H8V4C8,2.89 8.89,2 10,2M14,6V4H10V6H14Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_school) = class $mol_icon_school extends ($.$mol_icon) {
+		path(){
+			return "M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_book) = class $mol_icon_book extends ($.$mol_icon) {
+		path(){
+			return "M18,22A2,2 0 0,0 20,20V4C20,2.89 19.1,2 18,2H12V9L9.5,7.5L7,9V2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_book_open) = class $mol_icon_book_open extends ($.$mol_icon) {
+		path(){
+			return "M13,12H20V13.5H13M13,9.5H20V11H13M13,14.5H20V16H13M21,4H3A2,2 0 0,0 1,6V19A2,2 0 0,0 3,21H21A2,2 0 0,0 23,19V6A2,2 0 0,0 21,4M21,19H12V6H21";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_pill) = class $mol_icon_pill extends ($.$mol_icon) {
+		path(){
+			return "M4.22,11.29L11.29,4.22C13.64,1.88 17.43,1.88 19.78,4.22C22.12,6.56 22.12,10.36 19.78,12.71L12.71,19.78C10.36,22.12 6.56,22.12 4.22,19.78C1.88,17.43 1.88,13.64 4.22,11.29M5.64,12.71C4.59,13.75 4.24,15.24 4.6,16.57L10.59,10.59L14.83,14.83L18.36,11.29C19.93,9.73 19.93,7.2 18.36,5.64C16.8,4.07 14.27,4.07 12.71,5.64L5.64,12.71Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_hammer) = class $mol_icon_hammer extends ($.$mol_icon) {
+		path(){
+			return "M2 19.63L13.43 8.2L12.72 7.5L14.14 6.07L12 3.89C13.2 2.7 15.09 2.7 16.27 3.89L19.87 7.5L18.45 8.91H21.29L22 9.62L18.45 13.21L17.74 12.5V9.62L16.27 11.04L15.56 10.33L4.13 21.76L2 19.63Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_hammer_wrench) = class $mol_icon_hammer_wrench extends ($.$mol_icon) {
+		path(){
+			return "M13.78 15.3L19.78 21.3L21.89 19.14L15.89 13.14L13.78 15.3M17.5 10.1C17.11 10.1 16.69 10.05 16.36 9.91L4.97 21.25L2.86 19.14L10.27 11.74L8.5 9.96L7.78 10.66L6.33 9.25V12.11L5.63 12.81L2.11 9.25L2.81 8.55H5.62L4.22 7.14L7.78 3.58C8.95 2.41 10.83 2.41 12 3.58L9.89 5.74L11.3 7.14L10.59 7.85L12.38 9.63L14.2 7.75C14.06 7.42 14 7 14 6.63C14 4.66 15.56 3.11 17.5 3.11C18.09 3.11 18.61 3.25 19.08 3.53L16.41 6.2L17.91 7.7L20.58 5.03C20.86 5.5 21 6 21 6.63C21 8.55 19.45 10.1 17.5 10.1Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_hand) = class $mol_icon_hand extends ($.$mol_icon) {
+		path(){
+			return "M6.58,19H14.58V22H6.58V19M19.74,11.6C19.55,11.4 19.29,11.28 19,11.28L18.78,11.31L15.58,13V11.83L16.09,2.9C16.12,2.35 15.7,1.87 15.15,1.84C14.6,1.81 14.12,2.23 14.09,2.78L13.82,7.47H13.58L12.54,7.58V2C12.54,1.45 12.09,1 11.54,1C11,1 10.54,1.45 10.54,2V8.41L9.72,8.78L9.03,3.32C8.96,2.77 8.46,2.38 7.91,2.45C7.36,2.5 6.97,3 7.04,3.57L7.81,9.63L7.43,9.8C7.3,9.85 7.18,9.93 7.07,10L5.97,6.11C5.81,5.54 5.25,5.2 4.71,5.34C4.18,5.5 3.88,6.08 4.04,6.65L6.61,15.77C6.61,15.8 6.63,15.84 6.64,15.87L6.67,16H6.68C6.9,16.57 7.47,17 8.08,17H14.58C14.97,17 15.32,16.84 15.58,16.57L20.5,12.37L19.74,11.6Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_hand_coin) = class $mol_icon_hand_coin extends ($.$mol_icon) {
+		path(){
+			return "M16 12C18.76 12 21 9.76 21 7S18.76 2 16 2 11 4.24 11 7 13.24 12 16 12M21.45 17.6C21.06 17.2 20.57 17 20 17H13L10.92 16.27L11.25 15.33L13 16H15.8C16.15 16 16.43 15.86 16.66 15.63S17 15.12 17 14.81C17 14.27 16.74 13.9 16.22 13.69L8.95 11H7V20L14 22L22.03 19C22.04 18.47 21.84 18 21.45 17.6M5 11H.984V22H5V11Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_sack) = class $mol_icon_sack extends ($.$mol_icon) {
+		path(){
+			return "M16,9C20,11 21,18 21,18C21,18 22,22 16,22C10,22 8,22 8,22C2,22 3,18 3,18C3,18 4,11 8,9M14,4L12,2L10,4L6,2L8,7H16L18,2L14,4Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_airplane) = class $mol_icon_airplane extends ($.$mol_icon) {
+		path(){
+			return "M20.56 3.91C21.15 4.5 21.15 5.45 20.56 6.03L16.67 9.92L18.79 19.11L17.38 20.53L13.5 13.1L9.6 17L9.96 19.47L8.89 20.53L7.13 17.35L3.94 15.58L5 14.5L7.5 14.87L11.37 11L3.94 7.09L5.36 5.68L14.55 7.8L18.44 3.91C19 3.33 20 3.33 20.56 3.91Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_baby) = class $mol_icon_baby extends ($.$mol_icon) {
+		path(){
+			return "M18.5,4A2.5,2.5 0 0,1 21,6.5A2.5,2.5 0 0,1 18.5,9A2.5,2.5 0 0,1 16,6.5A2.5,2.5 0 0,1 18.5,4M4.5,20A1.5,1.5 0 0,1 3,18.5A1.5,1.5 0 0,1 4.5,17H11.5A1.5,1.5 0 0,1 13,18.5A1.5,1.5 0 0,1 11.5,20H4.5M16.09,19L14.69,15H11L6.75,10.75C6.75,10.75 9,8.25 12.5,8.25C15.5,8.25 15.85,9.25 16.06,9.87L18.92,18C19.2,18.78 18.78,19.64 18,19.92C17.22,20.19 16.36,19.78 16.09,19Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_baby_carriage) = class $mol_icon_baby_carriage extends ($.$mol_icon) {
+		path(){
+			return "M13,2V10H21A8,8 0 0,0 13,2M19.32,15.89C20.37,14.54 21,12.84 21,11H6.44L5.5,9H2V11H4.22C4.22,11 6.11,15.07 6.34,15.42C5.24,16 4.5,17.17 4.5,18.5A3.5,3.5 0 0,0 8,22C9.76,22 11.22,20.7 11.46,19H13.54C13.78,20.7 15.24,22 17,22A3.5,3.5 0 0,0 20.5,18.5C20.5,17.46 20.04,16.53 19.32,15.89M8,20A1.5,1.5 0 0,1 6.5,18.5A1.5,1.5 0 0,1 8,17A1.5,1.5 0 0,1 9.5,18.5A1.5,1.5 0 0,1 8,20M17,20A1.5,1.5 0 0,1 15.5,18.5A1.5,1.5 0 0,1 17,17A1.5,1.5 0 0,1 18.5,18.5A1.5,1.5 0 0,1 17,20Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_cart) = class $mol_icon_cart extends ($.$mol_icon) {
+		path(){
+			return "M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_wallet) = class $mol_icon_wallet extends ($.$mol_icon) {
+		path(){
+			return "M21,18V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5A2,2 0 0,1 5,3H19A2,2 0 0,1 21,5V6H12C10.89,6 10,6.9 10,8V16A2,2 0 0,0 12,18M12,16H22V8H12M16,13.5A1.5,1.5 0 0,1 14.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,12A1.5,1.5 0 0,1 16,13.5Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_credit_card) = class $mol_icon_credit_card extends ($.$mol_icon) {
+		path(){
+			return "M20 4H4A2 2 0 0 0 2 6V18A2 2 0 0 0 4 20H20A2 2 0 0 0 22 18V6A2 2 0 0 0 20 4M20 11H4V8H20Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_safe) = class $mol_icon_safe extends ($.$mol_icon) {
+		path(){
+			return "M4,4A2,2 0 0,0 2,6V17A2,2 0 0,0 4,19V20H6V19H17V20H19V19A2,2 0 0,0 21,17V16H22V14H21V9H22V7H21V6A2,2 0 0,0 19,4H4M4,6H19V17H4V6M13.5,7.5A4,4 0 0,0 9.5,11.5A4,4 0 0,0 13.5,15.5A4,4 0 0,0 17.5,11.5A4,4 0 0,0 13.5,7.5M5,9V14H7V9H5M13.5,9.5A2,2 0 0,1 15.5,11.5A2,2 0 0,1 13.5,13.5A2,2 0 0,1 11.5,11.5A2,2 0 0,1 13.5,9.5Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_tag) = class $mol_icon_tag extends ($.$mol_icon) {
+		path(){
+			return "M5.5,7A1.5,1.5 0 0,1 4,5.5A1.5,1.5 0 0,1 5.5,4A1.5,1.5 0 0,1 7,5.5A1.5,1.5 0 0,1 5.5,7M21.41,11.58L12.41,2.58C12.05,2.22 11.55,2 11,2H4C2.89,2 2,2.89 2,4V11C2,11.55 2.22,12.05 2.59,12.41L11.58,21.41C11.95,21.77 12.45,22 13,22C13.55,22 14.05,21.77 14.41,21.41L21.41,14.41C21.78,14.05 22,13.55 22,13C22,12.44 21.77,11.94 21.41,11.58Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_swap_horizontal) = class $mol_icon_swap_horizontal extends ($.$mol_icon) {
+		path(){
+			return "M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    const icons = {
+        food: $mol_icon_basket, home: $mol_icon_home, car: $mol_icon_car, cafe: $mol_icon_silverware_fork_knife, bus: $mol_icon_train,
+        hygiene: $mol_icon_toothbrush, fun: $mol_icon_glass_cocktail, sport: $mol_icon_soccer, taxi: $mol_icon_taxi, health: $mol_icon_thermometer,
+        clothes: $mol_icon_tshirt_crew, phone: $mol_icon_phone, gift: $mol_icon_gift, pet: $mol_icon_cat, cash: $mol_icon_circle_multiple,
+        piggy: $mol_icon_piggy_bank, bank: $mol_icon_bank, bill: $mol_icon_file_document, gadget: $mol_icon_devices, family: $mol_icon_account_group,
+        promo: $mol_icon_bullhorn, work: $mol_icon_briefcase, study: $mol_icon_school, book: $mol_icon_book_open, pill: $mol_icon_pill,
+        hammer: $mol_icon_hammer_wrench, debt: $mol_icon_hand_coin, chart: $mol_icon_sack, plane: $mol_icon_airplane, baby: $mol_icon_baby_carriage,
+        cart: $mol_icon_cart, wallet: $mol_icon_wallet, card: $mol_icon_credit_card, safe: $mol_icon_safe, tag: $mol_icon_tag, transfer: $mol_icon_swap_horizontal,
+    };
+    $.$bog_molefy_icon_names = Object.keys(icons);
+    const legacy = {
+        0: 'bill', 2: 'bank', 11: 'promo', 13: 'car', 15: 'card', 16: 'pet', 18: 'work', 20: 'clothes', 21: 'cash', 22: 'phone', 27: 'gadget', 28: 'pill',
+        30: 'cafe', 34: 'fun', 39: 'food', 43: 'gift', 47: 'health', 52: 'book', 53: 'chart', 54: 'piggy', 60: 'home', 71: 'sport', 76: 'taxi',
+        80: 'hygiene', 83: 'bus', 86: 'study', 94: 'family', 96: 'tag', 101: 'cart', 104: 'debt',
+    };
+    const words = [
+        [/ед[аы]|продукт|food|grocer/i, 'food'], [/дом|жиль|house|home|rent/i, 'home'], [/такси|taxi/i, 'taxi'], [/машин|авто|car$/i, 'car'],
+        [/кафе|рест|eating|cafe/i, 'cafe'], [/транспорт|transport/i, 'bus'], [/гигиен|toilet/i, 'hygiene'], [/развлеч|entertain/i, 'fun'],
+        [/спорт|sport/i, 'sport'], [/здоров|health/i, 'health'], [/одежд|cloth/i, 'clothes'], [/связь|communic/i, 'phone'], [/подар|gift/i, 'gift'],
+        [/питом|pets?/i, 'pet'], [/зарплат|доход|налич|salary|cash/i, 'cash'], [/сбереж|копил|кубыш|saving/i, 'piggy'], [/депоз|банк|deposit/i, 'bank'],
+        [/счет|налог|нолог|bills/i, 'bill'], [/гадж|техник/i, 'gadget'], [/семь|family/i, 'family'], [/обуч|образ|стипен|educ/i, 'study'],
+        [/медиц|лекар/i, 'pill'], [/долг|друз/i, 'debt'], [/инвест/i, 'chart'], [/продвиж|реклам/i, 'promo'], [/работ|фриланс/i, 'work'],
+    ];
+    function $bog_molefy_icon_legacy(code) {
+        return legacy[code] ?? '';
+    }
+    $.$bog_molefy_icon_legacy = $bog_molefy_icon_legacy;
+    function $bog_molefy_icon_guess(title, fallback) {
+        return words.find(([word]) => word.test(title))?.[1] ?? fallback;
+    }
+    $.$bog_molefy_icon_guess = $bog_molefy_icon_guess;
+    function $bog_molefy_icon_path(name) {
+        return (icons[name] ?? icons.tag).make({}).path();
+    }
+    $.$bog_molefy_icon_path = $bog_molefy_icon_path;
+    const colors = {
+        food: '#ee7fab', home: '#5ba9dd', car: '#6f7f9c', cafe: '#6cc493', bus: '#ef7a74', hygiene: '#56789f', fun: '#eb9a3f', sport: '#5fbca2',
+        taxi: '#dc9c12', health: '#e14848', clothes: '#a865cf', phone: '#a984ad', gift: '#bf9a9a', pet: '#5fc792', cash: '#4f9a52', bill: '#d9a90f',
+        chart: '#5fae84', piggy: '#6bbf4e', bank: '#5560c0', gadget: '#22c9b8', study: '#1fb8d8', card: '#e14848', wallet: '#22b98a', transfer: '#6cc493',
+    };
+    const palette = ['#ee7fab', '#5ba9dd', '#6f7f9c', '#ef7a74', '#dc9c12', '#6cc493', '#a865cf', '#eb9a3f', '#56789f', '#e14848', '#5fbca2', '#a984ad'];
+    function $bog_molefy_icon_color(name) {
+        const index = Math.max(0, $.$bog_molefy_icon_names.indexOf(name));
+        return colors[name] ?? palette[index % palette.length];
+    }
+    $.$bog_molefy_icon_color = $bog_molefy_icon_color;
+    function $bog_molefy_icon_ink(name) {
+        return `color-mix( in srgb, ${$bog_molefy_icon_color(name)} 72%, black )`;
+    }
+    $.$bog_molefy_icon_ink = $bog_molefy_icon_ink;
+})($ || ($ = {}));
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $bog_molefy_icon extends $.$bog_molefy_icon {
+            path() {
+                return $.$bog_molefy_icon_path(this.name());
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $bog_molefy_icon.prototype, "path", null);
+        $$.$bog_molefy_icon = $bog_molefy_icon;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("bog/molefy/icon/icon.view.css", "[bog_molefy_icon] > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .85px;\n\tstroke-linejoin: round;\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$bog_molefy_amount) = class $bog_molefy_amount extends ($.$mol_view) {
+		whole(){
+			return "";
+		}
+		Whole(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.whole())]);
+			return obj;
+		}
+		rest(){
+			return "";
+		}
+		Rest(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.rest())]);
+			return obj;
+		}
+		value(){
+			return "";
+		}
+		sub(){
+			return [(this.Whole()), (this.Rest())];
+		}
+	};
+	($mol_mem(($.$bog_molefy_amount.prototype), "Whole"));
+	($mol_mem(($.$bog_molefy_amount.prototype), "Rest"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    function $bog_molefy_amount_split(text) {
+        const found = /^(.*?\d)(,\d+)?(\D*)$/.exec(text);
+        if (!found)
+            return [text, ''];
+        return [found[1], (found[2] ?? '') + found[3]];
+    }
+    $.$bog_molefy_amount_split = $bog_molefy_amount_split;
+})($ || ($ = {}));
+(function ($) {
+    var $$;
+    (function ($$) {
+        class $bog_molefy_amount extends $.$bog_molefy_amount {
+            whole() {
+                return $.$bog_molefy_amount_split(this.value())[0];
+            }
+            rest() {
+                return $.$bog_molefy_amount_split(this.value())[1];
+            }
+        }
+        $$.$bog_molefy_amount = $bog_molefy_amount;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        $mol_style_define($bog_molefy_amount, {
+            display: 'inline-flex',
+            align: { items: 'baseline' },
+            whiteSpace: 'nowrap',
+            Rest: {
+                font: { size: '.7em' },
+            },
+        });
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+	($.$mol_check_list) = class $mol_check_list extends ($.$mol_view) {
+		option_checked(id, next){
+			if(next !== undefined) return next;
+			return false;
+		}
+		option_title(id){
+			return "";
+		}
+		option_label(id){
+			return [(this.option_title(id))];
+		}
+		enabled(){
+			return true;
+		}
+		option_enabled(id){
+			return (this.enabled());
+		}
+		option_hint(id){
+			return "";
+		}
+		items(){
+			return [];
+		}
+		dictionary(){
+			return {};
+		}
+		Option(id){
+			const obj = new this.$.$mol_check();
+			(obj.checked) = (next) => ((this.option_checked(id, next)));
+			(obj.label) = () => ((this.option_label(id)));
+			(obj.enabled) = () => ((this.option_enabled(id)));
+			(obj.hint) = () => ((this.option_hint(id)));
+			(obj.minimal_height) = () => (24);
+			return obj;
+		}
+		options(){
+			return {};
+		}
+		keys(){
+			return [];
+		}
+		sub(){
+			return (this.items());
+		}
+	};
+	($mol_mem_key(($.$mol_check_list.prototype), "option_checked"));
+	($mol_mem_key(($.$mol_check_list.prototype), "Option"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        /**
+         * List of checkboxes
+         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_check_list_demo
+         */
+        class $mol_check_list extends $.$mol_check_list {
+            options() {
+                return {};
+            }
+            dictionary(next) {
+                return next ?? {};
+            }
+            option_checked(id, next) {
+                const prev = this.dictionary();
+                if (next === undefined)
+                    return prev[id] ?? null;
+                const next_rec = { ...prev, [id]: next };
+                if (next === null)
+                    delete next_rec[id];
+                return this.dictionary(next_rec)[id] ?? null;
+            }
+            keys() {
+                return Object.keys(this.options());
+            }
+            items() {
+                return this.keys().map(key => this.Option(key));
+            }
+            option_title(key) {
+                return this.options()[key] || key;
+            }
+        }
+        __decorate([
+            $mol_mem
+        ], $mol_check_list.prototype, "keys", null);
+        __decorate([
+            $mol_mem
+        ], $mol_check_list.prototype, "items", null);
+        $$.$mol_check_list = $mol_check_list;
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
+    $mol_style_attach("mol/check/list/list.view.css", "[mol_check_list] {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\tflex: 1 1 auto;\n\tborder-radius: var(--mol_gap_round);\n\tgap: 1px;\n}\n\n[mol_check_list_option] {\n\tflex: 0 1 auto;\n}\n\n[mol_check_list_option]:where([mol_check_checked=\"true\"]) {\n\ttext-shadow: 0 0;\n\tcolor: var(--mol_theme_current);\n}\n\n[mol_check_list_option]:where([mol_check_checked=\"true\"][disabled]) {\n\tcolor: var(--mol_theme_text);\n}\n");
+})($ || ($ = {}));
+
+;
+	($.$mol_switch) = class $mol_switch extends ($.$mol_check_list) {
+		value(next){
+			if(next !== undefined) return next;
+			return "";
+		}
+	};
+	($mol_mem(($.$mol_switch.prototype), "value"));
+
+
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        /**
+         * Buttons which switching the state
+         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_switch_demo
+         */
+        class $mol_switch extends $.$mol_switch {
+            value(next) {
+                return $mol_state_session.value(`${this}.value()`, next) ?? '';
+            }
+            option_checked(key, next) {
+                if (next === undefined)
+                    return this.value() == key;
+                this.value(next ? key : '');
+                return next;
+            }
+        }
+        $$.$mol_switch = $mol_switch;
     })($$ = $.$$ || ($.$$ = {}));
 })($ || ($ = {}));
 
@@ -31861,182 +32707,9 @@ var $;
 })($ || ($ = {}));
 
 ;
-	($.$mol_button_major) = class $mol_button_major extends ($.$mol_button_minor) {
-		theme(){
-			return "$mol_theme_base";
-		}
-	};
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("mol/button/major/major.view.css", "[mol_button_major] {\n\tbackground-color: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text);\n}\n");
-})($ || ($ = {}));
-
-;
-"use strict";
-
-
-;
-	($.$mol_check_list) = class $mol_check_list extends ($.$mol_view) {
-		option_checked(id, next){
-			if(next !== undefined) return next;
-			return false;
-		}
-		option_title(id){
-			return "";
-		}
-		option_label(id){
-			return [(this.option_title(id))];
-		}
-		enabled(){
-			return true;
-		}
-		option_enabled(id){
-			return (this.enabled());
-		}
-		option_hint(id){
-			return "";
-		}
-		items(){
-			return [];
-		}
-		dictionary(){
-			return {};
-		}
-		Option(id){
-			const obj = new this.$.$mol_check();
-			(obj.checked) = (next) => ((this.option_checked(id, next)));
-			(obj.label) = () => ((this.option_label(id)));
-			(obj.enabled) = () => ((this.option_enabled(id)));
-			(obj.hint) = () => ((this.option_hint(id)));
-			(obj.minimal_height) = () => (24);
-			return obj;
-		}
-		options(){
-			return {};
-		}
-		keys(){
-			return [];
-		}
-		sub(){
-			return (this.items());
-		}
-	};
-	($mol_mem_key(($.$mol_check_list.prototype), "option_checked"));
-	($mol_mem_key(($.$mol_check_list.prototype), "Option"));
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        /**
-         * List of checkboxes
-         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_check_list_demo
-         */
-        class $mol_check_list extends $.$mol_check_list {
-            options() {
-                return {};
-            }
-            dictionary(next) {
-                return next ?? {};
-            }
-            option_checked(id, next) {
-                const prev = this.dictionary();
-                if (next === undefined)
-                    return prev[id] ?? null;
-                const next_rec = { ...prev, [id]: next };
-                if (next === null)
-                    delete next_rec[id];
-                return this.dictionary(next_rec)[id] ?? null;
-            }
-            keys() {
-                return Object.keys(this.options());
-            }
-            items() {
-                return this.keys().map(key => this.Option(key));
-            }
-            option_title(key) {
-                return this.options()[key] || key;
-            }
-        }
-        __decorate([
-            $mol_mem
-        ], $mol_check_list.prototype, "keys", null);
-        __decorate([
-            $mol_mem
-        ], $mol_check_list.prototype, "items", null);
-        $$.$mol_check_list = $mol_check_list;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("mol/check/list/list.view.css", "[mol_check_list] {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\tflex: 1 1 auto;\n\tborder-radius: var(--mol_gap_round);\n\tgap: 1px;\n}\n\n[mol_check_list_option] {\n\tflex: 0 1 auto;\n}\n\n[mol_check_list_option]:where([mol_check_checked=\"true\"]) {\n\ttext-shadow: 0 0;\n\tcolor: var(--mol_theme_current);\n}\n\n[mol_check_list_option]:where([mol_check_checked=\"true\"][disabled]) {\n\tcolor: var(--mol_theme_text);\n}\n");
-})($ || ($ = {}));
-
-;
-	($.$mol_switch) = class $mol_switch extends ($.$mol_check_list) {
-		value(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-	};
-	($mol_mem(($.$mol_switch.prototype), "value"));
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        /**
-         * Buttons which switching the state
-         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_switch_demo
-         */
-        class $mol_switch extends $.$mol_switch {
-            value(next) {
-                return $mol_state_session.value(`${this}.value()`, next) ?? '';
-            }
-            option_checked(key, next) {
-                if (next === undefined)
-                    return this.value() == key;
-                this.value(next ? key : '');
-                return next;
-            }
-        }
-        $$.$mol_switch = $mol_switch;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-	($.$bog_molefy_icon) = class $bog_molefy_icon extends ($.$mol_icon) {
-		name(){
-			return "tag";
-		}
-	};
-
-
-;
-	($.$mol_icon_food) = class $mol_icon_food extends ($.$mol_icon) {
+	($.$mol_icon_filter) = class $mol_icon_filter extends ($.$mol_icon) {
 		path(){
-			return "M18.06 23H19.72C20.56 23 21.25 22.35 21.35 21.53L23 5.05H18V1H16.03V5.05H11.06L11.36 7.39C13.07 7.86 14.67 8.71 15.63 9.65C17.07 11.07 18.06 12.54 18.06 14.94V23M1 22V21H16.03V22C16.03 22.54 15.58 23 15 23H2C1.45 23 1 22.54 1 22M16.03 15C16.03 7 1 7 1 15H16.03M1 17H16V19H1V17Z";
+			return "M14,12V19.88C14.04,20.18 13.94,20.5 13.71,20.71C13.32,21.1 12.69,21.1 12.3,20.71L10.29,18.7C10.06,18.47 9.96,18.16 10,17.87V12H9.97L4.21,4.62C3.87,4.19 3.95,3.56 4.38,3.22C4.57,3.08 4.78,3 5,3V3H19V3C19.22,3 19.43,3.08 19.62,3.22C20.05,3.56 20.13,4.19 19.79,4.62L14.03,12H14Z";
 		}
 	};
 
@@ -32044,603 +32717,6 @@ var $;
 ;
 "use strict";
 
-
-;
-	($.$mol_icon_food_apple) = class $mol_icon_food_apple extends ($.$mol_icon) {
-		path(){
-			return "M20,10C22,13 17,22 15,22C13,22 13,21 12,21C11,21 11,22 9,22C7,22 2,13 4,10C6,7 9,7 11,8V5C5.38,8.07 4.11,3.78 4.11,3.78C4.11,3.78 6.77,0.19 11,5V3H13V8C15,7 18,7 20,10Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_home) = class $mol_icon_home extends ($.$mol_icon) {
-		path(){
-			return "M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_home_outline) = class $mol_icon_home_outline extends ($.$mol_icon) {
-		path(){
-			return "M12 5.69L17 10.19V18H15V12H9V18H7V10.19L12 5.69M12 3L2 12H5V20H11V14H13V20H19V12H22";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_car) = class $mol_icon_car extends ($.$mol_icon) {
-		path(){
-			return "M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_coffee) = class $mol_icon_coffee extends ($.$mol_icon) {
-		path(){
-			return "M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5C22,3.89 21.1,3 20,3Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_bus) = class $mol_icon_bus extends ($.$mol_icon) {
-		path(){
-			return "M18,11H6V6H18M16.5,17A1.5,1.5 0 0,1 15,15.5A1.5,1.5 0 0,1 16.5,14A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 16.5,17M7.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,14A1.5,1.5 0 0,1 9,15.5A1.5,1.5 0 0,1 7.5,17M4,16C4,16.88 4.39,17.67 5,18.22V20A1,1 0 0,0 6,21H7A1,1 0 0,0 8,20V19H16V20A1,1 0 0,0 17,21H18A1,1 0 0,0 19,20V18.22C19.61,17.67 20,16.88 20,16V6C20,2.5 16.42,2 12,2C7.58,2 4,2.5 4,6V16Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_shower) = class $mol_icon_shower extends ($.$mol_icon) {
-		path(){
-			return "M21,14V15C21,16.91 19.93,18.57 18.35,19.41L19,22H17L16.5,20C16.33,20 16.17,20 16,20H8C7.83,20 7.67,20 7.5,20L7,22H5L5.65,19.41C4.07,18.57 3,16.91 3,15V14H2V12H20V5A1,1 0 0,0 19,4C18.5,4 18.12,4.34 18,4.79C18.63,5.33 19,6.13 19,7H13A3,3 0 0,1 16,4C16.06,4 16.11,4 16.17,4C16.58,2.84 17.69,2 19,2A3,3 0 0,1 22,5V14H21V14M19,14H5V15A3,3 0 0,0 8,18H16A3,3 0 0,0 19,15V14Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_movie) = class $mol_icon_movie extends ($.$mol_icon) {
-		path(){
-			return "M18,4L20,8H17L15,4H13L15,8H12L10,4H8L10,8H7L5,4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V4H18Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_movie_open) = class $mol_icon_movie_open extends ($.$mol_icon) {
-		path(){
-			return "M20.84 2.18L16.91 2.96L19.65 6.5L21.62 6.1L20.84 2.18M13.97 3.54L12 3.93L14.75 7.46L16.71 7.07L13.97 3.54M9.07 4.5L7.1 4.91L9.85 8.44L11.81 8.05L9.07 4.5M4.16 5.5L3.18 5.69A2 2 0 0 0 1.61 8.04L2 10L6.9 9.03L4.16 5.5M2 10V20C2 21.11 2.9 22 4 22H20C21.11 22 22 21.11 22 20V10H2Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_dumbbell) = class $mol_icon_dumbbell extends ($.$mol_icon) {
-		path(){
-			return "M20.57,14.86L22,13.43L20.57,12L17,15.57L8.43,7L12,3.43L10.57,2L9.14,3.43L7.71,2L5.57,4.14L4.14,2.71L2.71,4.14L4.14,5.57L2,7.71L3.43,9.14L2,10.57L3.43,12L7,8.43L15.57,17L12,20.57L13.43,22L14.86,20.57L16.29,22L18.43,19.86L19.86,21.29L21.29,19.86L19.86,18.43L22,16.29L20.57,14.86Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_taxi) = class $mol_icon_taxi extends ($.$mol_icon) {
-		path(){
-			return "M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H15V3H9V5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_heart) = class $mol_icon_heart extends ($.$mol_icon) {
-		path(){
-			return "M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_heart_pulse) = class $mol_icon_heart_pulse extends ($.$mol_icon) {
-		path(){
-			return "M7.5,4A5.5,5.5 0 0,0 2,9.5C2,10 2.09,10.5 2.22,11H6.3L7.57,7.63C7.87,6.83 9.05,6.75 9.43,7.63L11.5,13L12.09,11.58C12.22,11.25 12.57,11 13,11H21.78C21.91,10.5 22,10 22,9.5A5.5,5.5 0 0,0 16.5,4C14.64,4 13,4.93 12,6.34C11,4.93 9.36,4 7.5,4V4M3,12.5A1,1 0 0,0 2,13.5A1,1 0 0,0 3,14.5H5.44L11,20C12,20.9 12,20.9 13,20L18.56,14.5H21A1,1 0 0,0 22,13.5A1,1 0 0,0 21,12.5H13.4L12.47,14.8C12.07,15.81 10.92,15.67 10.55,14.83L8.5,9.5L7.54,11.83C7.39,12.21 7.05,12.5 6.6,12.5H3Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_tshirt_crew) = class $mol_icon_tshirt_crew extends ($.$mol_icon) {
-		path(){
-			return "M16,21H8A1,1 0 0,1 7,20V12.07L5.7,13.07C5.31,13.46 4.68,13.46 4.29,13.07L1.46,10.29C1.07,9.9 1.07,9.27 1.46,8.88L7.34,3H9C9,4.1 10.34,5 12,5C13.66,5 15,4.1 15,3H16.66L22.54,8.88C22.93,9.27 22.93,9.9 22.54,10.29L19.71,13.12C19.32,13.5 18.69,13.5 18.3,13.12L17,12.12V20A1,1 0 0,1 16,21";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_phone) = class $mol_icon_phone extends ($.$mol_icon) {
-		path(){
-			return "M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_gift) = class $mol_icon_gift extends ($.$mol_icon) {
-		path(){
-			return "M9.06,1.93C7.17,1.92 5.33,3.74 6.17,6H3A2,2 0 0,0 1,8V10A1,1 0 0,0 2,11H11V8H13V11H22A1,1 0 0,0 23,10V8A2,2 0 0,0 21,6H17.83C19,2.73 14.6,0.42 12.57,3.24L12,4L11.43,3.22C10.8,2.33 9.93,1.94 9.06,1.93M9,4C9.89,4 10.34,5.08 9.71,5.71C9.08,6.34 8,5.89 8,5A1,1 0 0,1 9,4M15,4C15.89,4 16.34,5.08 15.71,5.71C15.08,6.34 14,5.89 14,5A1,1 0 0,1 15,4M2,12V20A2,2 0 0,0 4,22H20A2,2 0 0,0 22,20V12H13V20H11V12H2Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_paw) = class $mol_icon_paw extends ($.$mol_icon) {
-		path(){
-			return "M8.35,3C9.53,2.83 10.78,4.12 11.14,5.9C11.5,7.67 10.85,9.25 9.67,9.43C8.5,9.61 7.24,8.32 6.87,6.54C6.5,4.77 7.17,3.19 8.35,3M15.5,3C16.69,3.19 17.35,4.77 17,6.54C16.62,8.32 15.37,9.61 14.19,9.43C13,9.25 12.35,7.67 12.72,5.9C13.08,4.12 14.33,2.83 15.5,3M3,7.6C4.14,7.11 5.69,8 6.5,9.55C7.26,11.13 7,12.79 5.87,13.28C4.74,13.77 3.2,12.89 2.41,11.32C1.62,9.75 1.9,8.08 3,7.6M21,7.6C22.1,8.08 22.38,9.75 21.59,11.32C20.8,12.89 19.26,13.77 18.13,13.28C17,12.79 16.74,11.13 17.5,9.55C18.31,8 19.86,7.11 21,7.6M19.33,18.38C19.37,19.32 18.65,20.36 17.79,20.75C16,21.57 13.88,19.87 11.89,19.87C9.9,19.87 7.76,21.64 6,20.75C5,20.26 4.31,18.96 4.44,17.88C4.62,16.39 6.41,15.59 7.47,14.5C8.88,13.09 9.88,10.44 11.89,10.44C13.89,10.44 14.95,13.05 16.3,14.5C17.41,15.72 19.26,16.75 19.33,18.38Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_cash) = class $mol_icon_cash extends ($.$mol_icon) {
-		path(){
-			return "M3,6H21V18H3V6M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M7,8A2,2 0 0,1 5,10V14A2,2 0 0,1 7,16H17A2,2 0 0,1 19,14V10A2,2 0 0,1 17,8H7Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_piggy_bank) = class $mol_icon_piggy_bank extends ($.$mol_icon) {
-		path(){
-			return "M19.83 7.5L17.56 5.23C17.63 4.81 17.74 4.42 17.88 4.08C17.96 3.9 18 3.71 18 3.5C18 2.67 17.33 2 16.5 2C14.86 2 13.41 2.79 12.5 4H7.5C4.46 4 2 6.46 2 9.5S4.5 21 4.5 21H10V19H12V21H17.5L19.18 15.41L22 14.47V7.5H19.83M13 9H8V7H13V9M16 11C15.45 11 15 10.55 15 10S15.45 9 16 9C16.55 9 17 9.45 17 10S16.55 11 16 11Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_bank) = class $mol_icon_bank extends ($.$mol_icon) {
-		path(){
-			return "M11.5,1L2,6V8H21V6M16,10V17H19V10M2,22H21V19H2M10,10V17H13V10M4,10V17H7V10H4Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_file) = class $mol_icon_file extends ($.$mol_icon) {
-		path(){
-			return "M13,9V3.5L18.5,9M6,2C4.89,2 4,2.89 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2H6Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_file_document) = class $mol_icon_file_document extends ($.$mol_icon) {
-		path(){
-			return "M13,9H18.5L13,3.5V9M6,2H14L20,8V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V4C4,2.89 4.89,2 6,2M15,18V16H6V18H15M18,14V12H6V14H18Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_laptop) = class $mol_icon_laptop extends ($.$mol_icon) {
-		path(){
-			return "M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H0V20H24V18H20Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_account_group) = class $mol_icon_account_group extends ($.$mol_icon) {
-		path(){
-			return "M12,5.5A3.5,3.5 0 0,1 15.5,9A3.5,3.5 0 0,1 12,12.5A3.5,3.5 0 0,1 8.5,9A3.5,3.5 0 0,1 12,5.5M5,8C5.56,8 6.08,8.15 6.53,8.42C6.38,9.85 6.8,11.27 7.66,12.38C7.16,13.34 6.16,14 5,14A3,3 0 0,1 2,11A3,3 0 0,1 5,8M19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14C17.84,14 16.84,13.34 16.34,12.38C17.2,11.27 17.62,9.85 17.47,8.42C17.92,8.15 18.44,8 19,8M5.5,18.25C5.5,16.18 8.41,14.5 12,14.5C15.59,14.5 18.5,16.18 18.5,18.25V20H5.5V18.25M0,20V18.5C0,17.11 1.89,15.94 4.45,15.6C3.86,16.28 3.5,17.22 3.5,18.25V20H0M24,20H20.5V18.25C20.5,17.22 20.14,16.28 19.55,15.6C22.11,15.94 24,17.11 24,18.5V20Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_bullhorn) = class $mol_icon_bullhorn extends ($.$mol_icon) {
-		path(){
-			return "M12,8H4A2,2 0 0,0 2,10V14A2,2 0 0,0 4,16H5V20A1,1 0 0,0 6,21H8A1,1 0 0,0 9,20V16H12L17,20V4L12,8M21.5,12C21.5,13.71 20.54,15.26 19,16V8C20.53,8.75 21.5,10.3 21.5,12Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_briefcase) = class $mol_icon_briefcase extends ($.$mol_icon) {
-		path(){
-			return "M10,2H14A2,2 0 0,1 16,4V6H20A2,2 0 0,1 22,8V19A2,2 0 0,1 20,21H4C2.89,21 2,20.1 2,19V8C2,6.89 2.89,6 4,6H8V4C8,2.89 8.89,2 10,2M14,6V4H10V6H14Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_school) = class $mol_icon_school extends ($.$mol_icon) {
-		path(){
-			return "M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_book) = class $mol_icon_book extends ($.$mol_icon) {
-		path(){
-			return "M18,22A2,2 0 0,0 20,20V4C20,2.89 19.1,2 18,2H12V9L9.5,7.5L7,9V2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_book_open) = class $mol_icon_book_open extends ($.$mol_icon) {
-		path(){
-			return "M13,12H20V13.5H13M13,9.5H20V11H13M13,14.5H20V16H13M21,4H3A2,2 0 0,0 1,6V19A2,2 0 0,0 3,21H21A2,2 0 0,0 23,19V6A2,2 0 0,0 21,4M21,19H12V6H21";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_book_open_variant) = class $mol_icon_book_open_variant extends ($.$mol_icon) {
-		path(){
-			return "M12 21.5C10.65 20.65 8.2 20 6.5 20C4.85 20 3.15 20.3 1.75 21.05C1.65 21.1 1.6 21.1 1.5 21.1C1.25 21.1 1 20.85 1 20.6V6C1.6 5.55 2.25 5.25 3 5C4.11 4.65 5.33 4.5 6.5 4.5C8.45 4.5 10.55 4.9 12 6C13.45 4.9 15.55 4.5 17.5 4.5C18.67 4.5 19.89 4.65 21 5C21.75 5.25 22.4 5.55 23 6V20.6C23 20.85 22.75 21.1 22.5 21.1C22.4 21.1 22.35 21.1 22.25 21.05C20.85 20.3 19.15 20 17.5 20C15.8 20 13.35 20.65 12 21.5M12 8V19.5C13.35 18.65 15.8 18 17.5 18C18.7 18 19.9 18.15 21 18.5V7C19.9 6.65 18.7 6.5 17.5 6.5C15.8 6.5 13.35 7.15 12 8M13 11.5C14.11 10.82 15.6 10.5 17.5 10.5C18.41 10.5 19.26 10.59 20 10.78V9.23C19.13 9.08 18.29 9 17.5 9C15.73 9 14.23 9.28 13 9.84V11.5M17.5 11.67C15.79 11.67 14.29 11.93 13 12.46V14.15C14.11 13.5 15.6 13.16 17.5 13.16C18.54 13.16 19.38 13.24 20 13.4V11.9C19.13 11.74 18.29 11.67 17.5 11.67M20 14.57C19.13 14.41 18.29 14.33 17.5 14.33C15.67 14.33 14.17 14.6 13 15.13V16.82C14.11 16.16 15.6 15.83 17.5 15.83C18.54 15.83 19.38 15.91 20 16.07V14.57Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_pill) = class $mol_icon_pill extends ($.$mol_icon) {
-		path(){
-			return "M4.22,11.29L11.29,4.22C13.64,1.88 17.43,1.88 19.78,4.22C22.12,6.56 22.12,10.36 19.78,12.71L12.71,19.78C10.36,22.12 6.56,22.12 4.22,19.78C1.88,17.43 1.88,13.64 4.22,11.29M5.64,12.71C4.59,13.75 4.24,15.24 4.6,16.57L10.59,10.59L14.83,14.83L18.36,11.29C19.93,9.73 19.93,7.2 18.36,5.64C16.8,4.07 14.27,4.07 12.71,5.64L5.64,12.71Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_hammer) = class $mol_icon_hammer extends ($.$mol_icon) {
-		path(){
-			return "M2 19.63L13.43 8.2L12.72 7.5L14.14 6.07L12 3.89C13.2 2.7 15.09 2.7 16.27 3.89L19.87 7.5L18.45 8.91H21.29L22 9.62L18.45 13.21L17.74 12.5V9.62L16.27 11.04L15.56 10.33L4.13 21.76L2 19.63Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_hand) = class $mol_icon_hand extends ($.$mol_icon) {
-		path(){
-			return "M6.58,19H14.58V22H6.58V19M19.74,11.6C19.55,11.4 19.29,11.28 19,11.28L18.78,11.31L15.58,13V11.83L16.09,2.9C16.12,2.35 15.7,1.87 15.15,1.84C14.6,1.81 14.12,2.23 14.09,2.78L13.82,7.47H13.58L12.54,7.58V2C12.54,1.45 12.09,1 11.54,1C11,1 10.54,1.45 10.54,2V8.41L9.72,8.78L9.03,3.32C8.96,2.77 8.46,2.38 7.91,2.45C7.36,2.5 6.97,3 7.04,3.57L7.81,9.63L7.43,9.8C7.3,9.85 7.18,9.93 7.07,10L5.97,6.11C5.81,5.54 5.25,5.2 4.71,5.34C4.18,5.5 3.88,6.08 4.04,6.65L6.61,15.77C6.61,15.8 6.63,15.84 6.64,15.87L6.67,16H6.68C6.9,16.57 7.47,17 8.08,17H14.58C14.97,17 15.32,16.84 15.58,16.57L20.5,12.37L19.74,11.6Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_hand_coin) = class $mol_icon_hand_coin extends ($.$mol_icon) {
-		path(){
-			return "M16 12C18.76 12 21 9.76 21 7S18.76 2 16 2 11 4.24 11 7 13.24 12 16 12M21.45 17.6C21.06 17.2 20.57 17 20 17H13L10.92 16.27L11.25 15.33L13 16H15.8C16.15 16 16.43 15.86 16.66 15.63S17 15.12 17 14.81C17 14.27 16.74 13.9 16.22 13.69L8.95 11H7V20L14 22L22.03 19C22.04 18.47 21.84 18 21.45 17.6M5 11H.984V22H5V11Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_chart_line) = class $mol_icon_chart_line extends ($.$mol_icon) {
-		path(){
-			return "M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_airplane) = class $mol_icon_airplane extends ($.$mol_icon) {
-		path(){
-			return "M20.56 3.91C21.15 4.5 21.15 5.45 20.56 6.03L16.67 9.92L18.79 19.11L17.38 20.53L13.5 13.1L9.6 17L9.96 19.47L8.89 20.53L7.13 17.35L3.94 15.58L5 14.5L7.5 14.87L11.37 11L3.94 7.09L5.36 5.68L14.55 7.8L18.44 3.91C19 3.33 20 3.33 20.56 3.91Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_baby) = class $mol_icon_baby extends ($.$mol_icon) {
-		path(){
-			return "M18.5,4A2.5,2.5 0 0,1 21,6.5A2.5,2.5 0 0,1 18.5,9A2.5,2.5 0 0,1 16,6.5A2.5,2.5 0 0,1 18.5,4M4.5,20A1.5,1.5 0 0,1 3,18.5A1.5,1.5 0 0,1 4.5,17H11.5A1.5,1.5 0 0,1 13,18.5A1.5,1.5 0 0,1 11.5,20H4.5M16.09,19L14.69,15H11L6.75,10.75C6.75,10.75 9,8.25 12.5,8.25C15.5,8.25 15.85,9.25 16.06,9.87L18.92,18C19.2,18.78 18.78,19.64 18,19.92C17.22,20.19 16.36,19.78 16.09,19Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_baby_carriage) = class $mol_icon_baby_carriage extends ($.$mol_icon) {
-		path(){
-			return "M13,2V10H21A8,8 0 0,0 13,2M19.32,15.89C20.37,14.54 21,12.84 21,11H6.44L5.5,9H2V11H4.22C4.22,11 6.11,15.07 6.34,15.42C5.24,16 4.5,17.17 4.5,18.5A3.5,3.5 0 0,0 8,22C9.76,22 11.22,20.7 11.46,19H13.54C13.78,20.7 15.24,22 17,22A3.5,3.5 0 0,0 20.5,18.5C20.5,17.46 20.04,16.53 19.32,15.89M8,20A1.5,1.5 0 0,1 6.5,18.5A1.5,1.5 0 0,1 8,17A1.5,1.5 0 0,1 9.5,18.5A1.5,1.5 0 0,1 8,20M17,20A1.5,1.5 0 0,1 15.5,18.5A1.5,1.5 0 0,1 17,17A1.5,1.5 0 0,1 18.5,18.5A1.5,1.5 0 0,1 17,20Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_cart) = class $mol_icon_cart extends ($.$mol_icon) {
-		path(){
-			return "M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_wallet) = class $mol_icon_wallet extends ($.$mol_icon) {
-		path(){
-			return "M21,18V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5A2,2 0 0,1 5,3H19A2,2 0 0,1 21,5V6H12C10.89,6 10,6.9 10,8V16A2,2 0 0,0 12,18M12,16H22V8H12M16,13.5A1.5,1.5 0 0,1 14.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,12A1.5,1.5 0 0,1 16,13.5Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_credit_card) = class $mol_icon_credit_card extends ($.$mol_icon) {
-		path(){
-			return "M20 4H4A2 2 0 0 0 2 6V18A2 2 0 0 0 4 20H20A2 2 0 0 0 22 18V6A2 2 0 0 0 20 4M20 11H4V8H20Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_safe) = class $mol_icon_safe extends ($.$mol_icon) {
-		path(){
-			return "M4,4A2,2 0 0,0 2,6V17A2,2 0 0,0 4,19V20H6V19H17V20H19V19A2,2 0 0,0 21,17V16H22V14H21V9H22V7H21V6A2,2 0 0,0 19,4H4M4,6H19V17H4V6M13.5,7.5A4,4 0 0,0 9.5,11.5A4,4 0 0,0 13.5,15.5A4,4 0 0,0 17.5,11.5A4,4 0 0,0 13.5,7.5M5,9V14H7V9H5M13.5,9.5A2,2 0 0,1 15.5,11.5A2,2 0 0,1 13.5,13.5A2,2 0 0,1 11.5,11.5A2,2 0 0,1 13.5,9.5Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_tag) = class $mol_icon_tag extends ($.$mol_icon) {
-		path(){
-			return "M5.5,7A1.5,1.5 0 0,1 4,5.5A1.5,1.5 0 0,1 5.5,4A1.5,1.5 0 0,1 7,5.5A1.5,1.5 0 0,1 5.5,7M21.41,11.58L12.41,2.58C12.05,2.22 11.55,2 11,2H4C2.89,2 2,2.89 2,4V11C2,11.55 2.22,12.05 2.59,12.41L11.58,21.41C11.95,21.77 12.45,22 13,22C13.55,22 14.05,21.77 14.41,21.41L21.41,14.41C21.78,14.05 22,13.55 22,13C22,12.44 21.77,11.94 21.41,11.58Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-	($.$mol_icon_swap_horizontal) = class $mol_icon_swap_horizontal extends ($.$mol_icon) {
-		path(){
-			return "M21,9L17,5V8H10V10H17V13M7,11L3,15L7,19V16H14V14H7V11Z";
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    const icons = {
-        food: $mol_icon_food_apple, home: $mol_icon_home_outline, car: $mol_icon_car, cafe: $mol_icon_coffee, bus: $mol_icon_bus,
-        hygiene: $mol_icon_shower, fun: $mol_icon_movie_open, sport: $mol_icon_dumbbell, taxi: $mol_icon_taxi, health: $mol_icon_heart_pulse,
-        clothes: $mol_icon_tshirt_crew, phone: $mol_icon_phone, gift: $mol_icon_gift, pet: $mol_icon_paw, cash: $mol_icon_cash,
-        piggy: $mol_icon_piggy_bank, bank: $mol_icon_bank, bill: $mol_icon_file_document, gadget: $mol_icon_laptop, family: $mol_icon_account_group,
-        promo: $mol_icon_bullhorn, work: $mol_icon_briefcase, study: $mol_icon_school, book: $mol_icon_book_open_variant, pill: $mol_icon_pill,
-        hammer: $mol_icon_hammer, debt: $mol_icon_hand_coin, chart: $mol_icon_chart_line, plane: $mol_icon_airplane, baby: $mol_icon_baby_carriage,
-        cart: $mol_icon_cart, wallet: $mol_icon_wallet, card: $mol_icon_credit_card, safe: $mol_icon_safe, tag: $mol_icon_tag, transfer: $mol_icon_swap_horizontal,
-    };
-    $.$bog_molefy_icon_names = Object.keys(icons);
-    const legacy = {
-        0: 'bill', 2: 'bank', 11: 'promo', 13: 'car', 15: 'card', 16: 'pet', 18: 'work', 20: 'clothes', 21: 'cash', 22: 'phone', 27: 'gadget', 28: 'pill',
-        30: 'cafe', 34: 'fun', 39: 'food', 43: 'gift', 47: 'health', 52: 'book', 53: 'chart', 54: 'piggy', 60: 'home', 71: 'sport', 76: 'taxi',
-        80: 'hygiene', 83: 'bus', 86: 'study', 94: 'family', 96: 'tag', 101: 'cart', 104: 'debt',
-    };
-    const words = [
-        [/ед[аы]|продукт|food|grocer/i, 'food'], [/дом|жиль|house|home|rent/i, 'home'], [/такси|taxi/i, 'taxi'], [/машин|авто|car$/i, 'car'],
-        [/кафе|рест|eating|cafe/i, 'cafe'], [/транспорт|transport/i, 'bus'], [/гигиен|toilet/i, 'hygiene'], [/развлеч|entertain/i, 'fun'],
-        [/спорт|sport/i, 'sport'], [/здоров|health/i, 'health'], [/одежд|cloth/i, 'clothes'], [/связь|communic/i, 'phone'], [/подар|gift/i, 'gift'],
-        [/питом|pets?/i, 'pet'], [/зарплат|доход|налич|salary|cash/i, 'cash'], [/сбереж|копил|кубыш|saving/i, 'piggy'], [/депоз|банк|deposit/i, 'bank'],
-        [/счет|налог|нолог|bills/i, 'bill'], [/гадж|техник/i, 'gadget'], [/семь|family/i, 'family'], [/обуч|образ|стипен|educ/i, 'study'],
-        [/медиц|лекар/i, 'pill'], [/долг|друз/i, 'debt'], [/инвест/i, 'chart'], [/продвиж|реклам/i, 'promo'], [/работ|фриланс/i, 'work'],
-    ];
-    function $bog_molefy_icon_legacy(code) {
-        return legacy[code] ?? '';
-    }
-    $.$bog_molefy_icon_legacy = $bog_molefy_icon_legacy;
-    function $bog_molefy_icon_guess(title, fallback) {
-        return words.find(([word]) => word.test(title))?.[1] ?? fallback;
-    }
-    $.$bog_molefy_icon_guess = $bog_molefy_icon_guess;
-    function $bog_molefy_icon_path(name) {
-        return (icons[name] ?? icons.tag).make({}).path();
-    }
-    $.$bog_molefy_icon_path = $bog_molefy_icon_path;
-    const colors = {
-        food: '#ee7fab', home: '#5ba9dd', car: '#6f7f9c', cafe: '#6cc493', bus: '#ef7a74', hygiene: '#56789f', fun: '#eb9a3f', sport: '#5fbca2',
-        taxi: '#dc9c12', health: '#e14848', clothes: '#a865cf', phone: '#a984ad', gift: '#bf9a9a', pet: '#5fc792', cash: '#4f9a52', bill: '#d9a90f',
-    };
-    const palette = ['#ee7fab', '#5ba9dd', '#6f7f9c', '#ef7a74', '#dc9c12', '#6cc493', '#a865cf', '#eb9a3f', '#56789f', '#e14848', '#5fbca2', '#a984ad'];
-    function $bog_molefy_icon_color(name) {
-        const index = Math.max(0, $.$bog_molefy_icon_names.indexOf(name));
-        return colors[name] ?? palette[index % palette.length];
-    }
-    $.$bog_molefy_icon_color = $bog_molefy_icon_color;
-})($ || ($ = {}));
-(function ($) {
-    var $$;
-    (function ($$) {
-        class $bog_molefy_icon extends $.$bog_molefy_icon {
-            path() {
-                return $.$bog_molefy_icon_path(this.name());
-            }
-        }
-        __decorate([
-            $mol_mem
-        ], $bog_molefy_icon.prototype, "path", null);
-        $$.$bog_molefy_icon = $bog_molefy_icon;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
 
 ;
 	($.$mol_icon_magnify) = class $mol_icon_magnify extends ($.$mol_icon) {
@@ -32680,8 +32756,33 @@ var $;
 			(obj.style) = () => ({...(this.$.$mol_svg_path.prototype.style.call(obj)), "stroke": (this.part_color(id))});
 			return obj;
 		}
+		edge_geometry(id){
+			return "";
+		}
+		part_ink(id){
+			return "";
+		}
+		Edge(id){
+			const obj = new this.$.$mol_svg_path();
+			(obj.geometry) = () => ((this.edge_geometry(id)));
+			(obj.style) = () => ({...(this.$.$mol_svg_path.prototype.style.call(obj)), "stroke": (this.part_ink(id))});
+			return obj;
+		}
+		hollow_geometry(){
+			return "";
+		}
+		Hollow(){
+			const obj = new this.$.$mol_svg_path();
+			(obj.geometry) = () => ((this.hollow_geometry()));
+			return obj;
+		}
 		arcs(){
-			return [(this.Line(id)), (this.Arc(id))];
+			return [
+				(this.Line(id)), 
+				(this.Arc(id)), 
+				(this.Edge(id)), 
+				(this.Hollow())
+			];
 		}
 		Chart(){
 			const obj = new this.$.$mol_svg_root();
@@ -32690,13 +32791,13 @@ var $;
 			return obj;
 		}
 		Income(){
-			const obj = new this.$.$mol_paragraph();
-			(obj.title) = () => ((this.income()));
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.value) = () => ((this.income()));
 			return obj;
 		}
 		Expense(){
-			const obj = new this.$.$mol_paragraph();
-			(obj.title) = () => ((this.expense()));
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.value) = () => ((this.expense()));
 			return obj;
 		}
 		Center(){
@@ -32730,6 +32831,7 @@ var $;
 		}
 		Spot_share(id){
 			const obj = new this.$.$mol_view();
+			(obj.style) = () => ({...(this.$.$mol_view.prototype.style.call(obj)), "color": (this.part_ink(id))});
 			(obj.sub) = () => ([(this.part_share(id))]);
 			return obj;
 		}
@@ -32777,6 +32879,8 @@ var $;
 	};
 	($mol_mem_key(($.$bog_molefy_ring.prototype), "Line"));
 	($mol_mem_key(($.$bog_molefy_ring.prototype), "Arc"));
+	($mol_mem_key(($.$bog_molefy_ring.prototype), "Edge"));
+	($mol_mem(($.$bog_molefy_ring.prototype), "Hollow"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "Chart"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "Income"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "Expense"));
@@ -32808,7 +32912,15 @@ var $;
             }
             arcs() {
                 const used = this.used();
-                return [...used.filter(part => this.line_clear(part.id)).map(part => this.Line(part.id)), ...used.map(part => this.Arc(part.id))];
+                return [
+                    ...used.filter(part => this.line_clear(part.id)).map(part => this.Line(part.id)),
+                    ...used.map(part => this.Arc(part.id)),
+                    ...used.map(part => this.Edge(part.id)),
+                    ...used.length ? [this.Hollow()] : [],
+                ];
+            }
+            part_ink(id) {
+                return $bog_molefy_icon_ink(this.part(id).icon);
             }
             spots() {
                 return this.parts().map(part => this.Spot(part.id));
@@ -32873,11 +32985,21 @@ var $;
                 const angle = (share + this.turn()) * Math.PI * 2;
                 return [50 + Math.cos(angle) * radius, this.middle() + Math.sin(angle) * radius];
             }
-            arc_geometry(id) {
+            arc_at(id, radius) {
                 const [from, size] = this.arc_range(id);
-                const start = this.point(from, 23).map(num => num.toFixed(3)).join(' ');
-                const end = this.point(from + size, 23).map(num => num.toFixed(3)).join(' ');
-                return `M ${start} A 23 23 0 ${size > .5 ? 1 : 0} 1 ${end}`;
+                const start = this.point(from, radius).map(num => num.toFixed(3)).join(' ');
+                const end = this.point(from + size, radius).map(num => num.toFixed(3)).join(' ');
+                return `M ${start} A ${radius} ${radius} 0 ${size > .5 ? 1 : 0} 1 ${end}`;
+            }
+            arc_geometry(id) {
+                return this.arc_at(id, 23);
+            }
+            edge_geometry(id) {
+                return this.arc_at(id, 29.4);
+            }
+            hollow_geometry() {
+                const middle = this.middle();
+                return `M 33.6 ${middle} A 16.4 16.4 0 1 1 66.4 ${middle} A 16.4 16.4 0 1 1 33.6 ${middle}`;
             }
             line_clear(id) {
                 const [from, size] = this.arc_range(id);
@@ -32927,7 +33049,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/molefy/ring/ring.view.css", "[bog_molefy_ring_arc] {\n\tfilter: drop-shadow( 0 .6px .5px #00000038 );\n}\n");
+    $mol_style_attach("bog/molefy/ring/ring.view.css", "[bog_molefy_ring_arc] {\n\tfilter: drop-shadow( 0 .4px .4px #00000030 );\n}\n\n[bog_molefy_ring_spot]:hover {\n\tbackground: transparent;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -32953,6 +33075,15 @@ var $;
                 fill: 'none',
                 strokeWidth: '14px',
             },
+            Edge: {
+                fill: 'none',
+                strokeWidth: '1.2px',
+            },
+            Hollow: {
+                fill: 'none',
+                strokeWidth: '1.4px',
+                stroke: '#00000018',
+            },
             Line: {
                 fill: 'none',
                 strokeWidth: '.4px',
@@ -32968,14 +33099,12 @@ var $;
                 pointerEvents: 'none',
             },
             Income: {
-                color: '#3daa6a',
-                font: { size: rem(1.3) },
-                padding: 0,
+                color: '#5cc08a',
+                font: { size: rem(1.2), weight: 'bold' },
             },
             Expense: {
-                color: '#c8605c',
-                font: { size: rem(1.3) },
-                padding: 0,
+                color: '#d26a66',
+                font: { size: rem(1.2), weight: 'bold' },
             },
             Spot: {
                 position: 'absolute',
@@ -32994,7 +33123,7 @@ var $;
                 height: rem(2.6),
             },
             Spot_share: {
-                font: { size: rem(.95) },
+                font: { size: rem(.9), weight: 'bold' },
                 minHeight: rem(1.25),
                 lineHeight: rem(1.25),
             },
@@ -34188,6 +34317,54 @@ var $;
         });
     })($$ = $.$$ || ($.$$ = {}));
 })($ || ($ = {}));
+
+;
+	($.$mol_icon_notebook) = class $mol_icon_notebook extends ($.$mol_icon) {
+		path(){
+			return "M3,7V5H5V4C5,2.89 5.9,2 7,2H13V9L15.5,7.5L18,9V2H19C20.05,2 21,2.95 21,4V20C21,21.05 20.05,22 19,22H7C5.95,22 5,21.05 5,20V19H3V17H5V13H3V11H5V7H3M7,11H5V13H7V11M7,7V5H5V7H7M7,19V17H5V19H7Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_currency_usd) = class $mol_icon_currency_usd extends ($.$mol_icon) {
+		path(){
+			return "M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_cog) = class $mol_icon_cog extends ($.$mol_icon) {
+		path(){
+			return "M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_export) = class $mol_icon_export extends ($.$mol_icon) {
+		path(){
+			return "M23,12L19,8V11H10V13H19V16M1,18V6C1,4.89 1.9,4 3,4H15A2,2 0 0,1 17,6V9H15V6H3V18H15V15H17V18A2,2 0 0,1 15,20H3A2,2 0 0,1 1,18Z";
+		}
+	};
+
+
+;
+"use strict";
+
 
 ;
 	($.$bog_qr) = class $bog_qr extends ($.$mol_svg_root) {
@@ -45319,23 +45496,244 @@ var $;
 			(obj.sub) = () => ([(this.Close_icon())]);
 			return obj;
 		}
+		open_categories(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		Hub_categories_icon(){
+			const obj = new this.$.$mol_icon_notebook();
+			return obj;
+		}
+		categories_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_categories_title"));
+		}
+		Hub_categories_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.categories_title())]);
+			return obj;
+		}
+		Hub_categories(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.click) = (next) => ((this.open_categories(next)));
+			(obj.sub) = () => ([(this.Hub_categories_icon()), (this.Hub_categories_title())]);
+			return obj;
+		}
+		open_accounts(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		Hub_accounts_icon(){
+			const obj = new this.$.$mol_icon_wallet();
+			return obj;
+		}
+		accounts_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_accounts_title"));
+		}
+		Hub_accounts_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.accounts_title())]);
+			return obj;
+		}
+		Hub_accounts(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.click) = (next) => ((this.open_accounts(next)));
+			(obj.sub) = () => ([(this.Hub_accounts_icon()), (this.Hub_accounts_title())]);
+			return obj;
+		}
+		open_currencies(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		Hub_currencies_icon(){
+			const obj = new this.$.$mol_icon_currency_usd();
+			return obj;
+		}
+		currencies_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_currencies_title"));
+		}
+		Hub_currencies_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.currencies_title())]);
+			return obj;
+		}
+		Hub_currencies(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.click) = (next) => ((this.open_currencies(next)));
+			(obj.sub) = () => ([(this.Hub_currencies_icon()), (this.Hub_currencies_title())]);
+			return obj;
+		}
+		open_settings(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		Hub_settings_icon(){
+			const obj = new this.$.$mol_icon_cog();
+			return obj;
+		}
+		settings_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_settings_title"));
+		}
+		Hub_settings_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.settings_title())]);
+			return obj;
+		}
+		Hub_settings(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.click) = (next) => ((this.open_settings(next)));
+			(obj.sub) = () => ([(this.Hub_settings_icon()), (this.Hub_settings_title())]);
+			return obj;
+		}
+		out_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_out_title"));
+		}
+		Out_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.out_title())]);
+			return obj;
+		}
+		category_add_out(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		Category_add_out_icon(){
+			const obj = new this.$.$mol_icon_plus();
+			return obj;
+		}
+		Category_add_out(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Category_add_out_hint")));
+			(obj.click) = (next) => ((this.category_add_out(next)));
+			(obj.sub) = () => ([(this.Category_add_out_icon())]);
+			return obj;
+		}
+		Out_head(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Out_title()), (this.Category_add_out())]);
+			return obj;
+		}
+		out_rows(){
+			return [];
+		}
+		Out_list(){
+			const obj = new this.$.$mol_list();
+			(obj.rows) = () => ((this.out_rows()));
+			return obj;
+		}
+		in_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_in_title"));
+		}
+		In_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.in_title())]);
+			return obj;
+		}
+		category_add_in(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		Category_add_in_icon(){
+			const obj = new this.$.$mol_icon_plus();
+			return obj;
+		}
+		Category_add_in(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Category_add_in_hint")));
+			(obj.click) = (next) => ((this.category_add_in(next)));
+			(obj.sub) = () => ([(this.Category_add_in_icon())]);
+			return obj;
+		}
+		In_head(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.In_title()), (this.Category_add_in())]);
+			return obj;
+		}
+		in_rows(){
+			return [];
+		}
+		In_list(){
+			const obj = new this.$.$mol_list();
+			(obj.rows) = () => ((this.in_rows()));
+			return obj;
+		}
+		account_add_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_account_add_title"));
+		}
+		Accounts_head_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.account_add_title())]);
+			return obj;
+		}
+		account_add(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		Account_add_icon(){
+			const obj = new this.$.$mol_icon_plus();
+			return obj;
+		}
+		Account_add(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_add_hint")));
+			(obj.click) = (next) => ((this.account_add(next)));
+			(obj.sub) = () => ([(this.Account_add_icon())]);
+			return obj;
+		}
+		Accounts_head(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Accounts_head_title()), (this.Account_add())]);
+			return obj;
+		}
+		account_rows(){
+			return [];
+		}
+		Account_list(){
+			const obj = new this.$.$mol_list();
+			(obj.rows) = () => ((this.account_rows()));
+			return obj;
+		}
+		money_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_money_title"));
+		}
+		Money_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.money_title())]);
+			return obj;
+		}
 		currency(next){
 			if(next !== undefined) return next;
 			return "";
 		}
+		currency_names(){
+			return {};
+		}
 		Currency(){
-			const obj = new this.$.$mol_string();
+			const obj = new this.$.$mol_select();
 			(obj.value) = (next) => ((this.currency(next)));
+			(obj.dictionary) = () => ((this.currency_names()));
+			(obj.filter_hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Currency_filter_hint")));
 			return obj;
 		}
 		Money(){
-			const obj = new this.$.$mol_labeler();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Money_title")));
-			(obj.content) = () => ([(this.Currency())]);
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Money_title()), (this.Currency())]);
+			return obj;
+		}
+		rates_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_rates_title"));
+		}
+		Rates_head(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.rates_title())]);
 			return obj;
 		}
 		rate_title(id){
 			return "";
+		}
+		Rate_title(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.rate_title(id))]);
+			return obj;
 		}
 		rate(id, next){
 			if(next !== undefined) return next;
@@ -45349,9 +45747,8 @@ var $;
 			return obj;
 		}
 		Rate(id){
-			const obj = new this.$.$mol_labeler();
-			(obj.title) = () => ((this.rate_title(id)));
-			(obj.content) = () => ([(this.Rate_value(id))]);
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Rate_title(id)), (this.Rate_value(id))]);
 			return obj;
 		}
 		rate_rows(){
@@ -45360,6 +45757,14 @@ var $;
 		Rates(){
 			const obj = new this.$.$mol_list();
 			(obj.rows) = () => ((this.rate_rows()));
+			return obj;
+		}
+		budget_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_budget_title"));
+		}
+		Budget_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.budget_title())]);
 			return obj;
 		}
 		budget(next){
@@ -45374,9 +45779,8 @@ var $;
 			return obj;
 		}
 		Budget(){
-			const obj = new this.$.$mol_labeler();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Budget_title")));
-			(obj.content) = () => ([(this.Budget_value())]);
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Budget_title()), (this.Budget_value())]);
 			return obj;
 		}
 		carry(next){
@@ -45389,183 +45793,12 @@ var $;
 			(obj.checked) = (next) => ((this.carry(next)));
 			return obj;
 		}
-		account_name(id, next){
-			if(next !== undefined) return next;
-			return "";
+		repeats_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_repeats_title"));
 		}
-		Account_name(id){
-			const obj = new this.$.$mol_string();
-			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_name_hint")));
-			(obj.value) = (next) => ((this.account_name(id, next)));
-			return obj;
-		}
-		account_cur(id, next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		Account_cur(id){
-			const obj = new this.$.$mol_string();
-			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_cur_hint")));
-			(obj.value) = (next) => ((this.account_cur(id, next)));
-			return obj;
-		}
-		account_init(id, next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		Account_init(id){
-			const obj = new this.$.$mol_string();
-			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_init_hint")));
-			(obj.keyboard) = () => ("decimal");
-			(obj.value) = (next) => ((this.account_init(id, next)));
-			return obj;
-		}
-		account_icon(id, next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		icon_names(){
-			return [];
-		}
-		Account_icon(id){
-			const obj = new this.$.$mol_select();
-			(obj.value) = (next) => ((this.account_icon(id, next)));
-			(obj.options) = () => ((this.icon_names()));
-			return obj;
-		}
-		account_total(id, next){
-			if(next !== undefined) return next;
-			return true;
-		}
-		Account_total(id){
-			const obj = new this.$.$mol_check_box();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_total_title")));
-			(obj.checked) = (next) => ((this.account_total(id, next)));
-			return obj;
-		}
-		account_off(id, next){
-			if(next !== undefined) return next;
-			return false;
-		}
-		Account_off(id){
-			const obj = new this.$.$mol_check_box();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_off_title")));
-			(obj.checked) = (next) => ((this.account_off(id, next)));
-			return obj;
-		}
-		Account(id){
-			const obj = new this.$.$mol_expander();
-			(obj.title) = () => ((this.account_name(id)));
-			(obj.content) = () => ([
-				(this.Account_name(id)), 
-				(this.Account_cur(id)), 
-				(this.Account_init(id)), 
-				(this.Account_icon(id)), 
-				(this.Account_total(id)), 
-				(this.Account_off(id))
-			]);
-			return obj;
-		}
-		account_add(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Account_add(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_add_title")));
-			(obj.click) = (next) => ((this.account_add(next)));
-			return obj;
-		}
-		account_rows(){
-			return [(this.Account(id)), (this.Account_add())];
-		}
-		Account_list(){
-			const obj = new this.$.$mol_list();
-			(obj.rows) = () => ((this.account_rows()));
-			return obj;
-		}
-		Accounts(){
-			const obj = new this.$.$mol_labeler();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Accounts_title")));
-			(obj.content) = () => ([(this.Account_list())]);
-			return obj;
-		}
-		category_name(id, next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		Category_name(id){
-			const obj = new this.$.$mol_string();
-			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Category_name_hint")));
-			(obj.value) = (next) => ((this.category_name(id, next)));
-			return obj;
-		}
-		category_icon(id, next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		Category_icon(id){
-			const obj = new this.$.$mol_select();
-			(obj.value) = (next) => ((this.category_icon(id, next)));
-			(obj.options) = () => ((this.icon_names()));
-			return obj;
-		}
-		category_off(id, next){
-			if(next !== undefined) return next;
-			return false;
-		}
-		Category_off(id){
-			const obj = new this.$.$mol_check_box();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Category_off_title")));
-			(obj.checked) = (next) => ((this.category_off(id, next)));
-			return obj;
-		}
-		Category(id){
-			const obj = new this.$.$mol_expander();
-			(obj.title) = () => ((this.category_name(id)));
-			(obj.content) = () => ([
-				(this.Category_name(id)), 
-				(this.Category_icon(id)), 
-				(this.Category_off(id))
-			]);
-			return obj;
-		}
-		category_add_out(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Category_add_out(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Category_add_out_title")));
-			(obj.click) = (next) => ((this.category_add_out(next)));
-			return obj;
-		}
-		category_add_in(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Category_add_in(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Category_add_in_title")));
-			(obj.click) = (next) => ((this.category_add_in(next)));
-			return obj;
-		}
-		category_rows(){
-			return [
-				(this.Category(id)), 
-				(this.Category_add_out()), 
-				(this.Category_add_in())
-			];
-		}
-		Category_list(){
-			const obj = new this.$.$mol_list();
-			(obj.rows) = () => ((this.category_rows()));
-			return obj;
-		}
-		Categories(){
-			const obj = new this.$.$mol_labeler();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Categories_title")));
-			(obj.content) = () => ([(this.Category_list())]);
+		Repeats_head(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.repeats_title())]);
 			return obj;
 		}
 		repeat_title(id){
@@ -45610,10 +45843,42 @@ var $;
 			(obj.Empty) = () => ((this.Repeat_empty()));
 			return obj;
 		}
-		Repeats(){
-			const obj = new this.$.$mol_labeler();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Repeats_title")));
-			(obj.content) = () => ([(this.Repeat_list())]);
+		backup_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_backup_title"));
+		}
+		Backup_head(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.backup_title())]);
+			return obj;
+		}
+		export(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		export_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_export_title"));
+		}
+		Export_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.export_title())]);
+			return obj;
+		}
+		Export_icon(){
+			const obj = new this.$.$mol_icon_export();
+			return obj;
+		}
+		Export(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.click) = (next) => ((this.export(next)));
+			(obj.sub) = () => ([(this.Export_title()), (this.Export_icon())]);
+			return obj;
+		}
+		restore_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_restore_title"));
+		}
+		Restore_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.restore_title())]);
 			return obj;
 		}
 		files(next){
@@ -45625,6 +45890,11 @@ var $;
 			(obj.multiple) = () => (false);
 			(obj.accept) = () => (".csv,.db");
 			(obj.files) = (next) => ((this.files(next)));
+			return obj;
+		}
+		Restore_row(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Restore_title()), (this.Open())]);
 			return obj;
 		}
 		found(){
@@ -45640,7 +45910,7 @@ var $;
 			return null;
 		}
 		Append(){
-			const obj = new this.$.$mol_button_major();
+			const obj = new this.$.$mol_button_minor();
 			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Append_title")));
 			(obj.click) = (next) => ((this.restore_append(next)));
 			return obj;
@@ -45666,7 +45936,7 @@ var $;
 		}
 		restore_rows(){
 			return [
-				(this.Open()), 
+				(this.Restore_row()), 
 				(this.Found()), 
 				(this.Append()), 
 				(this.Replace()), 
@@ -45678,20 +45948,12 @@ var $;
 			(obj.rows) = () => ((this.restore_rows()));
 			return obj;
 		}
-		Restore(){
-			const obj = new this.$.$mol_labeler();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Restore_title")));
-			(obj.content) = () => ([(this.Restore_list())]);
-			return obj;
+		key_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_settings_key_title"));
 		}
-		export(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Export(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Export_title")));
-			(obj.click) = (next) => ((this.export(next)));
+		Key_head(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.key_title())]);
 			return obj;
 		}
 		Lord(){
@@ -45729,10 +45991,183 @@ var $;
 			(obj.rows) = () => ((this.key_rows()));
 			return obj;
 		}
-		Key(){
-			const obj = new this.$.$mol_labeler();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Key_title")));
-			(obj.content) = () => ([(this.Key_list())]);
+		section_rows(){
+			return [
+				(this.Hub_categories()), 
+				(this.Hub_accounts()), 
+				(this.Hub_currencies()), 
+				(this.Hub_settings()), 
+				(this.Out_head()), 
+				(this.Out_list()), 
+				(this.In_head()), 
+				(this.In_list()), 
+				(this.Accounts_head()), 
+				(this.Account_list()), 
+				(this.Money()), 
+				(this.Rates_head()), 
+				(this.Rates()), 
+				(this.Budget()), 
+				(this.Carry()), 
+				(this.Repeats_head()), 
+				(this.Repeat_list()), 
+				(this.Backup_head()), 
+				(this.Export()), 
+				(this.Restore_list()), 
+				(this.Key_head()), 
+				(this.Key_list())
+			];
+		}
+		category_icon(id, next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		Category_icon_view(id){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.category_icon(id)));
+			return obj;
+		}
+		category_name(id, next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		Category_title(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.category_name(id))]);
+			return obj;
+		}
+		Category_name(id){
+			const obj = new this.$.$mol_string();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Category_name_hint")));
+			(obj.value) = (next) => ((this.category_name(id, next)));
+			return obj;
+		}
+		icon_names(){
+			return [];
+		}
+		option_icon(id){
+			return "";
+		}
+		Category_icon_option(id){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.option_icon(id)));
+			return obj;
+		}
+		Category_icon_label(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.option_icon(id))]);
+			return obj;
+		}
+		Category_icon(id){
+			const obj = new this.$.$mol_select();
+			(obj.value) = (next) => ((this.category_icon(id, next)));
+			(obj.options) = () => ((this.icon_names()));
+			(obj.option_content) = (id) => ([(this.Category_icon_option(id)), (this.Category_icon_label(id))]);
+			return obj;
+		}
+		category_off(id, next){
+			if(next !== undefined) return next;
+			return false;
+		}
+		Category_off(id){
+			const obj = new this.$.$mol_check_box();
+			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Category_off_title")));
+			(obj.checked) = (next) => ((this.category_off(id, next)));
+			return obj;
+		}
+		account_icon(id, next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		Account_icon_view(id){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.account_icon(id)));
+			return obj;
+		}
+		account_name(id, next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		Account_title(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.account_name(id))]);
+			return obj;
+		}
+		account_balance(id){
+			return "";
+		}
+		Account_balance(id){
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.value) = () => ((this.account_balance(id)));
+			return obj;
+		}
+		Account_text(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Account_title(id)), (this.Account_balance(id))]);
+			return obj;
+		}
+		Account_name(id){
+			const obj = new this.$.$mol_string();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_name_hint")));
+			(obj.value) = (next) => ((this.account_name(id, next)));
+			return obj;
+		}
+		account_cur(id, next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		Account_cur(id){
+			const obj = new this.$.$mol_select();
+			(obj.value) = (next) => ((this.account_cur(id, next)));
+			(obj.dictionary) = () => ((this.currency_names()));
+			(obj.filter_hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_cur_filter_hint")));
+			return obj;
+		}
+		account_init(id, next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		Account_init(id){
+			const obj = new this.$.$mol_string();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_init_hint")));
+			(obj.keyboard) = () => ("decimal");
+			(obj.value) = (next) => ((this.account_init(id, next)));
+			return obj;
+		}
+		Account_icon_option(id){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.option_icon(id)));
+			return obj;
+		}
+		Account_icon_label(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.option_icon(id))]);
+			return obj;
+		}
+		Account_icon(id){
+			const obj = new this.$.$mol_select();
+			(obj.value) = (next) => ((this.account_icon(id, next)));
+			(obj.options) = () => ((this.icon_names()));
+			(obj.option_content) = (id) => ([(this.Account_icon_option(id)), (this.Account_icon_label(id))]);
+			return obj;
+		}
+		account_total(id, next){
+			if(next !== undefined) return next;
+			return true;
+		}
+		Account_total(id){
+			const obj = new this.$.$mol_check_box();
+			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_total_title")));
+			(obj.checked) = (next) => ((this.account_total(id, next)));
+			return obj;
+		}
+		account_off(id, next){
+			if(next !== undefined) return next;
+			return false;
+		}
+		Account_off(id){
+			const obj = new this.$.$mol_check_box();
+			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_settings_Account_off_title")));
+			(obj.checked) = (next) => ((this.account_off(id, next)));
 			return obj;
 		}
 		book(){
@@ -45746,6 +46181,10 @@ var $;
 		leave(next){
 			if(next !== undefined) return next;
 			return null;
+		}
+		section(next){
+			if(next !== undefined) return next;
+			return "";
 		}
 		plugins(){
 			return [(this.Swipe())];
@@ -45763,65 +46202,86 @@ var $;
 			return [(this.Close())];
 		}
 		body(){
-			return [
-				(this.Money()), 
-				(this.Rates()), 
-				(this.Budget()), 
-				(this.Carry()), 
-				(this.Accounts()), 
-				(this.Categories()), 
-				(this.Repeats()), 
-				(this.Restore()), 
-				(this.Export()), 
-				(this.Key())
-			];
+			return (this.section_rows());
+		}
+		Category(id){
+			const obj = new this.$.$mol_expander();
+			(obj.label) = () => ([(this.Category_icon_view(id)), (this.Category_title(id))]);
+			(obj.content) = () => ([
+				(this.Category_name(id)), 
+				(this.Category_icon(id)), 
+				(this.Category_off(id))
+			]);
+			return obj;
+		}
+		Account(id){
+			const obj = new this.$.$mol_expander();
+			(obj.label) = () => ([(this.Account_icon_view(id)), (this.Account_text(id))]);
+			(obj.content) = () => ([
+				(this.Account_name(id)), 
+				(this.Account_cur(id)), 
+				(this.Account_init(id)), 
+				(this.Account_icon(id)), 
+				(this.Account_total(id)), 
+				(this.Account_off(id))
+			]);
+			return obj;
 		}
 	};
 	($mol_mem(($.$bog_molefy_settings.prototype), "Swipe"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Close_icon"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Close"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "open_categories"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_categories_icon"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_categories_title"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_categories"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "open_accounts"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_accounts_icon"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_accounts_title"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_accounts"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "open_currencies"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_currencies_icon"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_currencies_title"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_currencies"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "open_settings"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_settings_icon"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_settings_title"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Hub_settings"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Out_title"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "category_add_out"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Category_add_out_icon"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Category_add_out"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Out_head"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Out_list"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "In_title"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "category_add_in"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Category_add_in_icon"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Category_add_in"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "In_head"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "In_list"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Accounts_head_title"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "account_add"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Account_add_icon"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Account_add"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Accounts_head"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Account_list"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Money_title"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "currency"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Currency"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Money"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Rates_head"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Rate_title"));
 	($mol_mem_key(($.$bog_molefy_settings.prototype), "rate"));
 	($mol_mem_key(($.$bog_molefy_settings.prototype), "Rate_value"));
 	($mol_mem_key(($.$bog_molefy_settings.prototype), "Rate"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Rates"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Budget_title"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "budget"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Budget_value"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Budget"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "carry"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Carry"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_name"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_name"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_cur"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_cur"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_init"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_init"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_icon"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_icon"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_total"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_total"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_off"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_off"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "account_add"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Account_add"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Account_list"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Accounts"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "category_name"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_name"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "category_icon"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_icon"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "category_off"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_off"));
-	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "category_add_out"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Category_add_out"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "category_add_in"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Category_add_in"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Category_list"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Categories"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Repeats_head"));
 	($mol_mem_key(($.$bog_molefy_settings.prototype), "Repeat_title"));
 	($mol_mem_key(($.$bog_molefy_settings.prototype), "repeat_drop"));
 	($mol_mem_key(($.$bog_molefy_settings.prototype), "Repeat_drop_icon"));
@@ -45829,9 +46289,15 @@ var $;
 	($mol_mem_key(($.$bog_molefy_settings.prototype), "Repeat"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Repeat_empty"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Repeat_list"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Repeats"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Backup_head"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "export"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Export_title"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Export_icon"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Export"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Restore_title"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "files"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Open"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Restore_row"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Found"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "restore_append"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Append"));
@@ -45840,18 +46306,46 @@ var $;
 	($mol_mem(($.$bog_molefy_settings.prototype), "restore_status"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Restore_status"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Restore_list"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Restore"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "export"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Export"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "Key_head"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Lord"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Key_hint"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Qr"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Leave"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "Key_list"));
-	($mol_mem(($.$bog_molefy_settings.prototype), "Key"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "category_icon"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_icon_view"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "category_name"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_title"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_name"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_icon_option"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_icon_label"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_icon"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "category_off"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category_off"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_icon"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_icon_view"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_name"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_title"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_balance"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_text"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_name"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_cur"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_cur"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_init"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_init"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_icon_option"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_icon_label"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_icon"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_total"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_total"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "account_off"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account_off"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "book"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "close"));
 	($mol_mem(($.$bog_molefy_settings.prototype), "leave"));
+	($mol_mem(($.$bog_molefy_settings.prototype), "section"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Category"));
+	($mol_mem_key(($.$bog_molefy_settings.prototype), "Account"));
 
 
 ;
@@ -46273,7 +46767,130 @@ var $;
 
 ;
 "use strict";
+var $;
+(function ($) {
+    $mol_style_attach("bog/molefy/settings/settings.view.css", "[bog_molefy_settings] > [mol_page_body] {\n\tbackground: #7bc995;\n\tcolor: white;\n\t--mol_theme_text: white;\n\t--mol_theme_shade: #ffffffcc;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_hover: #ffffff1f;\n\t--mol_theme_line: #ffffff66;\n\t--mol_theme_field: #ffffff26;\n}\n\n[bog_molefy_settings_hub_categories],\n[bog_molefy_settings_hub_accounts],\n[bog_molefy_settings_hub_currencies],\n[bog_molefy_settings_hub_settings] {\n\tbackground: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\tcolor: color-mix( in srgb, #7bc995 10%, #444 );\n\tborder-radius: 0;\n}\n\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_categories]:first-child:not(:last-child),\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_accounts]:first-child:not(:last-child),\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_currencies]:first-child:not(:last-child),\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_settings]:first-child:not(:last-child) {\n\tborder-bottom: 3px solid #5fb882;\n}\n\n[bog_molefy_settings_body_content]:has( > [bog_molefy_settings_hub_settings]:last-child:nth-child(4) ) {\n\tbackground: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\tmin-height: 100%;\n}\n\n[bog_molefy_settings_out_head],\n[bog_molefy_settings_in_head],\n[bog_molefy_settings_accounts_head],\n[bog_molefy_settings_rates_head],\n[bog_molefy_settings_repeats_head],\n[bog_molefy_settings_backup_head],\n[bog_molefy_settings_key_head] {\n\tbackground: #92dbaa;\n}\n\n[bog_molefy_settings_body_content]:has( > [bog_molefy_settings_hub_settings]:last-child:nth-child(4) ) > * {\n\tborder-bottom: none;\n}\n\n[bog_molefy_settings_body_content] > [mol_button] > [mol_icon] > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .8px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_settings] [mol_pop_bubble] {\n\t--mol_theme_back: #ffffff;\n\t--mol_theme_card: #ffffff;\n\t--mol_theme_field: #ffffff;\n\t--mol_theme_text: #333333;\n\t--mol_theme_shade: #888888;\n\t--mol_theme_control: #3daa6a;\n\t--mol_theme_current: #3daa6a;\n\t--mol_theme_hover: #7bc99526;\n\t--mol_theme_line: #7bc99566;\n\tbackground: #ffffff;\n\tcolor: #333333;\n}\n\n[bog_molefy_settings_out_head],\n[bog_molefy_settings_in_head],\n[bog_molefy_settings_accounts_head],\n[bog_molefy_settings_rates_head],\n[bog_molefy_settings_repeats_head],\n[bog_molefy_settings_backup_head],\n[bog_molefy_settings_key_head] {\n\twhite-space: nowrap;\n\toverflow: hidden;\n\ttext-overflow: ellipsis;\n}\n\n[bog_molefy_settings_repeat_list] > [mol_paragraph],\n[bog_molefy_settings_key_list] > [mol_paragraph] {\n\tpadding-left: 1rem;\n\tpadding-right: 1rem;\n}\n\n[bog_molefy_settings] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_settings] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_settings] [mol_check_expand] [mol_icon_chevron] {\n\tdisplay: none;\n}\n\n[bog_molefy_settings] [mol_expander_content] {\n\tpadding: 0 .5rem .75rem;\n\tgap: .5rem;\n}\n");
+})($ || ($ = {}));
 
+;
+"use strict";
+
+
+;
+"use strict";
+var $;
+(function ($) {
+    var $$;
+    (function ($$) {
+        const { rem } = $mol_style_unit;
+        const hub = {
+            flex: { direction: 'column' },
+            align: { items: 'center' },
+            justify: { content: 'center' },
+            gap: rem(.5),
+            padding: { top: rem(1.25), bottom: rem(1.25) },
+            font: { size: rem(1.1) },
+        };
+        const hub_icon = {
+            width: rem(3.5),
+            height: rem(3.5),
+            color: '#2fc98e',
+        };
+        const head = {
+            align: { items: 'center' },
+            justify: { content: 'space-between' },
+            minHeight: rem(2.75),
+            padding: { left: rem(1), right: rem(.25) },
+            textTransform: 'uppercase',
+            font: { size: rem(.95) },
+        };
+        $mol_style_define($bog_molefy_settings, {
+            Body_content: {
+                padding: 0,
+                gap: 0,
+            },
+            Hub_categories: hub,
+            Hub_accounts: hub,
+            Hub_currencies: hub,
+            Hub_settings: hub,
+            Hub_categories_icon: hub_icon,
+            Hub_accounts_icon: hub_icon,
+            Hub_currencies_icon: hub_icon,
+            Hub_settings_icon: hub_icon,
+            Out_head: head,
+            In_head: head,
+            Accounts_head: { ...head, textTransform: 'none' },
+            Rates_head: head,
+            Repeats_head: head,
+            Backup_head: head,
+            Key_head: head,
+            Category: {
+                padding: { left: rem(.5), right: rem(.5) },
+            },
+            Category_icon_view: {
+                width: rem(2),
+                height: rem(2),
+                margin: { right: rem(.5) },
+            },
+            Account: {
+                padding: { left: rem(.5), right: rem(.5) },
+            },
+            Account_icon_view: {
+                width: rem(2),
+                height: rem(2),
+                margin: { right: rem(.5) },
+            },
+            Account_text: {
+                flex: { direction: 'column' },
+                align: { items: 'flex-start' },
+            },
+            Account_balance: {
+                font: { size: rem(.8) },
+            },
+            Money: {
+                flex: { direction: 'column' },
+                padding: rem(1),
+                gap: rem(.5),
+            },
+            Rate: {
+                align: { items: 'center' },
+                justify: { content: 'space-between' },
+                padding: { left: rem(1), right: rem(.5) },
+            },
+            Budget: {
+                align: { items: 'center' },
+                justify: { content: 'space-between' },
+                padding: { left: rem(1), right: rem(.5) },
+            },
+            Budget_value: {
+                width: rem(6),
+                textAlign: 'right',
+            },
+            Carry: {
+                padding: { left: rem(.75), right: rem(1) },
+            },
+            Repeat: {
+                justify: { content: 'space-between' },
+                padding: { left: rem(.5) },
+            },
+            Export: {
+                justify: { content: 'space-between' },
+                padding: { left: rem(1), right: rem(1) },
+            },
+            Restore_row: {
+                align: { items: 'center' },
+                justify: { content: 'space-between' },
+                padding: { left: rem(1), right: rem(.5) },
+            },
+            Restore_list: {
+                padding: { bottom: rem(.5) },
+            },
+            Key_list: {
+                padding: { left: rem(.5), right: rem(.5), bottom: rem(1) },
+            },
+        });
+    })($$ = $.$$ || ($.$$ = {}));
+})($ || ($ = {}));
 
 ;
 "use strict";
@@ -46311,7 +46928,49 @@ var $;
                 return next ? { ...row, ...next } : row;
             }
             account_rows() {
-                return [...[...this.book().accounts().keys()].map(id => this.Account(id)), this.Account_add()];
+                return [...this.book().accounts().keys()].map(id => this.Account(id));
+            }
+            account_balance(id) {
+                return $bog_molefy_money(this.book().balance([id, '9999-12-31']), this.account(id).cur);
+            }
+            section(next) {
+                return next ?? '';
+            }
+            section_toggle(name) {
+                this.section(this.section() === name ? '' : name);
+            }
+            open_categories() {
+                this.section_toggle('categories');
+            }
+            open_accounts() {
+                this.section_toggle('accounts');
+            }
+            open_currencies() {
+                this.section_toggle('currencies');
+            }
+            open_settings() {
+                this.section_toggle('settings');
+            }
+            section_rows() {
+                switch (this.section()) {
+                    case 'categories': return [this.Hub_categories(), this.Out_head(), this.Out_list(), this.In_head(), this.In_list()];
+                    case 'accounts': return [this.Hub_accounts(), this.Accounts_head(), this.Account_list()];
+                    case 'currencies': return [this.Hub_currencies(), this.Money(), ...this.rate_rows().length ? [this.Rates_head(), this.Rates()] : []];
+                    case 'settings': return [
+                        this.Hub_settings(), this.Budget(), this.Carry(),
+                        this.Repeats_head(), this.Repeat_list(),
+                        this.Backup_head(), this.Export(), this.Restore_list(),
+                        this.Key_head(), this.Key_list(),
+                    ];
+                }
+                return [this.Hub_categories(), this.Hub_accounts(), this.Hub_currencies(), this.Hub_settings()];
+            }
+            currency_names() {
+                const names = new Intl.DisplayNames(['ru'], { type: 'currency' });
+                const popular = ['RUB', 'USD', 'EUR', 'CNY', 'KZT', 'BYN', 'UAH', 'GBP', 'TRY', 'GEL', 'AMD', 'AED', 'THB', 'JPY'];
+                const known = Intl.supportedValuesOf?.('currency') ?? [];
+                const codes = new Set([this.book().currency(), ...popular, ...known, ...[...this.book().accounts().values()].map(row => row.cur), this.book().currency()]);
+                return Object.fromEntries([...codes].filter(Boolean).map(code => [code, `${code} ${names.of(code) ?? ''}`]));
             }
             account_name(id, next) {
                 return this.account(id, next === undefined ? undefined : { name: next }).name;
@@ -46344,8 +47003,20 @@ var $;
                     this.book().category_put(id, { ...row, ...next });
                 return next ? { ...row, ...next } : row;
             }
-            category_rows() {
-                return [...[...this.book().categories().keys()].map(id => this.Category(id)), this.Category_add_out(), this.Category_add_in()];
+            kind_rows(kind) {
+                return [...this.book().categories()]
+                    .filter(([, row]) => row.kind === kind)
+                    .sort(([, a], [, b]) => a.name.localeCompare(b.name))
+                    .map(([id]) => this.Category(id));
+            }
+            out_rows() {
+                return this.kind_rows('out');
+            }
+            in_rows() {
+                return this.kind_rows('in');
+            }
+            option_icon(name) {
+                return name;
             }
             category_name(id, next) {
                 return this.category(id, next === undefined ? undefined : { name: next }).name;
@@ -46391,7 +47062,7 @@ var $;
             }
             restore_rows() {
                 return [
-                    this.Open(),
+                    this.Restore_row(),
                     ...this.files().length ? [this.Found(), this.Append(), this.Replace()] : [],
                     this.Restore_status(),
                 ];
@@ -46427,6 +47098,12 @@ var $;
             }
         }
         __decorate([
+            $mol_mem
+        ], $bog_molefy_settings.prototype, "section", null);
+        __decorate([
+            $mol_mem
+        ], $bog_molefy_settings.prototype, "currency_names", null);
+        __decorate([
             $mol_mem_key
         ], $bog_molefy_settings.prototype, "account_init", null);
         __decorate([
@@ -46449,24 +47126,6 @@ var $;
 })($ || ($ = {}));
 
 ;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        $mol_style_define($bog_molefy_settings, {
-            Body_content: {
-                gap: $mol_gap.block,
-                padding: $mol_gap.block,
-            },
-            Repeat: {
-                justify: { content: 'space-between' },
-            },
-        });
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
 	($.$bog_molefy_app) = class $bog_molefy_app extends ($.$mol_view) {
 		Theme(){
 			const obj = new this.$.$bog_theme_auto();
@@ -46479,6 +47138,10 @@ var $;
 			const obj = new this.$.$mol_view();
 			(obj.sub) = () => ((this.pages()));
 			return obj;
+		}
+		close(next){
+			if(next !== undefined) return next;
+			return null;
 		}
 		store(){
 			return null;
@@ -46512,15 +47175,6 @@ var $;
 		Menu_swipe(){
 			const obj = new this.$.$bog_molefy_swipe();
 			(obj.to_left) = (next) => ((this.close(next)));
-			return obj;
-		}
-		Status(){
-			const obj = new this.$.$giper_baza_status();
-			return obj;
-		}
-		Theme_toggle(){
-			const obj = new this.$.$bog_theme_toggle();
-			(obj.theme_auto) = () => ((this.Theme()));
 			return obj;
 		}
 		Merge_text(){
@@ -46558,6 +47212,99 @@ var $;
 		Merge(){
 			const obj = new this.$.$mol_list();
 			(obj.rows) = () => ((this.merge_rows()));
+			return obj;
+		}
+		account_pick_showed(next){
+			if(next !== undefined) return next;
+			return false;
+		}
+		account_current_icon(){
+			return "";
+		}
+		Account_current_icon(){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.account_current_icon()));
+			return obj;
+		}
+		Account_current_name(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.account_title())]);
+			return obj;
+		}
+		account_current_balance(){
+			return "";
+		}
+		Account_current_balance(){
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.value) = () => ((this.account_current_balance()));
+			return obj;
+		}
+		Account_current_text(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Account_current_name()), (this.Account_current_balance())]);
+			return obj;
+		}
+		Account_current(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Account_current_icon()), (this.Account_current_text())]);
+			return obj;
+		}
+		account_arg(id){
+			return {};
+		}
+		account_icon(id){
+			return "";
+		}
+		account_color(id){
+			return "";
+		}
+		Account_icon(id){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.account_icon(id)));
+			(obj.style) = () => ({...(this.$.$bog_molefy_icon.prototype.style.call(obj)), "color": (this.account_color(id))});
+			return obj;
+		}
+		account_name(id){
+			return (this.$.$mol_locale.text("$bog_molefy_app_account_name"));
+		}
+		Account_name(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.account_name(id))]);
+			return obj;
+		}
+		account_balance(id){
+			return "";
+		}
+		Account_balance(id){
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.value) = () => ((this.account_balance(id)));
+			return obj;
+		}
+		Account_text(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Account_name(id)), (this.Account_balance(id))]);
+			return obj;
+		}
+		Account(id){
+			const obj = new this.$.$mol_link();
+			(obj.arg) = () => ((this.account_arg(id)));
+			(obj.sub) = () => ([(this.Account_icon(id)), (this.Account_text(id))]);
+			return obj;
+		}
+		account_links(){
+			return [(this.Account(id))];
+		}
+		Accounts(){
+			const obj = new this.$.$mol_list();
+			(obj.rows) = () => ((this.account_links()));
+			return obj;
+		}
+		Account_pick(){
+			const obj = new this.$.$mol_pick();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Account_pick_hint")));
+			(obj.showed) = (next) => ((this.account_pick_showed(next)));
+			(obj.trigger_content) = () => ([(this.Account_current())]);
+			(obj.bubble_content) = () => ([(this.Accounts())]);
 			return obj;
 		}
 		period(next){
@@ -46613,49 +47360,18 @@ var $;
 			(obj.sub) = () => ((this.range_fields()));
 			return obj;
 		}
-		account_arg(id){
-			return {};
-		}
-		account_icon(id){
-			return "";
-		}
-		Account_icon(id){
-			const obj = new this.$.$bog_molefy_icon();
-			(obj.name) = () => ((this.account_icon(id)));
+		Status(){
+			const obj = new this.$.$giper_baza_status();
 			return obj;
 		}
-		account_name(id){
-			return (this.$.$mol_locale.text("$bog_molefy_app_account_name"));
+		Theme_toggle(){
+			const obj = new this.$.$bog_theme_toggle();
+			(obj.theme_auto) = () => ((this.Theme()));
+			return obj;
 		}
-		Account_name(id){
+		Menu_tools(){
 			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.account_name(id))]);
-			return obj;
-		}
-		account_balance(id){
-			return "";
-		}
-		Account_balance(id){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.account_balance(id))]);
-			return obj;
-		}
-		Account(id){
-			const obj = new this.$.$mol_link();
-			(obj.arg) = () => ((this.account_arg(id)));
-			(obj.sub) = () => ([
-				(this.Account_icon(id)), 
-				(this.Account_name(id)), 
-				(this.Account_balance(id))
-			]);
-			return obj;
-		}
-		account_links(){
-			return [(this.Account(id))];
-		}
-		Accounts(){
-			const obj = new this.$.$mol_list();
-			(obj.rows) = () => ((this.account_links()));
+			(obj.sub) = () => ([(this.Status()), (this.Theme_toggle())]);
 			return obj;
 		}
 		account_title(){
@@ -46665,7 +47381,7 @@ var $;
 			return {};
 		}
 		Menu_icon(){
-			const obj = new this.$.$mol_icon_menu();
+			const obj = new this.$.$mol_icon_filter();
 			return obj;
 		}
 		Menu_link(){
@@ -46756,15 +47472,14 @@ var $;
 			(obj.click) = (next) => ((this.seed(next)));
 			return obj;
 		}
-		Prev_icon(){
-			const obj = new this.$.$mol_icon_chevron_left();
-			return obj;
+		prev_title(){
+			return "";
 		}
 		Prev(){
 			const obj = new this.$.$mol_button_minor();
 			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Prev_hint")));
 			(obj.click) = (next) => ((this.prev(next)));
-			(obj.sub) = () => ([(this.Prev_icon())]);
+			(obj.title) = () => ((this.prev_title()));
 			return obj;
 		}
 		period_title(){
@@ -46775,15 +47490,14 @@ var $;
 			(obj.sub) = () => ([(this.period_title())]);
 			return obj;
 		}
-		Next_icon(){
-			const obj = new this.$.$mol_icon_chevron_right();
-			return obj;
+		next_title(){
+			return "";
 		}
 		Next(){
 			const obj = new this.$.$mol_button_minor();
 			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Next_hint")));
 			(obj.click) = (next) => ((this.next(next)));
-			(obj.sub) = () => ([(this.Next_icon())]);
+			(obj.title) = () => ((this.next_title()));
 			return obj;
 		}
 		Period_bar(){
@@ -46824,34 +47538,147 @@ var $;
 			(obj.title) = () => ((this.budget_text()));
 			return obj;
 		}
+		list_hint(){
+			return (this.$.$mol_locale.text("$bog_molefy_app_list_hint"));
+		}
+		view_arg(){
+			return {};
+		}
+		List_left(){
+			const obj = new this.$.$mol_link();
+			(obj.hint) = () => ((this.list_hint()));
+			(obj.arg) = () => ((this.view_arg()));
+			(obj.sub) = () => ([]);
+			return obj;
+		}
+		balance_minus(){
+			return false;
+		}
+		balance_label(){
+			return (this.$.$mol_locale.text("$bog_molefy_app_balance_label"));
+		}
+		Balance_label(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.balance_label())]);
+			return obj;
+		}
+		balance_sum(){
+			return "";
+		}
+		Balance_amount(){
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.value) = () => ((this.balance_sum()));
+			return obj;
+		}
+		Balance(){
+			const obj = new this.$.$mol_link();
+			(obj.attr) = () => ({...(this.$.$mol_link.prototype.attr.call(obj)), "bog_molefy_app_negative": (this.balance_minus())});
+			(obj.arg) = () => ((this.view_arg()));
+			(obj.sub) = () => ([(this.Balance_label()), (this.Balance_amount())]);
+			return obj;
+		}
+		List_right(){
+			const obj = new this.$.$mol_link();
+			(obj.hint) = () => ((this.list_hint()));
+			(obj.arg) = () => ((this.view_arg()));
+			(obj.sub) = () => ([]);
+			return obj;
+		}
+		Balance_row(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([
+				(this.List_left()), 
+				(this.Balance()), 
+				(this.List_right())
+			]);
+			return obj;
+		}
+		group_icon(id){
+			return "";
+		}
+		group_color(id){
+			return "";
+		}
+		Group_icon(id){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.group_icon(id)));
+			(obj.style) = () => ({...(this.$.$bog_molefy_icon.prototype.style.call(obj)), "color": (this.group_color(id))});
+			return obj;
+		}
+		group_ink(id){
+			return "";
+		}
+		group_name(id){
+			return "";
+		}
+		Group_name(id){
+			const obj = new this.$.$mol_view();
+			(obj.style) = () => ({...(this.$.$mol_view.prototype.style.call(obj)), "color": (this.group_ink(id))});
+			(obj.sub) = () => ([(this.group_name(id))]);
+			return obj;
+		}
+		group_count(id){
+			return "";
+		}
+		Group_count(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.group_count(id))]);
+			return obj;
+		}
+		group_minus(id){
+			return false;
+		}
+		group_sum(id){
+			return "";
+		}
+		Group_sum(id){
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.attr) = () => ({...(this.$.$bog_molefy_amount.prototype.attr.call(obj)), "bog_molefy_app_negative": (this.group_minus(id))});
+			(obj.value) = () => ((this.group_sum(id)));
+			return obj;
+		}
+		group_ops(id){
+			return [];
+		}
+		Group_ops(id){
+			const obj = new this.$.$mol_list();
+			(obj.rows) = () => ((this.group_ops(id)));
+			return obj;
+		}
+		Group(id){
+			const obj = new this.$.$mol_expander();
+			(obj.label) = () => ([
+				(this.Group_icon(id)), 
+				(this.Group_name(id)), 
+				(this.Group_count(id)), 
+				(this.Group_sum(id))
+			]);
+			(obj.content) = () => ([(this.Group_ops(id))]);
+			return obj;
+		}
+		group_rows(){
+			return [(this.Group(id))];
+		}
+		Groups_empty(){
+			const obj = new this.$.$mol_paragraph();
+			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Groups_empty_title")));
+			return obj;
+		}
+		Groups(){
+			const obj = new this.$.$mol_list();
+			(obj.rows) = () => ((this.group_rows()));
+			(obj.Empty) = () => ((this.Groups_empty()));
+			return obj;
+		}
 		main_body(){
 			return [
 				(this.Seed()), 
 				(this.Period_bar()), 
 				(this.Ring()), 
-				(this.Budget())
+				(this.Budget()), 
+				(this.Balance_row()), 
+				(this.Groups())
 			];
-		}
-		balance_minus(){
-			return false;
-		}
-		feed_arg(){
-			return {};
-		}
-		balance_text(){
-			return "";
-		}
-		Balance(){
-			const obj = new this.$.$mol_link();
-			(obj.attr) = () => ({...(this.$.$mol_link.prototype.attr.call(obj)), "bog_molefy_app_negative": (this.balance_minus())});
-			(obj.arg) = () => ((this.feed_arg()));
-			(obj.sub) = () => ([(this.balance_text())]);
-			return obj;
-		}
-		Balance_row(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.Balance())]);
-			return obj;
 		}
 		minus_arg(){
 			return {};
@@ -46886,93 +47713,39 @@ var $;
 			(obj.sub) = () => ([(this.Minus()), (this.Plus())]);
 			return obj;
 		}
-		close(next){
-			if(next !== undefined) return next;
-			return null;
+		op_arg(id){
+			return {};
 		}
-		Feed_close_icon(){
-			const obj = new this.$.$mol_icon_close();
-			return obj;
-		}
-		Feed_close(){
-			const obj = new this.$.$mol_button_minor();
-			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Feed_close_hint")));
-			(obj.click) = (next) => ((this.close(next)));
-			(obj.sub) = () => ([(this.Feed_close_icon())]);
-			return obj;
-		}
-		group_icon(id){
-			return "";
-		}
-		group_color(id){
-			return "";
-		}
-		Group_icon(id){
-			const obj = new this.$.$bog_molefy_icon();
-			(obj.name) = () => ((this.group_icon(id)));
-			(obj.style) = () => ({...(this.$.$bog_molefy_icon.prototype.style.call(obj)), "color": (this.group_color(id))});
-			return obj;
-		}
-		group_name(id){
-			return "";
-		}
-		Group_name(id){
-			const obj = new this.$.$mol_view();
-			(obj.style) = () => ({...(this.$.$mol_view.prototype.style.call(obj)), "color": (this.group_color(id))});
-			(obj.sub) = () => ([(this.group_name(id))]);
-			return obj;
-		}
-		group_count(id){
-			return "";
-		}
-		Group_count(id){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.group_count(id))]);
-			return obj;
-		}
-		group_minus(id){
+		op_minus(id){
 			return false;
 		}
-		group_sum(id){
+		Group_op_dot(id){
+			const obj = new this.$.$mol_view();
+			(obj.attr) = () => ({...(this.$.$mol_view.prototype.attr.call(obj)), "bog_molefy_app_negative": (this.op_minus(id))});
+			return obj;
+		}
+		op_sum(id){
 			return "";
 		}
-		Group_sum(id){
+		Group_op_sum(id){
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.value) = () => ((this.op_sum(id)));
+			return obj;
+		}
+		op_note(id){
+			return "";
+		}
+		Group_op_note(id){
 			const obj = new this.$.$mol_view();
-			(obj.attr) = () => ({...(this.$.$mol_view.prototype.attr.call(obj)), "bog_molefy_app_negative": (this.group_minus(id))});
-			(obj.sub) = () => ([(this.group_sum(id))]);
+			(obj.sub) = () => ([(this.op_note(id))]);
 			return obj;
 		}
-		group_ops(id){
-			return [];
+		op_day(id){
+			return "";
 		}
-		Group_ops(id){
-			const obj = new this.$.$mol_list();
-			(obj.rows) = () => ((this.group_ops(id)));
-			return obj;
-		}
-		Group(id){
-			const obj = new this.$.$mol_expander();
-			(obj.label) = () => ([
-				(this.Group_icon(id)), 
-				(this.Group_name(id)), 
-				(this.Group_count(id)), 
-				(this.Group_sum(id))
-			]);
-			(obj.content) = () => ([(this.Group_ops(id))]);
-			return obj;
-		}
-		group_rows(){
-			return [(this.Group(id))];
-		}
-		Feed_empty(){
-			const obj = new this.$.$mol_paragraph();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Feed_empty_title")));
-			return obj;
-		}
-		Groups(){
-			const obj = new this.$.$mol_list();
-			(obj.rows) = () => ((this.group_rows()));
-			(obj.Empty) = () => ((this.Feed_empty()));
+		Group_op_day(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.op_day(id))]);
 			return obj;
 		}
 		Search_close_icon(){
@@ -47004,15 +47777,16 @@ var $;
 			(obj.rows) = () => ((this.found_rows()));
 			return obj;
 		}
-		op_arg(id){
-			return {};
-		}
 		op_icon(id){
+			return "";
+		}
+		op_color(id){
 			return "";
 		}
 		Op_icon(id){
 			const obj = new this.$.$bog_molefy_icon();
 			(obj.name) = () => ((this.op_icon(id)));
+			(obj.style) = () => ({...(this.$.$bog_molefy_icon.prototype.style.call(obj)), "color": (this.op_color(id))});
 			return obj;
 		}
 		op_title(id){
@@ -47023,12 +47797,10 @@ var $;
 			(obj.sub) = () => ([(this.op_title(id))]);
 			return obj;
 		}
-		op_sum(id){
-			return "";
-		}
 		Op_sum(id){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.op_sum(id))]);
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.attr) = () => ({...(this.$.$bog_molefy_amount.prototype.attr.call(obj)), "bog_molefy_app_negative": (this.op_minus(id))});
+			(obj.value) = () => ((this.op_sum(id)));
 			return obj;
 		}
 		entry_id(id){
@@ -47089,13 +47861,13 @@ var $;
 			const obj = new this.$.$mol_page();
 			(obj.plugins) = () => ([(this.Menu_swipe())]);
 			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Menu_title")));
-			(obj.tools) = () => ([(this.Status()), (this.Theme_toggle())]);
 			(obj.body) = () => ([
 				(this.Merge()), 
+				(this.Account_pick()), 
 				(this.Period()), 
 				(this.Date()), 
 				(this.Range()), 
-				(this.Accounts())
+				(this.Menu_tools())
 			]);
 			return obj;
 		}
@@ -47111,14 +47883,18 @@ var $;
 			]);
 			(obj.plugins) = () => ([(this.Main_swipe())]);
 			(obj.body) = () => ((this.main_body()));
-			(obj.foot) = () => ([(this.Balance_row()), (this.Buttons())]);
+			(obj.foot) = () => ([(this.Buttons())]);
 			return obj;
 		}
-		Feed(){
-			const obj = new this.$.$mol_page();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Feed_title")));
-			(obj.tools) = () => ([(this.Feed_close())]);
-			(obj.body) = () => ([(this.Groups())]);
+		Group_op(id){
+			const obj = new this.$.$mol_link();
+			(obj.arg) = () => ((this.op_arg(id)));
+			(obj.sub) = () => ([
+				(this.Group_op_dot(id)), 
+				(this.Group_op_sum(id)), 
+				(this.Group_op_note(id)), 
+				(this.Group_op_day(id))
+			]);
 			return obj;
 		}
 		Search(){
@@ -47160,20 +47936,32 @@ var $;
 	};
 	($mol_mem(($.$bog_molefy_app.prototype), "Theme"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Frame"));
+	($mol_mem(($.$bog_molefy_app.prototype), "close"));
 	($mol_mem(($.$bog_molefy_app.prototype), "grant"));
 	($mol_mem(($.$bog_molefy_app.prototype), "own_enter"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Wait_text"));
 	($mol_mem(($.$bog_molefy_app.prototype), "leave"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Wait_leave"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Menu_swipe"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Status"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Theme_toggle"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Merge_text"));
 	($mol_mem(($.$bog_molefy_app.prototype), "merge"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Merge_run"));
 	($mol_mem(($.$bog_molefy_app.prototype), "merge_skip"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Merge_skip"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Merge"));
+	($mol_mem(($.$bog_molefy_app.prototype), "account_pick_showed"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Account_current_icon"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Account_current_name"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Account_current_balance"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Account_current_text"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Account_current"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Account_icon"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Account_name"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Account_balance"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Account_text"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Account"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Accounts"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Account_pick"));
 	($mol_mem(($.$bog_molefy_app.prototype), "period"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Period"));
 	($mol_mem(($.$bog_molefy_app.prototype), "day"));
@@ -47183,11 +47971,9 @@ var $;
 	($mol_mem(($.$bog_molefy_app.prototype), "range_till"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Range_till"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Range"));
-	($mol_mem_key(($.$bog_molefy_app.prototype), "Account_icon"));
-	($mol_mem_key(($.$bog_molefy_app.prototype), "Account_name"));
-	($mol_mem_key(($.$bog_molefy_app.prototype), "Account_balance"));
-	($mol_mem_key(($.$bog_molefy_app.prototype), "Account"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Accounts"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Status"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Theme_toggle"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Menu_tools"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Menu_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Menu_link"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Logo"));
@@ -47204,33 +47990,36 @@ var $;
 	($mol_mem(($.$bog_molefy_app.prototype), "Main_swipe"));
 	($mol_mem(($.$bog_molefy_app.prototype), "seed"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Seed"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Prev_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Prev"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Period_title"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Next_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Next"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Period_bar"));
 	($mol_mem(($.$bog_molefy_app.prototype), "part_pick"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Ring"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Budget"));
+	($mol_mem(($.$bog_molefy_app.prototype), "List_left"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Balance_label"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Balance_amount"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Balance"));
+	($mol_mem(($.$bog_molefy_app.prototype), "List_right"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Balance_row"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Minus_icon"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Minus"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Plus_icon"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Plus"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Buttons"));
-	($mol_mem(($.$bog_molefy_app.prototype), "close"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Feed_close_icon"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Feed_close"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_icon"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_name"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_count"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_sum"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_ops"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Feed_empty"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Groups_empty"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Groups"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Minus_icon"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Minus"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Plus_icon"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Plus"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Buttons"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_op_dot"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_op_sum"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_op_note"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_op_day"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Search_close_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Search_close"));
 	($mol_mem(($.$bog_molefy_app.prototype), "query"));
@@ -47246,7 +48035,7 @@ var $;
 	($mol_mem(($.$bog_molefy_app.prototype), "Wait"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Menu"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Main"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Feed"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_op"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Search"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Op"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Entry"));
@@ -47806,7 +48595,20 @@ var $;
                 return [this.Main(), ...this.details()];
             }
             main_body() {
-                return this.Book().empty() ? [this.Seed()] : [this.Period_bar(), this.Ring(), ...this.budget_text() ? [this.Budget()] : []];
+                if (this.Book().empty())
+                    return [this.Seed()];
+                if (this.listed())
+                    return [this.Period_bar(), this.Balance_row(), this.Groups()];
+                return [this.Period_bar(), this.Ring(), ...this.budget_text() ? [this.Budget()] : [], this.Balance_row()];
+            }
+            listed() {
+                return this.arg('view') === 'list';
+            }
+            view_arg() {
+                return { ...this.target(''), view: this.listed() ? null : 'list' };
+            }
+            list_hint() {
+                return this.listed() ? 'Диаграмма' : super.list_hint();
             }
             seed() {
                 return $mol_wire_async(this.Book()).seed();
@@ -47819,8 +48621,6 @@ var $;
                     return [this.Shade(), this.Settings()];
                 if (open === 'search')
                     return [this.Search()];
-                if (open === 'feed')
-                    return [this.Feed()];
                 if (open === 'entry')
                     return [this.Entry([this.arg('kind'), this.arg('op'), this.arg('category')].join(':'))];
                 return [];
@@ -47837,20 +48637,29 @@ var $;
                     category: category || null,
                 };
             }
+            toggle(open) {
+                return this.target(this.arg('open') === open ? '' : open);
+            }
             menu_arg() {
-                return this.target('menu');
+                return this.toggle('menu');
             }
             account_title() {
                 return this.account_name(this.account());
             }
+            account_current_icon() {
+                return this.account_icon(this.account());
+            }
+            account_current_balance() {
+                return this.account_balance(this.account());
+            }
+            account_pick_showed(next) {
+                return next ?? false;
+            }
             settings_arg() {
-                return this.target('settings');
+                return this.toggle('settings');
             }
             search_arg() {
                 return this.target('search');
-            }
-            feed_arg() {
-                return this.target('feed');
             }
             minus_arg() {
                 return this.target('entry', 'out');
@@ -47905,19 +48714,36 @@ var $;
             next() {
                 this.move(1);
             }
-            period_title() {
-                const [from, till] = this.range();
+            range_title([from, till]) {
                 const text = (day, mask) => new $mol_time_moment(day).toString(mask, 'ru');
+                const year = from.slice(0, 4) === $bog_molefy_today().slice(0, 4) ? '' : ' YYYY';
                 const period = this.period();
                 if (period === 'all')
                     return 'Всё время';
                 if (period === 'day')
-                    return text(from, 'D Month YYYY');
-                if (period === 'month')
-                    return text(from, 'Month YYYY');
+                    return text(from, 'D Month' + year);
+                if (period === 'month') {
+                    const month = text(from, 'Month' + year);
+                    return month[0].toUpperCase() + month.slice(1);
+                }
                 if (period === 'year')
                     return from.slice(0, 4);
                 return text(from, 'DD.MM.YY') + ' – ' + text(till, 'DD.MM.YY');
+            }
+            period_title() {
+                return this.range_title(this.range());
+            }
+            side_title(count) {
+                const period = this.period();
+                if (period === 'all' || period === 'range')
+                    return '';
+                return this.range_title($bog_molefy_range(period, $bog_molefy_shift(this.day(), period, count)));
+            }
+            prev_title() {
+                return this.side_title(-1);
+            }
+            next_title() {
+                return this.side_title(1);
             }
             ops() {
                 return this.Book().ops_between(this.range()).filter(([, op]) => this.Book().op_accounts(op).some(id => this.Book().visible(id, this.account())));
@@ -47967,8 +48793,8 @@ var $;
             balance_minus() {
                 return this.period_balance() < 0;
             }
-            balance_text() {
-                return 'Баланс ' + this.money(this.period_balance());
+            balance_sum() {
+                return this.money(this.period_balance());
             }
             budget_text() {
                 const budget = $bog_molefy_cents(this.Book().setting('budget'));
@@ -48018,6 +48844,12 @@ var $;
             group_color(id) {
                 return $bog_molefy_icon_color(this.group_icon(id));
             }
+            group_ink(id) {
+                return $bog_molefy_icon_ink(this.group_icon(id));
+            }
+            account_color(id) {
+                return $bog_molefy_icon_color(this.account_icon(id));
+            }
             group_name(id) {
                 if (id === 'transfer')
                     return 'Переводы';
@@ -48035,7 +48867,20 @@ var $;
                 return (this.category_sums().get(id) ?? 0) < 0;
             }
             group_ops(id) {
-                return (this.groups().get(id) ?? []).map(op => this.Op(op));
+                return (this.groups().get(id) ?? []).map(op => this.Group_op(op));
+            }
+            op_minus(id) {
+                return (this.op_index().get(id)?.sum ?? 0) < 0;
+            }
+            op_note(id) {
+                return this.op_index().get(id)?.note ?? '';
+            }
+            op_day(id) {
+                const day = this.op_index().get(id)?.day;
+                return day ? new $mol_time_moment(day).toString('D Mon', 'ru') : '';
+            }
+            op_color(id) {
+                return $bog_molefy_icon_color(this.op_icon(id));
             }
             op_index() {
                 return new Map(this.Book().ops_between(['0000-01-01', '9999-12-31']));
@@ -48096,6 +48941,9 @@ var $;
         ], $bog_molefy_app.prototype, "close", null);
         __decorate([
             $mol_mem
+        ], $bog_molefy_app.prototype, "account_pick_showed", null);
+        __decorate([
+            $mol_mem
         ], $bog_molefy_app.prototype, "range", null);
         __decorate([
             $mol_action
@@ -48138,7 +48986,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 145deg;\n\t--bog_molefy_green: #7bc995;\n\t--bog_molefy_mint: color-mix( in srgb, #7bc995 12%, var(--mol_theme_back) );\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: color-mix( in srgb, var(--bog_molefy_green) 90%, var(--mol_theme_back) );\n\tcolor: white;\n\tbox-shadow: none;\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app_frame] > [mol_page] > [mol_page_body],\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbox-shadow: none;\n}\n\n[bog_molefy_app_balance] {\n\tbackground: var(--bog_molefy_green);\n\tborder-bottom: 3px solid color-mix( in srgb, var(--bog_molefy_green) 70%, black );\n}\n\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f28682;\n\tborder-bottom-color: color-mix( in srgb, #f28682 70%, black );\n}\n\n[bog_molefy_app_balance_row]::before,\n[bog_molefy_app_balance_row]::after {\n\tcontent: '';\n\tflex: 0 0 2.5rem;\n\theight: .8rem;\n\tbackground: repeating-linear-gradient(\n\t\tto bottom,\n\t\tvar(--bog_molefy_green) 0 1px,\n\t\ttransparent 1px calc( .4rem - 1px ),\n\t\tvar(--bog_molefy_green) calc( .4rem - 1px ) .4rem\n\t);\n}\n\n[bog_molefy_app_minus],\n[bog_molefy_app_plus] {\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_minus]:hover,\n[bog_molefy_app_plus]:hover {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_group_sum][bog_molefy_app_negative=\"true\"] {\n\tcolor: #f07b76;\n}\n\n[bog_molefy_app_group] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n\tcolor: var(--mol_theme_shade);\n}\n\n[bog_molefy_app_op] {\n\tcolor: var(--mol_theme_shade);\n}\n\n[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_app] {\n\tbackground: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );\n\theight: 100%;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_shade] {\n\tbackground: #00000066;\n\tz-index: 1;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\ttop: 0;\n\tbottom: 0;\n\tz-index: 2;\n\twidth: 80%;\n\tanimation: bog_molefy_drawer_left .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\twidth: 88%;\n\tanimation-name: bog_molefy_drawer_right;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_body] {\n\tbackground: var(--bog_molefy_green);\n\t--mol_theme_text: white;\n\t--mol_theme_shade: #ffffffcc;\n\tcolor: white;\n}\n\n[bog_molefy_app_period_title] {\n\tcolor: #3daa6a;\n}\n\n[bog_molefy_app_prev],\n[bog_molefy_app_next] {\n\tcolor: var(--bog_molefy_green);\n\topacity: .6;\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n");
+    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 145deg;\n\t--bog_molefy_green: #7bc995;\n\t--bog_molefy_light: #92dbaa;\n\t--bog_molefy_ink: #5fb882;\n\t--bog_molefy_mint: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\t--bog_molefy_head: 4rem;\n\tbackground: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );\n\theight: 100%;\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tbox-shadow: none;\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app_main] > [mol_page_head] {\n\theight: var(--bog_molefy_head);\n\tbox-sizing: border-box;\n\tposition: relative;\n\tz-index: 3;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon] > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: 1px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_date] {\n\tjustify-content: center;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n\t--mol_theme_control: var(--mol_theme_text);\n}\n\n[bog_molefy_app_logo] {\n\tfont-family: 'Pacifico', 'Snell Roundhand', 'Segoe Script', 'Brush Script MT', cursive;\n\tfont-weight: bold;\n}\n\n[bog_molefy_app_frame] > [mol_page]:not([bog_molefy_app_settings]) > [mol_page_body],\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbackground: var(--bog_molefy_mint);\n\tbox-shadow: none;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page] {\n\tz-index: 4;\n}\n\n[bog_molefy_app_shade] {\n\ttop: var(--bog_molefy_head);\n\tbackground: #00000059;\n\tz-index: 1;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\ttop: var(--bog_molefy_head);\n\tbottom: 0;\n\tz-index: 2;\n\twidth: 55%;\n\tmin-width: 14rem;\n\tanimation: bog_molefy_drawer_left .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] > [mol_page_head],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\twidth: 55%;\n\tanimation-name: bog_molefy_drawer_right;\n}\n\n[bog_molefy_app_account_pick] > [mol_check] {\n\twidth: 100%;\n\tjustify-content: flex-start;\n\tpadding: .5rem .75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_account_pick] [mol_pop_bubble] {\n\tborder-radius: .25rem;\n\tbox-shadow: 0 .25rem 1rem #00000030;\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_account]:hover,\n[bog_molefy_app_account][mol_link_current=\"true\"] {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_period] > [mol_check] {\n\tjustify-content: center;\n\tmin-height: 2.75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text);\n\tfont-size: 1.1rem;\n}\n\n[bog_molefy_app_period] > [mol_check][mol_check_checked=\"true\"] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 2px solid var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_date] {\n\talign-self: stretch;\n}\n\n[bog_molefy_app_period_title] {\n\tcolor: var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_prev],\n[bog_molefy_app_next] {\n\tcolor: var(--bog_molefy_ink);\n\tfont-size: 1.1rem;\n\tbackground: transparent;\n}\n\n[bog_molefy_app_prev]:empty,\n[bog_molefy_app_next]:empty {\n\tvisibility: hidden;\n}\n\n[bog_molefy_app_list_left],\n[bog_molefy_app_list_right] {\n\tbackground: linear-gradient(\n\t\tto bottom,\n\t\ttransparent 0 calc( 50% - .55rem ),\n\t\tvar(--bog_molefy_green) calc( 50% - .55rem ) calc( 50% - .55rem + 2px ),\n\t\ttransparent calc( 50% - .55rem + 2px ) calc( 50% - 1px ),\n\t\tvar(--bog_molefy_green) calc( 50% - 1px ) calc( 50% + 1px ),\n\t\ttransparent calc( 50% + 1px ) calc( 50% + .55rem - 2px ),\n\t\tvar(--bog_molefy_green) calc( 50% + .55rem - 2px ) calc( 50% + .55rem ),\n\t\ttransparent calc( 50% + .55rem )\n\t);\n}\n\n[bog_molefy_app_balance] {\n\tbackground: var(--bog_molefy_green);\n\tborder-bottom: 3px solid var(--bog_molefy_ink);\n\tborder-right: 2px solid var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f28682;\n\tborder-color: #d86a66;\n}\n\n[bog_molefy_app_minus],\n[bog_molefy_app_plus] {\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_minus]:hover,\n[bog_molefy_app_plus]:hover {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_group] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n\tcolor: var(--mol_theme_shade);\n\tpadding-top: .6rem;\n\tpadding-bottom: .6rem;\n}\n\n[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_app_group_sum][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_op_sum][bog_molefy_app_negative=\"true\"] {\n\tcolor: #f07b76;\n}\n\n[bog_molefy_app_group_op_dot][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f07b76;\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -48167,64 +49015,205 @@ var $;
                 Body_content: { padding: $mol_gap.block },
             },
             Menu: {
-                width: '80%',
-                Body_content: { padding: $mol_gap.block, gap: $mol_gap.block },
+                Body_content: { padding: rem(1), gap: rem(.75) },
+            },
+            Account_pick: {
+                alignSelf: 'stretch',
+            },
+            Account_current: {
+                align: { items: 'center' },
+                gap: rem(.75),
+                flex: { grow: 1 },
+            },
+            Account_current_icon: {
+                width: rem(2.25),
+                height: rem(2.25),
+            },
+            Account_current_text: {
+                flex: { direction: 'column' },
+                align: { items: 'flex-start' },
+            },
+            Account_current_balance: {
+                font: { size: rem(.8) },
+                color: $mol_theme.shade,
+            },
+            Accounts: {
+                padding: { top: rem(.25), bottom: rem(.25) },
             },
             Account: {
-                justify: { content: 'space-between' },
+                align: { items: 'center' },
+                gap: rem(.75),
+                padding: { top: rem(.4), bottom: rem(.4), left: rem(.75), right: rem(1.5) },
+                color: $mol_theme.text,
             },
-            Account_name: {
-                flex: { grow: 1 },
+            Account_icon: {
+                width: rem(2.25),
+                height: rem(2.25),
+            },
+            Account_text: {
+                flex: { direction: 'column' },
+            },
+            Account_balance: {
+                font: { size: rem(.8) },
+                color: $mol_theme.shade,
+            },
+            Period: {
+                flex: { direction: 'column' },
+                gap: rem(.6),
+                margin: { top: rem(.5) },
+            },
+            Menu_tools: {
+                justify: { content: 'space-between' },
+                margin: { top: 'auto' },
             },
             Main: {
                 flex: { grow: 1 },
-                Body_content: { flex: { direction: 'column', grow: 1 } },
-                Head: { align: { items: 'center' } },
+                Body_content: { flex: { direction: 'column', grow: 1 }, padding: 0 },
+                Head: {
+                    align: { items: 'center' },
+                    minHeight: rem(4),
+                    padding: { left: rem(.25), right: rem(.25) },
+                },
                 Foot: {
-                    flex: { direction: 'column' },
-                    align: { items: 'stretch' },
-                    gap: rem(1),
+                    justify: { content: 'space-around' },
                     padding: { top: rem(.5), bottom: rem(1), left: rem(1), right: rem(1) },
                 },
+            },
+            Menu_icon: {
+                width: rem(1.5),
+                height: rem(1.5),
             },
             Account_title: {
                 flex: { grow: 1, direction: 'column' },
                 justify: { content: 'center' },
                 padding: { left: rem(.5) },
+                overflow: { x: 'hidden' },
             },
             Logo: {
-                font: { size: rem(1.4), style: 'italic', weight: 'bold', family: 'cursive' },
-                lineHeight: '1.2',
+                font: { size: rem(1.5), weight: 'bold' },
+                lineHeight: '1.1',
             },
             Account_name_head: {
                 font: { size: rem(.85) },
                 lineHeight: '1.2',
+                whiteSpace: 'nowrap',
             },
             Period_bar: {
+                display: 'grid',
+                gridTemplateColumns: '1fr auto 1fr',
                 align: { items: 'center' },
+                overflow: { x: 'hidden' },
+                minHeight: rem(2.75),
+            },
+            Prev: {
+                justify: { content: 'flex-start' },
+                margin: { left: rem(-2) },
+                opacity: .4,
+                whiteSpace: 'nowrap',
+            },
+            Next: {
+                justify: { content: 'flex-end' },
+                margin: { right: rem(-2) },
+                opacity: .4,
+                whiteSpace: 'nowrap',
             },
             Period_title: {
-                flex: { grow: 1 },
                 justify: { content: 'center' },
                 textAlign: 'center',
+                font: { size: rem(1.1) },
+                padding: { left: rem(1), right: rem(1) },
             },
             Budget: {
                 textAlign: 'center',
             },
             Balance_row: {
                 align: { items: 'center' },
-                gap: rem(1.5),
+                gap: rem(1.25),
+                padding: { top: rem(.5), bottom: rem(.5), left: rem(1), right: rem(1) },
+            },
+            List_left: {
+                flex: { shrink: 0 },
+                width: rem(3),
+                height: rem(2.5),
+                padding: 0,
+            },
+            List_right: {
+                flex: { shrink: 0 },
+                width: rem(3),
+                height: rem(2.5),
+                padding: 0,
             },
             Balance: {
                 flex: { grow: 1 },
-                align: { items: 'center' },
+                align: { items: 'baseline' },
                 justify: { content: 'center' },
+                gap: rem(.5),
                 minHeight: rem(3),
-                border: { radius: rem(.25) },
+                padding: { top: rem(.6), bottom: rem(.6) },
+                border: { radius: rem(.2) },
                 font: { size: rem(1.25) },
                 color: '#ffffff',
             },
+            Balance_amount: {
+                font: { size: rem(1.05) },
+            },
+            Groups: {
+                padding: { left: rem(.5), right: rem(1), bottom: rem(1) },
+            },
+            Group_icon: {
+                width: rem(2.4),
+                height: rem(2.4),
+                margin: { right: rem(.6) },
+            },
+            Group_name: {
+                font: { size: rem(1.1) },
+            },
+            Group_count: {
+                align: { items: 'center' },
+                justify: { content: 'center' },
+                alignSelf: 'flex-start',
+                minWidth: rem(1.1),
+                height: rem(1.1),
+                margin: { left: rem(.3), top: rem(.2) },
+                padding: { left: rem(.25), right: rem(.25) },
+                border: { radius: rem(.55) },
+                font: { size: rem(.7) },
+                color: '#ffffff',
+                background: { color: '#7bc995' },
+            },
+            Group_sum: {
+                margin: { left: 'auto' },
+                font: { size: rem(1.1) },
+                color: '#3daa6a',
+            },
+            Group_op: {
+                align: { items: 'center' },
+                gap: rem(.75),
+                padding: { top: rem(.6), bottom: rem(.6), left: rem(3.5), right: rem(.5) },
+                color: $mol_theme.shade,
+            },
+            Group_op_dot: {
+                flex: { shrink: 0 },
+                width: rem(.6),
+                height: rem(.6),
+                border: { radius: '50%' },
+                background: { color: '#3daa6a' },
+            },
+            Group_op_sum: {
+                font: { size: rem(1.05) },
+            },
+            Group_op_note: {
+                flex: { grow: 1, shrink: 1 },
+                overflow: { x: 'hidden' },
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+                font: { size: rem(.85) },
+            },
+            Group_op_day: {
+                whiteSpace: 'nowrap',
+            },
             Buttons: {
+                flex: { grow: 1 },
                 justify: { content: 'space-around' },
             },
             Minus: {
@@ -48258,41 +49247,20 @@ var $;
             Search: {
                 Body_content: { padding: $mol_gap.block },
             },
-            Group_icon: {
-                width: rem(2),
-                height: rem(2),
-                margin: { right: rem(.5) },
-            },
-            Group_name: {
-                font: { size: rem(1.1) },
-            },
-            Group_count: {
-                align: { items: 'center' },
-                justify: { content: 'center' },
-                minWidth: rem(1.4),
-                height: rem(1.4),
-                margin: { left: rem(.4) },
-                padding: { left: rem(.35), right: rem(.35) },
-                border: { radius: rem(.7) },
-                font: { size: rem(.8), weight: 'bold' },
-                color: '#ffffff',
-                background: { color: '#7bc995' },
-            },
-            Group_sum: {
-                flex: { grow: 1 },
-                justify: { content: 'flex-end' },
-                whiteSpace: 'nowrap',
-                color: '#3daa6a',
-            },
             Op: {
-                justify: { content: 'space-between' },
-                padding: { left: rem(2.5) },
+                align: { items: 'center' },
+                gap: rem(.5),
+            },
+            Op_icon: {
+                width: rem(1.75),
+                height: rem(1.75),
             },
             Op_title: {
                 flex: { grow: 1 },
+                color: $mol_theme.text,
             },
             Op_sum: {
-                whiteSpace: 'nowrap',
+                color: '#3daa6a',
             },
         });
     })($$ = $.$$ || ($.$$ = {}));

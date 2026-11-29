@@ -7520,6 +7520,19 @@ var $;
 ;
 "use strict";
 var $;
+(function ($) {
+    $mol_test({
+        'whole part apart from cents and currency'() {
+            $mol_assert_equal($bog_molefy_amount_split('1 027 000,00 ₽'), ['1 027 000', ',00 ₽']);
+            $mol_assert_equal($bog_molefy_amount_split('-50,5'), ['-50', ',5']);
+            $mol_assert_equal($bog_molefy_amount_split('12'), ['12', '']);
+        },
+    });
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
 (function ($_1) {
     const base = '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';
     function book_make($) {
@@ -7822,13 +7835,23 @@ var $;
                 app.Book().store().Accounts().has(id, false);
             $mol_assert_equal(app.main_body(), [app.Seed()]);
             await app.seed();
-            $mol_assert_equal(app.main_body(), [app.Period_bar(), app.Ring()]);
+            $mol_assert_equal(app.main_body(), [app.Period_bar(), app.Ring(), app.Balance_row()]);
+        },
+        'balance lines switch ring to list and back'($) {
+            const app = app_make($);
+            $.$mol_state_arg.dict(app.view_arg());
+            $mol_assert_equal(app.main_body(), [app.Period_bar(), app.Balance_row(), app.Groups()]);
+            $.$mol_state_arg.dict(app.view_arg());
+            $mol_assert_equal(app.main_body(), [app.Period_bar(), app.Ring(), app.Balance_row()]);
         },
         'drawers open over main and swipe turns period'($) {
             const app = app_make($);
             app.mode('own');
             $.$mol_state_arg.dict(app.menu_arg());
             $mol_assert_equal(app.pages(), [app.Main(), app.Shade(), app.Menu()]);
+            $.$mol_state_arg.dict(app.menu_arg());
+            $mol_assert_equal(app.pages(), [app.Main()]);
+            $.$mol_state_arg.dict(app.menu_arg());
             app.Menu_swipe().to_left(null);
             $mol_assert_equal(app.pages(), [app.Main()]);
             app.day('2025-03-10');
