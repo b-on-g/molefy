@@ -1361,7 +1361,12 @@ $bog_molefy_app $mol_view
 					<= Menu_icon $mol_icon_menu
 			<= Account_title $mol_view
 				sub /
-					<= account_title
+					<= Logo $mol_view
+						sub /
+							<= title
+					<= Account_name_head $mol_view
+						sub /
+							<= account_title
 			<= Search_link $mol_link
 				hint @ \Поиск
 				arg <= search_arg *
@@ -1408,23 +1413,27 @@ $bog_molefy_app $mol_view
 			<= Budget $mol_paragraph
 				title <= budget_text \
 		foot /
-			<= Minus $mol_link
-				hint @ \Расход
-				arg <= minus_arg *
+			<= Balance_row $mol_view
 				sub /
-					<= Minus_icon $mol_icon_minus
-			<= Balance $mol_link
-				attr *
-					^
-					bog_molefy_app_minus <= balance_minus false
-				arg <= feed_arg *
+					<= Balance $mol_link
+						attr *
+							^
+							bog_molefy_app_negative <= balance_minus false
+						arg <= feed_arg *
+						sub /
+							<= balance_text \
+			<= Buttons $mol_view
 				sub /
-					<= balance_text \
-			<= Plus $mol_link
-				hint @ \Доход
-				arg <= plus_arg *
-				sub /
-					<= Plus_icon $mol_icon_plus
+					<= Minus $mol_link
+						hint @ \Расход
+						arg <= minus_arg *
+						sub /
+							<= Minus_icon $mol_icon_minus
+					<= Plus $mol_link
+						hint @ \Доход
+						arg <= plus_arg *
+						sub /
+							<= Plus_icon $mol_icon_plus
 	Feed $mol_page
 		title @ \Операции
 		tools /
@@ -1437,7 +1446,27 @@ $bog_molefy_app $mol_view
 			<= Groups $mol_list
 				rows <= group_rows /
 					<= Group* $mol_expander
-						title <= group_title* \
+						label /
+							<= Group_icon* $bog_molefy_icon
+								name <= group_icon* \
+								style *
+									^
+									color <= group_color* \
+							<= Group_name* $mol_view
+								style *
+									^
+									color <= group_color* \
+								sub /
+									<= group_name* \
+							<= Group_count* $mol_view
+								sub /
+									<= group_count* \
+							<= Group_sum* $mol_view
+								attr *
+									^
+									bog_molefy_app_negative <= group_minus* false
+								sub /
+									<= group_sum* \
 						content /
 							<= Group_ops* $mol_list
 								rows <= group_ops* /

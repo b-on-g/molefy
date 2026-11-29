@@ -21560,9 +21560,14 @@ var $;
         return (icons[name] ?? icons.tag).make({}).path();
     }
     $.$bog_molefy_icon_path = $bog_molefy_icon_path;
+    const colors = {
+        food: '#ee7fab', home: '#5ba9dd', car: '#6f7f9c', cafe: '#6cc493', bus: '#ef7a74', hygiene: '#56789f', fun: '#eb9a3f', sport: '#5fbca2',
+        taxi: '#dc9c12', health: '#e14848', clothes: '#a865cf', phone: '#a984ad', gift: '#bf9a9a', pet: '#5fc792', cash: '#4f9a52', bill: '#d9a90f',
+    };
+    const palette = ['#ee7fab', '#5ba9dd', '#6f7f9c', '#ef7a74', '#dc9c12', '#6cc493', '#a865cf', '#eb9a3f', '#56789f', '#e14848', '#5fbca2', '#a984ad'];
     function $bog_molefy_icon_color(name) {
         const index = Math.max(0, $.$bog_molefy_icon_names.indexOf(name));
-        return `hsl( ${index * 137 % 360} 55% 50% )`;
+        return colors[name] ?? palette[index % palette.length];
     }
     $.$bog_molefy_icon_color = $bog_molefy_icon_color;
 })($ || ($ = {}));
@@ -21832,13 +21837,13 @@ var $;
             }
             line_clear(id) {
                 const [from, size] = this.arc_range(id);
-                const [x, y] = this.point(from + size / 2, 28);
+                const [x, y] = this.point(from + size / 2, 32);
                 const [left, top] = this.spot_place(id);
-                return Array.from({ length: 20 }, (_, step) => step / 20).every(part => Math.hypot(x + (left - x) * part - 50, y + (top * this.aspect() - y) * part - this.middle()) >= 27.5);
+                return Array.from({ length: 20 }, (_, step) => step / 20).every(part => Math.hypot(x + (left - x) * part - 50, y + (top * this.aspect() - y) * part - this.middle()) >= 31.5);
             }
             line_geometry(id) {
                 const [from, size] = this.arc_range(id);
-                const [x, y] = this.point(from + size / 2, 27);
+                const [x, y] = this.point(from + size / 2, 31);
                 const [left, top] = this.spot_place(id);
                 const [dx, dy] = [left - x, top * this.aspect() - y];
                 const keep = Math.max(0, 1 - 8 / Math.hypot(dx, dy));
@@ -21878,12 +21883,20 @@ var $;
 "use strict";
 var $;
 (function ($) {
+    $mol_style_attach("bog/molefy/ring/ring.view.css", "[bog_molefy_ring_arc] {\n\tfilter: drop-shadow( 0 .6px .5px #00000038 );\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
     var $$;
     (function ($$) {
+        const { rem } = $mol_style_unit;
         $mol_style_define($bog_molefy_ring, {
             position: 'relative',
             flex: { grow: 1 },
-            minHeight: '22rem',
+            minHeight: rem(22),
             width: '100%',
             alignSelf: 'center',
             Chart: {
@@ -21894,12 +21907,12 @@ var $;
             },
             Arc: {
                 fill: 'none',
-                strokeWidth: '9px',
+                strokeWidth: '14px',
             },
             Line: {
                 fill: 'none',
-                strokeWidth: '.5px',
-                opacity: .6,
+                strokeWidth: '.4px',
+                opacity: .8,
             },
             Center: {
                 position: 'absolute',
@@ -21911,11 +21924,14 @@ var $;
                 pointerEvents: 'none',
             },
             Income: {
-                color: '#2f9e6e',
+                color: '#3daa6a',
+                font: { size: rem(1.3) },
+                padding: 0,
             },
             Expense: {
-                color: '#d9534f',
-                font: { weight: 'bold' },
+                color: '#c8605c',
+                font: { size: rem(1.3) },
+                padding: 0,
             },
             Spot: {
                 position: 'absolute',
@@ -21924,18 +21940,19 @@ var $;
                 align: { items: 'center' },
                 justify: { content: 'center' },
                 padding: 0,
-                minWidth: '2.75rem',
-                minHeight: '3rem',
+                minWidth: rem(3.5),
+                minHeight: rem(4),
                 gap: 0,
+                background: { color: 'transparent' },
             },
             Spot_icon: {
-                width: '1.75rem',
-                height: '1.75rem',
+                width: rem(2.6),
+                height: rem(2.6),
             },
             Spot_share: {
-                font: { size: '.75rem' },
-                minHeight: '1rem',
-                lineHeight: '1rem',
+                font: { size: rem(.95) },
+                minHeight: rem(1.25),
+                lineHeight: rem(1.25),
             },
         });
     })($$ = $.$$ || ($.$$ = {}));
@@ -23434,12 +23451,41 @@ var $;
 "use strict";
 var $;
 (function ($) {
+    $mol_style_attach("bog/molefy/entry/entry.view.css", "[bog_molefy_entry_amount_row] {\n\tbackground: #7bc995;\n\tborder-bottom: 3px solid color-mix( in srgb, #7bc995 70%, black );\n\t--mol_theme_text: white;\n\t--mol_theme_shade: #ffffffaa;\n}\n\n[bog_molefy_entry_key],\n[bog_molefy_entry_choose] {\n\tbackground: transparent;\n\tcolor: var(--mol_theme_text);\n}\n\n[bog_molefy_entry_key]:hover,\n[bog_molefy_entry_choose]:hover {\n\tbackground: color-mix( in srgb, #7bc995 15%, transparent );\n}\n");
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
+(function ($) {
     var $$;
     (function ($$) {
+        const { rem } = $mol_style_unit;
         $mol_style_define($bog_molefy_entry, {
+            Day: {
+                alignSelf: 'center',
+            },
+            Amount_row: {
+                align: { items: 'center' },
+                minHeight: rem(4.5),
+                padding: { left: rem(.5), right: rem(.5) },
+                border: { radius: rem(.25) },
+                color: '#ffffff',
+            },
             Amount: {
-                font: { size: '2rem' },
-                textAlign: 'right',
+                flex: { grow: 1 },
+                font: { size: rem(2.5) },
+                textAlign: 'center',
+                background: { color: 'transparent' },
+                color: '#ffffff',
+                boxShadow: 'none',
+            },
+            Back: {
+                color: '#ffffff',
+            },
+            Back_icon: {
+                width: rem(2),
+                height: rem(2),
             },
             Accounts: {
                 align: { items: 'center' },
@@ -23451,35 +23497,39 @@ var $;
             Keys: {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(4,1fr)',
-                gap: $mol_gap.space,
+                gap: rem(.25),
             },
             Key: {
                 justify: { content: 'center' },
-                background: { color: $mol_theme.card },
-                font: { size: '1.25rem' },
-                minHeight: '3.75rem',
+                align: { items: 'center' },
+                font: { size: rem(1.75) },
+                minHeight: rem(4),
+                border: { radius: rem(.2), width: '1px', style: 'solid', color: '#7bc995' },
             },
             Choose: {
                 justify: { content: 'center' },
-                minHeight: '3.5rem',
+                minHeight: rem(3.5),
                 align: { items: 'center' },
+                border: { radius: rem(.2), width: '1px', style: 'solid', color: '#7bc995' },
+                textTransform: 'uppercase',
             },
             Categories: {
                 display: 'grid',
-                gridTemplateColumns: 'repeat(4,1fr)',
+                gridTemplateColumns: 'repeat(3,1fr)',
+                gap: rem(.5),
             },
             Category: {
                 flex: { direction: 'column' },
                 align: { items: 'center' },
-                gap: 0,
+                gap: rem(.25),
                 textAlign: 'center',
             },
             Category_icon: {
-                width: '2rem',
-                height: '2rem',
+                width: rem(2.75),
+                height: rem(2.75),
             },
             Category_name: {
-                font: { size: '.8rem' },
+                font: { size: rem(.85) },
                 color: $mol_theme.text,
                 wordBreak: 'break-word',
             },
@@ -26187,9 +26237,19 @@ var $;
 			(obj.sub) = () => ([(this.Menu_icon())]);
 			return obj;
 		}
-		Account_title(){
+		Logo(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.title())]);
+			return obj;
+		}
+		Account_name_head(){
 			const obj = new this.$.$mol_view();
 			(obj.sub) = () => ([(this.account_title())]);
+			return obj;
+		}
+		Account_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Logo()), (this.Account_name_head())]);
 			return obj;
 		}
 		search_arg(){
@@ -26334,6 +26394,27 @@ var $;
 				(this.Budget())
 			];
 		}
+		balance_minus(){
+			return false;
+		}
+		feed_arg(){
+			return {};
+		}
+		balance_text(){
+			return "";
+		}
+		Balance(){
+			const obj = new this.$.$mol_link();
+			(obj.attr) = () => ({...(this.$.$mol_link.prototype.attr.call(obj)), "bog_molefy_app_negative": (this.balance_minus())});
+			(obj.arg) = () => ((this.feed_arg()));
+			(obj.sub) = () => ([(this.balance_text())]);
+			return obj;
+		}
+		Balance_row(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Balance())]);
+			return obj;
+		}
 		minus_arg(){
 			return {};
 		}
@@ -26348,22 +26429,6 @@ var $;
 			(obj.sub) = () => ([(this.Minus_icon())]);
 			return obj;
 		}
-		balance_minus(){
-			return false;
-		}
-		feed_arg(){
-			return {};
-		}
-		balance_text(){
-			return "";
-		}
-		Balance(){
-			const obj = new this.$.$mol_link();
-			(obj.attr) = () => ({...(this.$.$mol_link.prototype.attr.call(obj)), "bog_molefy_app_minus": (this.balance_minus())});
-			(obj.arg) = () => ((this.feed_arg()));
-			(obj.sub) = () => ([(this.balance_text())]);
-			return obj;
-		}
 		plus_arg(){
 			return {};
 		}
@@ -26376,6 +26441,11 @@ var $;
 			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Plus_hint")));
 			(obj.arg) = () => ((this.plus_arg()));
 			(obj.sub) = () => ([(this.Plus_icon())]);
+			return obj;
+		}
+		Buttons(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Minus()), (this.Plus())]);
 			return obj;
 		}
 		close(next){
@@ -26393,8 +26463,46 @@ var $;
 			(obj.sub) = () => ([(this.Feed_close_icon())]);
 			return obj;
 		}
-		group_title(id){
+		group_icon(id){
 			return "";
+		}
+		group_color(id){
+			return "";
+		}
+		Group_icon(id){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.group_icon(id)));
+			(obj.style) = () => ({...(this.$.$bog_molefy_icon.prototype.style.call(obj)), "color": (this.group_color(id))});
+			return obj;
+		}
+		group_name(id){
+			return "";
+		}
+		Group_name(id){
+			const obj = new this.$.$mol_view();
+			(obj.style) = () => ({...(this.$.$mol_view.prototype.style.call(obj)), "color": (this.group_color(id))});
+			(obj.sub) = () => ([(this.group_name(id))]);
+			return obj;
+		}
+		group_count(id){
+			return "";
+		}
+		Group_count(id){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.group_count(id))]);
+			return obj;
+		}
+		group_minus(id){
+			return false;
+		}
+		group_sum(id){
+			return "";
+		}
+		Group_sum(id){
+			const obj = new this.$.$mol_view();
+			(obj.attr) = () => ({...(this.$.$mol_view.prototype.attr.call(obj)), "bog_molefy_app_negative": (this.group_minus(id))});
+			(obj.sub) = () => ([(this.group_sum(id))]);
+			return obj;
 		}
 		group_ops(id){
 			return [];
@@ -26406,7 +26514,12 @@ var $;
 		}
 		Group(id){
 			const obj = new this.$.$mol_expander();
-			(obj.title) = () => ((this.group_title(id)));
+			(obj.label) = () => ([
+				(this.Group_icon(id)), 
+				(this.Group_name(id)), 
+				(this.Group_count(id)), 
+				(this.Group_sum(id))
+			]);
 			(obj.content) = () => ([(this.Group_ops(id))]);
 			return obj;
 		}
@@ -26560,11 +26673,7 @@ var $;
 			]);
 			(obj.plugins) = () => ([(this.Main_swipe())]);
 			(obj.body) = () => ((this.main_body()));
-			(obj.foot) = () => ([
-				(this.Minus()), 
-				(this.Balance()), 
-				(this.Plus())
-			]);
+			(obj.foot) = () => ([(this.Balance_row()), (this.Buttons())]);
 			return obj;
 		}
 		Feed(){
@@ -26643,6 +26752,8 @@ var $;
 	($mol_mem(($.$bog_molefy_app.prototype), "Accounts"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Menu_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Menu_link"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Logo"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Account_name_head"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Account_title"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Search_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Search_link"));
@@ -26664,14 +26775,20 @@ var $;
 	($mol_mem(($.$bog_molefy_app.prototype), "part_pick"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Ring"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Budget"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Balance"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Balance_row"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Minus_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Minus"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Balance"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Plus_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Plus"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Buttons"));
 	($mol_mem(($.$bog_molefy_app.prototype), "close"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Feed_close_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Feed_close"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_icon"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_name"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_count"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_sum"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_ops"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Feed_empty"));
@@ -27650,10 +27767,29 @@ var $;
                 const size = (id) => Math.abs(this.category_sums().get(id) ?? 0);
                 return [...this.groups().keys()].sort((a, b) => size(b) - size(a)).map(id => this.Group(id));
             }
-            group_title(id) {
+            group_icon(id) {
                 if (id === 'transfer')
-                    return `Переводы (${this.groups().get(id)?.length ?? 0})`;
-                return `${this.Book().categories().get(id)?.name ?? 'Без категории'} ${this.money(this.category_sums().get(id) ?? 0)}`;
+                    return 'transfer';
+                return this.Book().categories().get(id)?.icon ?? 'tag';
+            }
+            group_color(id) {
+                return $bog_molefy_icon_color(this.group_icon(id));
+            }
+            group_name(id) {
+                if (id === 'transfer')
+                    return 'Переводы';
+                return this.Book().categories().get(id)?.name ?? 'Без категории';
+            }
+            group_count(id) {
+                return String(this.groups().get(id)?.length ?? 0);
+            }
+            group_sum(id) {
+                if (id === 'transfer')
+                    return '';
+                return this.money(this.category_sums().get(id) ?? 0);
+            }
+            group_minus(id) {
+                return (this.category_sums().get(id) ?? 0) < 0;
             }
             group_ops(id) {
                 return (this.groups().get(id) ?? []).map(op => this.Op(op));
@@ -27759,7 +27895,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 155deg;\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: #3f9c7d;\n\tcolor: white;\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app_main_body] {\n\tbackground: color-mix( in srgb, #3f9c7d 8%, transparent );\n}\n\n[bog_molefy_app_balance][bog_molefy_app_minus=\"true\"] {\n\tbackground: #d9534f;\n}\n\n[bog_molefy_app] {\n\tbackground: color-mix( in srgb, #3f9c7d 30%, var(--mol_theme_back) );\n\theight: 100%;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_shade] {\n\tbackground: #00000066;\n\tz-index: 1;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\ttop: 0;\n\tbottom: 0;\n\tz-index: 2;\n\twidth: 80%;\n\tanimation: bog_molefy_drawer_left .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\twidth: 88%;\n\tanimation-name: bog_molefy_drawer_right;\n}\n\n[bog_molefy_app_period_title] {\n\tfont-weight: bold;\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n");
+    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 145deg;\n\t--bog_molefy_green: #7bc995;\n\t--bog_molefy_mint: color-mix( in srgb, #7bc995 12%, var(--mol_theme_back) );\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: color-mix( in srgb, var(--bog_molefy_green) 90%, var(--mol_theme_back) );\n\tcolor: white;\n\tbox-shadow: none;\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app_frame] > [mol_page] > [mol_page_body],\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbox-shadow: none;\n}\n\n[bog_molefy_app_balance] {\n\tbackground: var(--bog_molefy_green);\n\tborder-bottom: 3px solid color-mix( in srgb, var(--bog_molefy_green) 70%, black );\n}\n\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f28682;\n\tborder-bottom-color: color-mix( in srgb, #f28682 70%, black );\n}\n\n[bog_molefy_app_balance_row]::before,\n[bog_molefy_app_balance_row]::after {\n\tcontent: '';\n\tflex: 0 0 2.5rem;\n\theight: .8rem;\n\tbackground: repeating-linear-gradient(\n\t\tto bottom,\n\t\tvar(--bog_molefy_green) 0 1px,\n\t\ttransparent 1px calc( .4rem - 1px ),\n\t\tvar(--bog_molefy_green) calc( .4rem - 1px ) .4rem\n\t);\n}\n\n[bog_molefy_app_minus],\n[bog_molefy_app_plus] {\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_minus]:hover,\n[bog_molefy_app_plus]:hover {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_group_sum][bog_molefy_app_negative=\"true\"] {\n\tcolor: #f07b76;\n}\n\n[bog_molefy_app_group] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n\tcolor: var(--mol_theme_shade);\n}\n\n[bog_molefy_app_op] {\n\tcolor: var(--mol_theme_shade);\n}\n\n[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_app] {\n\tbackground: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );\n\theight: 100%;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_shade] {\n\tbackground: #00000066;\n\tz-index: 1;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\ttop: 0;\n\tbottom: 0;\n\tz-index: 2;\n\twidth: 80%;\n\tanimation: bog_molefy_drawer_left .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\twidth: 88%;\n\tanimation-name: bog_molefy_drawer_right;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_body] {\n\tbackground: var(--bog_molefy_green);\n\t--mol_theme_text: white;\n\t--mol_theme_shade: #ffffffcc;\n\tcolor: white;\n}\n\n[bog_molefy_app_period_title] {\n\tcolor: #3daa6a;\n}\n\n[bog_molefy_app_prev],\n[bog_molefy_app_next] {\n\tcolor: var(--bog_molefy_green);\n\topacity: .6;\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -27801,11 +27937,25 @@ var $;
                 flex: { grow: 1 },
                 Body_content: { flex: { direction: 'column', grow: 1 } },
                 Head: { align: { items: 'center' } },
-                Foot: { align: { items: 'center' }, padding: $mol_gap.block },
+                Foot: {
+                    flex: { direction: 'column' },
+                    align: { items: 'stretch' },
+                    gap: rem(1),
+                    padding: { top: rem(.5), bottom: rem(1), left: rem(1), right: rem(1) },
+                },
             },
             Account_title: {
-                flex: { grow: 1 },
-                font: { size: '1.15rem' },
+                flex: { grow: 1, direction: 'column' },
+                justify: { content: 'center' },
+                padding: { left: rem(.5) },
+            },
+            Logo: {
+                font: { size: rem(1.4), style: 'italic', weight: 'bold', family: 'cursive' },
+                lineHeight: '1.2',
+            },
+            Account_name_head: {
+                font: { size: rem(.85) },
+                lineHeight: '1.2',
             },
             Period_bar: {
                 align: { items: 'center' },
@@ -27818,50 +27968,82 @@ var $;
             Budget: {
                 textAlign: 'center',
             },
-            Minus: {
-                width: rem(4),
-                height: rem(4),
-                minWidth: rem(4),
-                padding: 0,
+            Balance_row: {
                 align: { items: 'center' },
-                justify: { content: 'center' },
-                border: { radius: '50%', width: '3px', style: 'solid', color: '#d9534f' },
-                color: '#d9534f',
-            },
-            Minus_icon: {
-                width: '2rem',
-                height: '2rem',
-            },
-            Plus: {
-                width: rem(4),
-                height: rem(4),
-                minWidth: rem(4),
-                padding: 0,
-                align: { items: 'center' },
-                justify: { content: 'center' },
-                border: { radius: '50%', width: '3px', style: 'solid', color: '#2f9e6e' },
-                color: '#2f9e6e',
-            },
-            Plus_icon: {
-                width: '2rem',
-                height: '2rem',
+                gap: rem(1.5),
             },
             Balance: {
                 flex: { grow: 1 },
                 align: { items: 'center' },
                 justify: { content: 'center' },
-                margin: { left: rem(1), right: rem(1) },
                 minHeight: rem(3),
-                border: { radius: '.5rem' },
-                font: { weight: 'bold' },
+                border: { radius: rem(.25) },
+                font: { size: rem(1.25) },
                 color: '#ffffff',
-                background: { color: '#2f9e6e' },
+            },
+            Buttons: {
+                justify: { content: 'space-around' },
+            },
+            Minus: {
+                width: rem(6),
+                height: rem(6),
+                minWidth: rem(6),
+                padding: 0,
+                align: { items: 'center' },
+                justify: { content: 'center' },
+                border: { radius: '50%', width: rem(.55), style: 'solid', color: '#f28682' },
+                color: '#f28682',
+            },
+            Minus_icon: {
+                width: rem(3),
+                height: rem(3),
+            },
+            Plus: {
+                width: rem(6),
+                height: rem(6),
+                minWidth: rem(6),
+                padding: 0,
+                align: { items: 'center' },
+                justify: { content: 'center' },
+                border: { radius: '50%', width: rem(.55), style: 'solid', color: '#74d09b' },
+                color: '#74d09b',
+            },
+            Plus_icon: {
+                width: rem(3),
+                height: rem(3),
             },
             Search: {
                 Body_content: { padding: $mol_gap.block },
             },
+            Group_icon: {
+                width: rem(2),
+                height: rem(2),
+                margin: { right: rem(.5) },
+            },
+            Group_name: {
+                font: { size: rem(1.1) },
+            },
+            Group_count: {
+                align: { items: 'center' },
+                justify: { content: 'center' },
+                minWidth: rem(1.4),
+                height: rem(1.4),
+                margin: { left: rem(.4) },
+                padding: { left: rem(.35), right: rem(.35) },
+                border: { radius: rem(.7) },
+                font: { size: rem(.8), weight: 'bold' },
+                color: '#ffffff',
+                background: { color: '#7bc995' },
+            },
+            Group_sum: {
+                flex: { grow: 1 },
+                justify: { content: 'flex-end' },
+                whiteSpace: 'nowrap',
+                color: '#3daa6a',
+            },
             Op: {
                 justify: { content: 'space-between' },
+                padding: { left: rem(2.5) },
             },
             Op_title: {
                 flex: { grow: 1 },
