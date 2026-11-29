@@ -244,7 +244,7 @@ namespace $.$$ {
 
 		key_rows() {
 			return this.account_key()
-				? [ this.Lord(), this.Key_hint(), this.Qr(), this.Leave() ]
+				? [ this.Lord(), this.Key_hint(), this.Qr(), this.Login() ]
 				: [ this.Lord(), this.Leave() ]
 		}
 

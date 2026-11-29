@@ -12,12 +12,11 @@ $bog_molefy_app $mol_view
 		store <= store null
 	Own_book $bog_molefy_book
 		store <= own_store null
-	Login $bog_molefy_login
-		grant? <=> grant? null
-		own? <=> own_enter? null
 	Wait $mol_page
 		title @ \Molefy
-		body /
+		body <= wait_rows /
+			<= Wait_logo $mol_image
+				uri \bog/molefy/assets/logo.svg
 			<= Wait_text $mol_paragraph
 				title @ \Ждём данные. Если долго, проверьте сеть, ключ или доступ в Гипер ID.
 			<= Wait_leave $mol_button_minor
@@ -272,5 +271,7 @@ $bog_molefy_app $mol_view
 		book <= Book
 		close? <=> close?
 		leave? <=> leave?
+		grant? <=> grant? null
+		own? <=> own_enter? null
 		account_key <= account_key \
 		account_lord <= account_lord \

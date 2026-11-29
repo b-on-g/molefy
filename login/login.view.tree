@@ -1,28 +1,28 @@
-$bog_molefy_login $mol_page
-	title @ \Molefy
+$bog_molefy_login $mol_list
 	grant? null
 	own? null
 	status? \
 	provider \https://dev-cmyser.github.io/id/
-	body /
-		<= List $mol_list
-			rows /
-				<= Intro $mol_paragraph
-					title @ \Учёт расходов в зашифрованной базе. Данные видите только вы.
-				<= Id $mol_button_major
-					title @ \Войти через Гипер ID
-					click? <=> id_enter? null
-				<= Make $mol_button_minor
-					title @ \Создать ключ
-					click? <=> key_make? null
-				<= Key_label $mol_paragraph
-					title @ \Или вход по своему ключу:
+	rows /
+		<= Id $mol_button_minor
+			click? <=> id_enter? null
+			sub /
+				<= Id_title $mol_view
+					sub /
+						<= id_title @ \Привязать Гипер ID
+				<= Id_icon $mol_icon_account_circle
+		<= Key_label $mol_paragraph
+			title @ \Ключ с другого устройства:
+		<= Key_row $mol_view
+			sub /
 				<= Key $mol_string
-					hint @ \Ключ с другого устройства
+					hint @ \Вставьте ключ
 					value? <=> key? \
 					submit? <=> key_enter? null
 				<= Key_enter $mol_button_minor
-					title @ \Войти по ключу
+					hint @ \Войти по ключу
 					click? <=> key_enter? null
-				<= Status $mol_paragraph
-					title <= status?
+					sub /
+						<= Key_enter_icon $mol_icon_login
+		<= Status $mol_paragraph
+			title <= status?

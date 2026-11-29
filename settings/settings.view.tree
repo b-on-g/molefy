@@ -2,6 +2,8 @@ $bog_molefy_settings $mol_page
 	book $bog_molefy_book
 	close? null
 	leave? null
+	grant? null
+	own? null
 	section? \
 	plugins /
 		<= Swipe $bog_molefy_swipe
@@ -163,7 +165,7 @@ $bog_molefy_settings $mol_page
 					title <= restore_status? \
 		<= Key_head $mol_view
 			sub /
-				<= key_title @ \Вход
+				<= key_title @ \Вход и Гипер ID
 		<= Key_list $mol_list
 			rows <= key_rows /
 				<= Lord $mol_paragraph
@@ -173,8 +175,11 @@ $bog_molefy_settings $mol_page
 				<= Qr $bog_keyqr
 					key <= account_key
 					Scan null
+				<= Login $bog_molefy_login
+					grant? <=> grant?
+					own? <=> own?
 				<= Leave $mol_button_minor
-					title @ \Выйти
+					title @ \Отвязать Гипер ID
 					click? <=> leave?
 	Category* $mol_expander
 		label /

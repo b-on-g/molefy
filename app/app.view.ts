@@ -5,7 +5,13 @@ namespace $.$$ {
 		auto() {
 			this.own_store()
 			this.store()
+			if( !this.grant() && !this.own_store() ) this.own_start()
 			if( this.ready() && this.Book().repeats_due().length ) this.repeats_start()
+		}
+
+		@ $mol_mem
+		own_start() {
+			return new this.$.$mol_after_tick( ()=> $mol_wire_async( this ).own_make() )
 		}
 
 		@ $mol_mem
@@ -37,7 +43,7 @@ namespace $.$$ {
 		store() {
 			const grant = this.grant()
 			if( grant ) return this.$.$bog_id_land( grant.pointer )?.Data( $bog_molefy_store ) ?? null
-			return this.mode() === 'own' ? this.own_store() : null
+			return this.own_store()
 		}
 
 		ready() {
@@ -105,8 +111,11 @@ namespace $.$$ {
 			this.$.$mol_state_local.value( 'bog_molefy_merged', true )
 		}
 
+		wait_rows() {
+			return this.grant() ? [ this.Wait_logo(), this.Wait_text(), this.Wait_leave() ] : [ this.Wait_logo() ]
+		}
+
 		pages() {
-			if( !this.grant() && !this.mode() ) return [ this.Login() ]
 			if( !this.ready() ) return [ this.Wait() ]
 			return [ this.Main(), ... this.details() ]
 		}

@@ -12,13 +12,20 @@ namespace $.$$ {
 			maxWidth: rem(28),
 			height: '100%',
 		},
-		Login: {
-			flex: { grow: 1 },
-			Body_content: { padding: $mol_gap.block },
-		},
 		Wait: {
 			flex: { grow: 1 },
-			Body_content: { padding: $mol_gap.block },
+			Body_content: {
+				padding: $mol_gap.block,
+				flex: { grow: 1 },
+				align: { items: 'center' },
+				justify: { content: 'center' },
+				textAlign: 'center',
+			},
+		},
+		Wait_logo: {
+			width: rem(6),
+			height: rem(6),
+			border: { radius: rem(1.25) },
 		},
 		Menu: {
 			Body_content: { padding: rem(1), gap: rem(.75) },

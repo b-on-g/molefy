@@ -134,11 +134,14 @@ namespace $ {
 			$mol_assert_equal( app.day(), '2025-03-10' )
 		},
 
-		'choice of entrance'( $ ) {
-			const app = $bog_molefy_app.make({ $ }) as $$.$bog_molefy_app
-			$mol_assert_equal( app.pages(), [ app.Login() ] )
-			app.mode( 'own' )
-			$mol_assert_equal( app.pages(), [ app.Wait() ] )
+		'no entrance screen, Hyper ID lives in settings'( $ ) {
+			const fresh = $bog_molefy_app.make({ $ }) as $$.$bog_molefy_app
+			$mol_assert_equal( fresh.pages(), [ fresh.Wait() ] )
+			$mol_assert_equal( fresh.wait_rows(), [ fresh.Wait_logo() ] )
+
+			const app = app_make( $ )
+			const settings = app.Settings() as $$.$bog_molefy_settings
+			$mol_assert_equal( settings.key_rows().includes( settings.Login() ), true )
 		},
 
 		async 'own key makes encrypted book, data moves to granted land'( $ ) {

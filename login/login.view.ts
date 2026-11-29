@@ -9,10 +9,6 @@ namespace $.$$ {
 				.catch( error => this.status( error.message ) )
 		}
 
-		key_make() {
-			$mol_wire_async( this ).own( 'make' )
-		}
-
 		key_enter() {
 			const key = decodeURIComponent( this.key().trim() )
 			if( key.length < 160 || /\s/.test( key ) ) return this.status( 'Это не ключ' )

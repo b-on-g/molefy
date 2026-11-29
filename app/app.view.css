@@ -218,6 +218,18 @@
 	background: #f07b76;
 }
 
+@keyframes bog_molefy_pulse {
+	from { opacity: .55; transform: scale( .94 ) }
+}
+
+[bog_molefy_app_wait_logo] {
+	animation: bog_molefy_pulse 1.2s ease-in-out infinite alternate;
+}
+
+[bog_molefy_app_wait] > [mol_page_head] {
+	display: none;
+}
+
 @keyframes bog_molefy_drawer_left {
 	from { transform: translateX( -100% ) }
 }
