@@ -28742,10 +28742,24 @@ var $;
             auto() {
                 this.own_store();
                 this.store();
+                this.lands_keep();
                 if (!this.grant() && !this.own_store())
                     this.own_start();
                 if (this.ready() && this.Book().repeats_due().length)
                     this.repeats_start();
+            }
+            lands_keep() {
+                const glob = this.$.$giper_baza_glob;
+                const grant = this.grant();
+                const lands = [
+                    ...grant ? [glob.Land(new $giper_baza_link(grant.pointer)), this.$.$bog_id_land(grant.pointer)] : [],
+                    this.own_store()?.land(),
+                ].filter((land) => Boolean(land));
+                for (const land of lands)
+                    land.persisted(true);
+                if (lands.length)
+                    this.$.$mol_storage.persisted(true);
+                return lands;
             }
             own_start() {
                 const worker = this.$.$mol_dom_context.navigator?.serviceWorker;
@@ -29253,6 +29267,9 @@ var $;
                 return key.split(':')[2];
             }
         }
+        __decorate([
+            $mol_mem
+        ], $bog_molefy_app.prototype, "lands_keep", null);
         __decorate([
             $mol_mem
         ], $bog_molefy_app.prototype, "own_start", null);
@@ -37031,6 +37048,22 @@ var $;
             $mol_assert_equal(app.group_count('2025-03-05'), '2');
             app.sort_toggle();
             $mol_assert_equal(app.by_day(), false);
+        },
+        async 'book from Hyper ID is kept on device for offline'($) {
+            const app = $bog_molefy_app.make({ $ });
+            const kept = await $mol_wire_async(() => {
+                const glob = $.$giper_baza_glob;
+                const data = glob.land_grab();
+                const pointer = glob.land_grab();
+                pointer.Data($giper_baza_atom_text).val(data.link().str);
+                data.persisted(false);
+                pointer.persisted(false);
+                app.grant({ lord: '', name: '', pointer: pointer.link().str });
+                const count = app.lands_keep().length;
+                return [count, data.persisted(), pointer.persisted()];
+            })();
+            app.grant(null);
+            $mol_assert_equal(kept, [2, true, true]);
         },
         'swipe up opens list, swipe down returns to ring'($) {
             const app = app_make($);

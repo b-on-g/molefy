@@ -7909,6 +7909,22 @@ var $;
             app.sort_toggle();
             $mol_assert_equal(app.by_day(), false);
         },
+        async 'book from Hyper ID is kept on device for offline'($) {
+            const app = $bog_molefy_app.make({ $ });
+            const kept = await $mol_wire_async(() => {
+                const glob = $.$giper_baza_glob;
+                const data = glob.land_grab();
+                const pointer = glob.land_grab();
+                pointer.Data($giper_baza_atom_text).val(data.link().str);
+                data.persisted(false);
+                pointer.persisted(false);
+                app.grant({ lord: '', name: '', pointer: pointer.link().str });
+                const count = app.lands_keep().length;
+                return [count, data.persisted(), pointer.persisted()];
+            })();
+            app.grant(null);
+            $mol_assert_equal(kept, [2, true, true]);
+        },
         'swipe up opens list, swipe down returns to ring'($) {
             const app = app_make($);
             app.Main_swipe().to_up(null);

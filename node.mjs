@@ -28751,10 +28751,24 @@ var $;
             auto() {
                 this.own_store();
                 this.store();
+                this.lands_keep();
                 if (!this.grant() && !this.own_store())
                     this.own_start();
                 if (this.ready() && this.Book().repeats_due().length)
                     this.repeats_start();
+            }
+            lands_keep() {
+                const glob = this.$.$giper_baza_glob;
+                const grant = this.grant();
+                const lands = [
+                    ...grant ? [glob.Land(new $giper_baza_link(grant.pointer)), this.$.$bog_id_land(grant.pointer)] : [],
+                    this.own_store()?.land(),
+                ].filter((land) => Boolean(land));
+                for (const land of lands)
+                    land.persisted(true);
+                if (lands.length)
+                    this.$.$mol_storage.persisted(true);
+                return lands;
             }
             own_start() {
                 const worker = this.$.$mol_dom_context.navigator?.serviceWorker;
@@ -29262,6 +29276,9 @@ var $;
                 return key.split(':')[2];
             }
         }
+        __decorate([
+            $mol_mem
+        ], $bog_molefy_app.prototype, "lands_keep", null);
         __decorate([
             $mol_mem
         ], $bog_molefy_app.prototype, "own_start", null);

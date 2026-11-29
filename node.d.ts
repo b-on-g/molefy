@@ -47831,6 +47831,7 @@ declare namespace $ {
 declare namespace $.$$ {
     class $bog_molefy_app extends $.$bog_molefy_app {
         auto(): void;
+        lands_keep(): $giper_baza_land[];
         own_start(): $mol_after_timeout;
         repeats_start(): $mol_after_tick;
         arg(key: string, next?: string | null): string;
