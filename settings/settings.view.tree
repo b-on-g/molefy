@@ -150,7 +150,6 @@ $bog_molefy_settings $mol_page
 								<= restore_title @ \Восстановить из файла
 						<= Open $mol_button_open
 							multiple false
-							accept \.csv,.db
 							files? <=> files? /File
 				<= Found $mol_paragraph
 					title <= found \
