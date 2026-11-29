@@ -49328,6 +49328,10 @@ declare namespace $.$$ {
         used(): $bog_molefy_ring_part[];
         spot_angle(id: string): number;
         turn(): number;
+        slot_count(): number;
+        slot_place(slot: number): number[];
+        slot_angle(slot: number): number;
+        layout(): Map<string, number>;
         point(share: number, radius: number): number[];
         arc_at(id: string, radius: number): string;
         arc_geometry(id: string): string;
