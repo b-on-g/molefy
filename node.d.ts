@@ -45901,272 +45901,267 @@ declare namespace $ {
 		,
 		ReturnType< $mol_button_open['multiple'] >
 	>
-	type $mol_button_open__accept_bog_molefy_settings_69 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_open['accept'] >
-	>
-	type $mol_button_open__files_bog_molefy_settings_70 = $mol_type_enforce<
+	type $mol_button_open__files_bog_molefy_settings_69 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['files'] >
 		,
 		ReturnType< $mol_button_open['files'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_71 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_70 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_72 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_settings_71 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['found'] >
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_button_minor__title_bog_molefy_settings_73 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_settings_72 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_74 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_73 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['restore_append'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__title_bog_molefy_settings_75 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_settings_74 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_76 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_75 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['restore_replace'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_77 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_settings_76 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['restore_status'] >
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_list__rows_bog_molefy_settings_78 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_settings_77 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['restore_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_79 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_78 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_80 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_settings_79 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_lord'] >
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_81 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_settings_80 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $bog_keyqr__key_bog_molefy_settings_82 = $mol_type_enforce<
+	type $bog_keyqr__key_bog_molefy_settings_81 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_key'] >
 		,
 		ReturnType< $bog_keyqr['key'] >
 	>
-	type $bog_keyqr__Scan_bog_molefy_settings_83 = $mol_type_enforce<
+	type $bog_keyqr__Scan_bog_molefy_settings_82 = $mol_type_enforce<
 		any
 		,
 		ReturnType< $bog_keyqr['Scan'] >
 	>
-	type $mol_button_minor__title_bog_molefy_settings_84 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_settings_83 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_85 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_84 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['leave'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_list__rows_bog_molefy_settings_86 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_settings_85 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['key_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_87 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_86 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_88 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_87 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_89 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_88 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__value_bog_molefy_settings_90 = $mol_type_enforce<
+	type $mol_string__value_bog_molefy_settings_89 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_name'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_91 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_90 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['option_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_92 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_91 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_select__value_bog_molefy_settings_93 = $mol_type_enforce<
+	type $mol_select__value_bog_molefy_settings_92 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_icon'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__options_bog_molefy_settings_94 = $mol_type_enforce<
+	type $mol_select__options_bog_molefy_settings_93 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['icon_names'] >
 		,
 		ReturnType< $mol_select['options'] >
 	>
-	type $mol_select__option_content_bog_molefy_settings_95 = $mol_type_enforce<
+	type $mol_select__option_content_bog_molefy_settings_94 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_select['option_content'] >
 	>
-	type $mol_check_box__title_bog_molefy_settings_96 = $mol_type_enforce<
+	type $mol_check_box__title_bog_molefy_settings_95 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_check_box['title'] >
 	>
-	type $mol_check_box__checked_bog_molefy_settings_97 = $mol_type_enforce<
+	type $mol_check_box__checked_bog_molefy_settings_96 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_off'] >
 		,
 		ReturnType< $mol_check_box['checked'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_98 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_97 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_99 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_98 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_settings_100 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_settings_99 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_balance'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_101 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_100 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_102 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_101 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__value_bog_molefy_settings_103 = $mol_type_enforce<
+	type $mol_string__value_bog_molefy_settings_102 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_name'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $mol_select__value_bog_molefy_settings_104 = $mol_type_enforce<
+	type $mol_select__value_bog_molefy_settings_103 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_cur'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__dictionary_bog_molefy_settings_105 = $mol_type_enforce<
+	type $mol_select__dictionary_bog_molefy_settings_104 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['currency_names'] >
 		,
 		ReturnType< $mol_select['dictionary'] >
 	>
-	type $mol_select__filter_hint_bog_molefy_settings_106 = $mol_type_enforce<
+	type $mol_select__filter_hint_bog_molefy_settings_105 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_select['filter_hint'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_107 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_106 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__keyboard_bog_molefy_settings_108 = $mol_type_enforce<
+	type $mol_string__keyboard_bog_molefy_settings_107 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['keyboard'] >
 	>
-	type $mol_string__value_bog_molefy_settings_109 = $mol_type_enforce<
+	type $mol_string__value_bog_molefy_settings_108 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_init'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_110 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_109 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['option_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_111 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_110 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_select__value_bog_molefy_settings_112 = $mol_type_enforce<
+	type $mol_select__value_bog_molefy_settings_111 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_icon'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__options_bog_molefy_settings_113 = $mol_type_enforce<
+	type $mol_select__options_bog_molefy_settings_112 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['icon_names'] >
 		,
 		ReturnType< $mol_select['options'] >
 	>
-	type $mol_select__option_content_bog_molefy_settings_114 = $mol_type_enforce<
+	type $mol_select__option_content_bog_molefy_settings_113 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_select['option_content'] >
 	>
-	type $mol_check_box__title_bog_molefy_settings_115 = $mol_type_enforce<
+	type $mol_check_box__title_bog_molefy_settings_114 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_check_box['title'] >
 	>
-	type $mol_check_box__checked_bog_molefy_settings_116 = $mol_type_enforce<
+	type $mol_check_box__checked_bog_molefy_settings_115 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_total'] >
 		,
 		ReturnType< $mol_check_box['checked'] >
 	>
-	type $mol_check_box__title_bog_molefy_settings_117 = $mol_type_enforce<
+	type $mol_check_box__title_bog_molefy_settings_116 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_check_box['title'] >
 	>
-	type $mol_check_box__checked_bog_molefy_settings_118 = $mol_type_enforce<
+	type $mol_check_box__checked_bog_molefy_settings_117 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_off'] >
 		,
 		ReturnType< $mol_check_box['checked'] >
 	>
-	type $mol_expander__label_bog_molefy_settings_119 = $mol_type_enforce<
+	type $mol_expander__label_bog_molefy_settings_118 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['label'] >
 	>
-	type $mol_expander__content_bog_molefy_settings_120 = $mol_type_enforce<
+	type $mol_expander__content_bog_molefy_settings_119 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
 	>
-	type $mol_expander__label_bog_molefy_settings_121 = $mol_type_enforce<
+	type $mol_expander__label_bog_molefy_settings_120 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['label'] >
 	>
-	type $mol_expander__content_bog_molefy_settings_122 = $mol_type_enforce<
+	type $mol_expander__content_bog_molefy_settings_121 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >

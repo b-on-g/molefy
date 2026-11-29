@@ -25411,7 +25411,6 @@ var $;
 		Open(){
 			const obj = new this.$.$mol_button_open();
 			(obj.multiple) = () => (false);
-			(obj.accept) = () => (".csv,.db");
 			(obj.files) = (next) => ((this.files(next)));
 			return obj;
 		}
