@@ -58,6 +58,41 @@ namespace $.$$ {
 			this.pick( id )
 		}
 
+		@ $mol_mem
+		selected( next?: string ) {
+			const id = next ?? ''
+			return this.used().some( part => part.id === id ) ? id : ''
+		}
+
+		chosen() {
+			return Boolean( this.selected() )
+		}
+
+		part_current( id: string ) {
+			return this.selected() === id
+		}
+
+		arc_pick( id: string ) {
+			this.selected( this.selected() === id ? '' : id )
+		}
+
+		unselect() {
+			this.selected( '' )
+		}
+
+		center() {
+			return this.chosen() ? [ this.Choice() ] : [ this.Income(), this.Expense() ]
+		}
+
+		choice_name() {
+			return this.part( this.selected() )?.name ?? ''
+		}
+
+		choice_sum() {
+			const part = this.part( this.selected() )
+			return part ? $bog_molefy_money( part.sum, this.currency() ) : ''
+		}
+
 		@ $mol_mem_key
 		arc_range( id: string ) {
 			let from = 0

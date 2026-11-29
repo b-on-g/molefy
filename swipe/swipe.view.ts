@@ -42,9 +42,31 @@ namespace $.$$ {
 			this.locked = false
 			this.drag( 0 )
 			const x = event.clientX - from.x
+			if( event.pointerType === 'mouse' ) this.vertical( x, event.clientY - from.y, event )
 			if( Math.abs( x ) < 48 || Math.abs( x ) < Math.abs( event.clientY - from.y ) * 2 ) return
 			if( x < 0 ) this.to_left( event )
 			else this.to_right( event )
+		}
+
+		touch_from = null as null | { x: number, y: number }
+
+		touch_start( event: TouchEvent ) {
+			const touch = event.touches[0]
+			this.touch_from = event.touches.length === 1 && touch ? { x: touch.clientX, y: touch.clientY } : null
+		}
+
+		touch_end( event: TouchEvent ) {
+			const from = this.touch_from
+			const touch = event.changedTouches[0]
+			this.touch_from = null
+			if( !from || !touch ) return
+			this.vertical( touch.clientX - from.x, touch.clientY - from.y, event )
+		}
+
+		vertical( x: number, y: number, event: Event ) {
+			if( Math.abs( y ) < 60 || Math.abs( y ) < Math.abs( x ) * 2 ) return
+			if( y > 0 ) this.to_down( event )
+			else this.to_up( event )
 		}
 
 		cancel() {

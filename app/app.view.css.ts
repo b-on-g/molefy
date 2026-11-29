@@ -107,8 +107,11 @@ namespace $.$$ {
 			overflow: { x: 'hidden' },
 		},
 		Logo: {
-			font: { size: rem(1.5), weight: 'bold' },
-			lineHeight: '1.1',
+			height: rem(2),
+			width: 'auto',
+			alignSelf: 'flex-start',
+			objectFit: 'contain',
+			margin: { left: rem(-.25) },
 		},
 		Account_name_head: {
 			font: { size: rem(.85) },

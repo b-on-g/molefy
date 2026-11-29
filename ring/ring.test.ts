@@ -16,6 +16,23 @@ namespace $ {
 			$mol_assert_equal( ring.part_share( '0' ), '' )
 		},
 
+		'tap on segment shows its name and sum in the middle'( $ ) {
+			const ring = $bog_molefy_ring.make({ $ }) as $$.$bog_molefy_ring
+			ring.parts = ()=> [ { id: 'food', name: 'Еда', icon: 'food', sum: 6600000 }, { id: 'pet', name: 'Питомцы', icon: 'pet', sum: 0 } ]
+			ring.currency = ()=> 'RUB'
+
+			$mol_assert_equal( ring.center(), [ ring.Income(), ring.Expense() ] )
+			ring.arc_pick( 'food' )
+			$mol_assert_equal( ring.center(), [ ring.Choice() ] )
+			$mol_assert_equal( ring.choice_name(), 'Еда' )
+			$mol_assert_equal( ring.choice_sum(), $bog_molefy_money( 6600000, 'RUB' ) )
+			$mol_assert_equal( ring.part_current( 'food' ), true )
+			ring.unselect()
+			$mol_assert_equal( ring.chosen(), false )
+			ring.selected( 'pet' )
+			$mol_assert_equal( ring.chosen(), false )
+		},
+
 		'many categories: at most 16 icons, every spent one beside its segment'( $ ) {
 			const ring = $bog_molefy_ring.make({ $ }) as $$.$bog_molefy_ring
 			const sums = [ 0, 4600, 0, 300, 200, 0, 900, 0, 0, 0, 1500, 0, 0, 100, 0, 1400, 0, 900, 20, 0, 0 ]

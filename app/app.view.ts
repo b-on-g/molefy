@@ -136,6 +136,19 @@ namespace $.$$ {
 			return { ... this.target( '' ), view: this.listed() ? null : 'list' }
 		}
 
+		@ $mol_action
+		list_show() {
+			if( this.listed() || this.Book().empty() ) return
+			this.$.$mol_state_arg.dict( this.view_arg() )
+		}
+
+		@ $mol_action
+		list_hide() {
+			if( !this.listed() ) return
+			if( this.Main().Body().scroll_top() > 0 ) return
+			this.$.$mol_state_arg.dict( this.view_arg() )
+		}
+
 		list_hint() {
 			return this.listed() ? 'Диаграмма' : super.list_hint()
 		}

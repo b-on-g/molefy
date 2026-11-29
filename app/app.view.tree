@@ -111,9 +111,9 @@ $bog_molefy_app $mol_view
 					<= Menu_icon $mol_icon_filter
 			<= Account_title $mol_view
 				sub /
-					<= Logo $mol_view
-						sub /
-							<= title
+					<= Logo $mol_image
+						uri \bog/molefy/assets/wordmark.png
+						title <= title
 					<= Account_name_head $mol_view
 						sub /
 							<= account_title
@@ -136,6 +136,8 @@ $bog_molefy_app $mol_view
 			<= Main_swipe $bog_molefy_swipe
 				to_left? <=> next? null
 				to_right? <=> prev? null
+				to_up? <=> list_show? null
+				to_down? <=> list_hide? null
 		body <= main_body /
 			<= Seed $mol_button_major
 				title @ \Начать с готовыми счетами
@@ -157,6 +159,7 @@ $bog_molefy_app $mol_view
 				parts <= parts /$bog_molefy_ring_part
 				income <= income_text \
 				expense <= expense_text \
+				currency <= currency \
 				pick? <=> part_pick? \
 			<= Budget $mol_paragraph
 				title <= budget_text \

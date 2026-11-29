@@ -67,19 +67,25 @@ body:has( > [bog_molefy_app] ) {
 [bog_molefy_app_main] > [mol_page_head] [mol_icon]:not([mol_icon_dots_vertical]) > path {
 	fill: none;
 	stroke: currentColor;
-	stroke-width: .9px;
+	stroke-width: 1.15px;
 	stroke-linejoin: round;
+}
+
+[bog_molefy_app_main] > [mol_page_head] [mol_button]:hover,
+[bog_molefy_app_main] > [mol_page_head] [mol_link]:hover,
+[bog_molefy_app_main] > [mol_page_head] [mol_button]:focus-visible,
+[bog_molefy_app_main] > [mol_page_head] [mol_link]:focus-visible {
+	background: transparent;
+}
+
+[bog_molefy_app_main] > [mol_page_head] [mol_button]:active,
+[bog_molefy_app_main] > [mol_page_head] [mol_link]:active {
+	background: #ffffff2e;
 }
 
 [bog_molefy_app_main] > [mol_page_head] [mol_icon] {
 	width: 1.6rem;
 	height: 1.6rem;
-}
-
-[bog_molefy_app_logo] {
-	font-family: 'Snell Roundhand', 'Pacifico', 'Segoe Script', 'Brush Script MT', cursive;
-	font-weight: 900;
-	letter-spacing: .02em;
 }
 
 [bog_molefy_app_frame] > [mol_page]:not([bog_molefy_app_settings]) > [mol_page_body],
@@ -282,14 +288,28 @@ body:has( > [bog_molefy_app] ) {
 	stroke-linejoin: round;
 }
 
-[bog_molefy_app_balance] {
+[bog_molefy_app_balance],
+[bog_molefy_app_balance]:hover,
+[bog_molefy_app_balance]:focus-visible {
 	background: var(--bog_molefy_green);
+	color: white;
 	border-bottom: 3px solid var(--bog_molefy_ink);
 	border-right: 2px solid var(--bog_molefy_ink);
 	transition: background .2s;
 }
 
-[bog_molefy_app_balance][bog_molefy_app_negative="true"] {
+[bog_molefy_app_list_left]:hover,
+[bog_molefy_app_list_right]:hover,
+[bog_molefy_app_list_left]:focus-visible,
+[bog_molefy_app_list_right]:focus-visible,
+[bog_molefy_app_sort]:hover,
+[bog_molefy_app_sort]:focus-visible {
+	background: transparent;
+}
+
+[bog_molefy_app_balance][bog_molefy_app_negative="true"],
+[bog_molefy_app_balance][bog_molefy_app_negative="true"]:hover,
+[bog_molefy_app_balance][bog_molefy_app_negative="true"]:focus-visible {
 	background: #f28682;
 	border-color: #d86a66;
 }
@@ -307,8 +327,17 @@ body:has( > [bog_molefy_app] ) {
 }
 
 [bog_molefy_app_minus]:hover,
-[bog_molefy_app_plus]:hover {
-	background: var(--bog_molefy_mint);
+[bog_molefy_app_plus]:hover,
+[bog_molefy_app_minus]:focus-visible,
+[bog_molefy_app_plus]:focus-visible {
+	background: var(--mol_theme_back);
+}
+
+@media ( hover: hover ) {
+	[bog_molefy_app_minus]:hover,
+	[bog_molefy_app_plus]:hover {
+		background: var(--bog_molefy_mint);
+	}
 }
 
 [bog_molefy_app_group] [mol_check_expand] {

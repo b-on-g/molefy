@@ -132,6 +132,16 @@ namespace $ {
 			$mol_assert_equal( app.by_day(), false )
 		},
 
+		'swipe up opens list, swipe down returns to ring'( $ ) {
+			const app = app_make( $ )
+			app.Main_swipe().to_up( null )
+			$mol_assert_equal( app.listed(), true )
+			app.Main_swipe().to_up( null )
+			$mol_assert_equal( app.listed(), true )
+			app.Main_swipe().to_down( null )
+			$mol_assert_equal( app.listed(), false )
+		},
+
 		'balance lines switch ring to list and back'( $ ) {
 			const app = app_make( $ )
 			$.$mol_state_arg.dict( app.view_arg() )
