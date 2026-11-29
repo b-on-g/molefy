@@ -19,7 +19,7 @@ namespace $.$$ {
 		arcs() {
 			const used = this.used()
 			return [
-				... used.filter( part => this.line_clear( part.id ) ).map( part => this.Line( part.id ) ),
+				... used.filter( part => this.line_near( part.id ) && this.line_clear( part.id ) ).map( part => this.Line( part.id ) ),
 				... used.map( part => this.Arc( part.id ) ),
 				... used.map( part => this.Edge( part.id ) ),
 				... used.length ? [ this.Hollow() ] : [],
@@ -126,6 +126,12 @@ namespace $.$$ {
 		hollow_geometry() {
 			const middle = this.middle()
 			return `M 33.6 ${ middle } A 16.4 16.4 0 1 1 66.4 ${ middle } A 16.4 16.4 0 1 1 33.6 ${ middle }`
+		}
+
+		line_near( id: string ) {
+			const [ from, size ] = this.arc_range( id )
+			const gap = this.spot_angle( id ) - from - size / 2 - this.turn()
+			return Math.abs( gap - Math.round( gap ) ) <= .1
 		}
 
 		line_clear( id: string ) {

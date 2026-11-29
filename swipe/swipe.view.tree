@@ -1,10 +1,15 @@
 $bog_molefy_swipe $mol_plugin
 	to_left? null
 	to_right? null
+	drag? 0
+	attr *
+		^
+		bog_molefy_swipe_dragging <= dragging false
 	style *
 		^
 		touch-action \pan-y
 		user-select \none
+		--bog_molefy_drag <= drag_px \0px
 	event *
 		^
 		pointerdown? <=> start? null

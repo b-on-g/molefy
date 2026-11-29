@@ -119,19 +119,25 @@ namespace $ {
 
 		'drawers open over main and swipe turns period'( $ ) {
 			const app = app_make( $ )
-			app.mode( 'own' )
-			$.$mol_state_arg.dict( app.menu_arg() )
+			app.menu_toggle()
 			$mol_assert_equal( app.pages(), [ app.Main(), app.Shade(), app.Menu() ] )
-			$.$mol_state_arg.dict( app.menu_arg() )
+			app.menu_toggle()
+			$mol_assert_equal( app.leaving(), 'menu' )
+			$mol_assert_equal( app.pages(), [ app.Main(), app.Shade(), app.Menu() ] )
+			$mol_after_mock_warp()
+			$mol_assert_equal( app.leaving(), '' )
 			$mol_assert_equal( app.pages(), [ app.Main() ] )
-			$.$mol_state_arg.dict( app.menu_arg() )
+			app.menu_toggle()
 			app.Menu_swipe().to_left( null )
+			$mol_after_mock_warp()
 			$mol_assert_equal( app.pages(), [ app.Main() ] )
 			app.day( '2025-03-10' )
 			app.Main_swipe().to_left( null )
 			$mol_assert_equal( app.day(), '2025-04-10' )
+			$mol_assert_equal( app.slide(), 'next0' )
 			app.Main_swipe().to_right( null )
 			$mol_assert_equal( app.day(), '2025-03-10' )
+			$mol_assert_equal( app.slide(), 'prev1' )
 		},
 
 		'no entrance screen, Hyper ID lives in settings'( $ ) {

@@ -21,6 +21,7 @@ namespace $.$$ {
 		Edge: {
 			fill: 'none',
 			strokeWidth: '1.2px',
+			opacity: .45,
 		},
 		Hollow: {
 			fill: 'none',

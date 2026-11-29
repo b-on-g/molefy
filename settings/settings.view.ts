@@ -242,7 +242,7 @@ namespace $.$$ {
 			link.click()
 		}
 
-		key_rows() {
+		key_rows(): readonly $mol_view[] {
 			return this.account_key()
 				? [ this.Lord(), this.Key_hint(), this.Qr(), this.Login() ]
 				: [ this.Lord(), this.Leave() ]

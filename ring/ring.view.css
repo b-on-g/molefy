@@ -5,3 +5,19 @@
 [bog_molefy_ring_spot]:hover {
 	background: transparent;
 }
+
+[bog_molefy_ring_spot] {
+	transition: transform .12s ease-out;
+}
+
+[bog_molefy_ring_spot]:active {
+	transform: translate( -50%, -50% ) scale( .9 );
+}
+
+[bog_molefy_ring_chart] {
+	animation: bog_molefy_ring_in .45s cubic-bezier( .2, .8, .2, 1 );
+}
+
+@keyframes bog_molefy_ring_in {
+	from { transform: rotate( -25deg ) scale( .85 ); opacity: 0 }
+}

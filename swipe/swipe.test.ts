@@ -17,6 +17,18 @@ namespace $ {
 			$mol_assert_equal( log, [ 'left', 'right' ] )
 		},
 
+		'content follows finger only along swipe and returns on release'( $ ) {
+			const swipe = $bog_molefy_swipe.make({ $, dom_node: ()=> $.$mol_dom_context.document.createElement( 'div' ) }) as $$.$bog_molefy_swipe
+			const at = ( x: number, y: number )=> ({ isPrimary: true, button: 0, clientX: x, clientY: y, pointerId: 1 }) as PointerEvent
+			swipe.start( at( 100, 100 ) )
+			swipe.move( at( 95, 140 ) )
+			$mol_assert_equal( swipe.drag(), 0 )
+			swipe.move( at( 40, 105 ) )
+			$mol_assert_equal( swipe.drag_px(), '-60px' )
+			swipe.end( at( 40, 105 ) )
+			$mol_assert_equal( swipe.dragging(), false )
+		},
+
 	})
 
 }

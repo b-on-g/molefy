@@ -11,7 +11,9 @@ namespace $.$$ {
 
 		@ $mol_mem
 		own_start() {
-			return new this.$.$mol_after_tick( ()=> $mol_wire_async( this ).own_make() )
+			const worker = this.$.$mol_dom_context.navigator?.serviceWorker
+			const delay = worker && !worker.controller ? 6000 : 0
+			return new this.$.$mol_after_timeout( delay, ()=> $mol_wire_async( this ).own_make() )
 		}
 
 		@ $mol_mem
@@ -153,7 +155,39 @@ namespace $.$$ {
 
 		@ $mol_action
 		close() {
-			this.$.$mol_state_arg.dict( this.target( '' ) )
+			const open = this.arg( 'open' )
+			if( open !== 'menu' && open !== 'settings' ) return this.$.$mol_state_arg.dict( this.target( '' ) )
+			if( this.leaving() ) return
+			this.leaving( open )
+			new this.$.$mol_after_timeout( 180, ()=> {
+				this.leaving( '' )
+				this.$.$mol_state_arg.dict( this.target( '' ) )
+			} )
+		}
+
+		@ $mol_mem
+		leaving( next?: string ) {
+			return next ?? ''
+		}
+
+		drawer_toggle( open: string ) {
+			if( this.arg( 'open' ) === open ) this.close()
+			else this.$.$mol_state_arg.dict( this.target( open ) )
+		}
+
+		@ $mol_action
+		menu_toggle() {
+			this.drawer_toggle( 'menu' )
+		}
+
+		@ $mol_action
+		settings_toggle() {
+			this.drawer_toggle( 'settings' )
+		}
+
+		@ $mol_mem
+		slide( next?: string ) {
+			return next ?? ''
 		}
 
 		target( open: string, kind = '', op = '', category = '' ) {
@@ -164,14 +198,6 @@ namespace $.$$ {
 				op: op || null,
 				category: category || null,
 			}
-		}
-
-		toggle( open: string ) {
-			return this.target( this.arg( 'open' ) === open ? '' : open )
-		}
-
-		menu_arg() {
-			return this.toggle( 'menu' )
 		}
 
 		account_title() {
@@ -189,10 +215,6 @@ namespace $.$$ {
 		@ $mol_mem
 		account_pick_showed( next?: boolean ) {
 			return next ?? false
-		}
-
-		settings_arg() {
-			return this.toggle( 'settings' )
 		}
 
 		search_arg() {
@@ -255,6 +277,8 @@ namespace $.$$ {
 			const period = this.period()
 			if( period === 'all' || period === 'range' ) return
 			this.day( $bog_molefy_shift( this.day(), period, count ) )
+			const turn = this.slide().endsWith( '0' ) ? '1' : '0'
+			this.slide( ( count > 0 ? 'next' : 'prev' ) + turn )
 		}
 
 		@ $mol_action

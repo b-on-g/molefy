@@ -4,6 +4,9 @@ $bog_molefy_app $mol_view
 		<= Theme $bog_theme_auto
 	sub /
 		<= Frame $mol_view
+			attr *
+				^
+				bog_molefy_app_leaving <= leaving? \
 			sub <= pages /
 	Shade $mol_view
 		event *
@@ -96,10 +99,14 @@ $bog_molefy_app $mol_view
 						theme_auto <= Theme
 	Main $mol_page
 		title <= account_title @ \Все счета
+		attr *
+			^
+			bog_molefy_app_slide <= slide? \
+			bog_molefy_app_listed <= listed false
 		head /
-			<= Menu_link $mol_link
+			<= Menu_link $mol_button_minor
 				hint @ \Период и счёт
-				arg <= menu_arg *
+				click? <=> menu_toggle? null
 				sub /
 					<= Menu_icon $mol_icon_filter
 			<= Account_title $mol_view
@@ -120,9 +127,9 @@ $bog_molefy_app $mol_view
 				arg <= transfer_arg *
 				sub /
 					<= Transfer_icon $mol_icon_swap_horizontal
-			<= Settings_link $mol_link
+			<= Settings_link $mol_button_minor
 				hint @ \Меню
-				arg <= settings_arg *
+				click? <=> settings_toggle? null
 				sub /
 					<= Settings_icon $mol_icon_dots_vertical
 		plugins /
