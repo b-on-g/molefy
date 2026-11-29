@@ -17,12 +17,19 @@ $bog_molefy_ring $mol_view
 					style *
 						^
 						stroke <= part_color* \
+				<= Edge* $mol_svg_path
+					geometry <= edge_geometry* \
+					style *
+						^
+						stroke <= part_ink* \
+				<= Hollow $mol_svg_path
+					geometry <= hollow_geometry \
 		<= Center $mol_view
 			sub /
-				<= Income $mol_paragraph
-					title <= income
-				<= Expense $mol_paragraph
-					title <= expense
+				<= Income $bog_molefy_amount
+					value <= income
+				<= Expense $bog_molefy_amount
+					value <= expense
 		<= Spots $mol_view
 			sub <= spots /
 				<= Spot* $mol_button_minor
@@ -37,5 +44,8 @@ $bog_molefy_ring $mol_view
 						<= Spot_icon* $bog_molefy_icon
 							name <= part_icon* \
 						<= Spot_share* $mol_view
+							style *
+								^
+								color <= part_ink* \
 							sub /
 								<= part_share* \

@@ -21,64 +21,205 @@ namespace $.$$ {
 			Body_content: { padding: $mol_gap.block },
 		},
 		Menu: {
-			width: '80%',
-			Body_content: { padding: $mol_gap.block, gap: $mol_gap.block },
+			Body_content: { padding: rem(1), gap: rem(.75) },
+		},
+		Account_pick: {
+			alignSelf: 'stretch',
+		},
+		Account_current: {
+			align: { items: 'center' },
+			gap: rem(.75),
+			flex: { grow: 1 },
+		},
+		Account_current_icon: {
+			width: rem(2.25),
+			height: rem(2.25),
+		},
+		Account_current_text: {
+			flex: { direction: 'column' },
+			align: { items: 'flex-start' },
+		},
+		Account_current_balance: {
+			font: { size: rem(.8) },
+			color: $mol_theme.shade,
+		},
+		Accounts: {
+			padding: { top: rem(.25), bottom: rem(.25) },
 		},
 		Account: {
-			justify: { content: 'space-between' },
+			align: { items: 'center' },
+			gap: rem(.75),
+			padding: { top: rem(.4), bottom: rem(.4), left: rem(.75), right: rem(1.5) },
+			color: $mol_theme.text,
 		},
-		Account_name: {
-			flex: { grow: 1 },
+		Account_icon: {
+			width: rem(2.25),
+			height: rem(2.25),
+		},
+		Account_text: {
+			flex: { direction: 'column' },
+		},
+		Account_balance: {
+			font: { size: rem(.8) },
+			color: $mol_theme.shade,
+		},
+		Period: {
+			flex: { direction: 'column' },
+			gap: rem(.6),
+			margin: { top: rem(.5) },
+		},
+		Menu_tools: {
+			justify: { content: 'space-between' },
+			margin: { top: 'auto' },
 		},
 		Main: {
 			flex: { grow: 1 },
-			Body_content: { flex: { direction: 'column', grow: 1 } },
-			Head: { align: { items: 'center' } },
+			Body_content: { flex: { direction: 'column', grow: 1 }, padding: 0 },
+			Head: {
+				align: { items: 'center' },
+				minHeight: rem(4),
+				padding: { left: rem(.25), right: rem(.25) },
+			},
 			Foot: {
-				flex: { direction: 'column' },
-				align: { items: 'stretch' },
-				gap: rem(1),
+				justify: { content: 'space-around' },
 				padding: { top: rem(.5), bottom: rem(1), left: rem(1), right: rem(1) },
 			},
+		},
+		Menu_icon: {
+			width: rem(1.5),
+			height: rem(1.5),
 		},
 		Account_title: {
 			flex: { grow: 1, direction: 'column' },
 			justify: { content: 'center' },
 			padding: { left: rem(.5) },
+			overflow: { x: 'hidden' },
 		},
 		Logo: {
-			font: { size: rem(1.4), style: 'italic', weight: 'bold', family: 'cursive' },
-			lineHeight: '1.2',
+			font: { size: rem(1.5), weight: 'bold' },
+			lineHeight: '1.1',
 		},
 		Account_name_head: {
 			font: { size: rem(.85) },
 			lineHeight: '1.2',
+			whiteSpace: 'nowrap',
 		},
 		Period_bar: {
+			display: 'grid',
+			gridTemplateColumns: '1fr auto 1fr',
 			align: { items: 'center' },
+			overflow: { x: 'hidden' },
+			minHeight: rem(2.75),
+		},
+		Prev: {
+			justify: { content: 'flex-start' },
+			margin: { left: rem(-2) },
+			opacity: .4,
+			whiteSpace: 'nowrap',
+		},
+		Next: {
+			justify: { content: 'flex-end' },
+			margin: { right: rem(-2) },
+			opacity: .4,
+			whiteSpace: 'nowrap',
 		},
 		Period_title: {
-			flex: { grow: 1 },
 			justify: { content: 'center' },
 			textAlign: 'center',
+			font: { size: rem(1.1) },
+			padding: { left: rem(1), right: rem(1) },
 		},
 		Budget: {
 			textAlign: 'center',
 		},
 		Balance_row: {
 			align: { items: 'center' },
-			gap: rem(1.5),
+			gap: rem(1.25),
+			padding: { top: rem(.5), bottom: rem(.5), left: rem(1), right: rem(1) },
+		},
+		List_left: {
+			flex: { shrink: 0 },
+			width: rem(3),
+			height: rem(2.5),
+			padding: 0,
+		},
+		List_right: {
+			flex: { shrink: 0 },
+			width: rem(3),
+			height: rem(2.5),
+			padding: 0,
 		},
 		Balance: {
 			flex: { grow: 1 },
-			align: { items: 'center' },
+			align: { items: 'baseline' },
 			justify: { content: 'center' },
+			gap: rem(.5),
 			minHeight: rem(3),
-			border: { radius: rem(.25) },
+			padding: { top: rem(.6), bottom: rem(.6) },
+			border: { radius: rem(.2) },
 			font: { size: rem(1.25) },
 			color: '#ffffff',
 		},
+		Balance_amount: {
+			font: { size: rem(1.05) },
+		},
+		Groups: {
+			padding: { left: rem(.5), right: rem(1), bottom: rem(1) },
+		},
+		Group_icon: {
+			width: rem(2.4),
+			height: rem(2.4),
+			margin: { right: rem(.6) },
+		},
+		Group_name: {
+			font: { size: rem(1.1) },
+		},
+		Group_count: {
+			align: { items: 'center' },
+			justify: { content: 'center' },
+			alignSelf: 'flex-start',
+			minWidth: rem(1.1),
+			height: rem(1.1),
+			margin: { left: rem(.3), top: rem(.2) },
+			padding: { left: rem(.25), right: rem(.25) },
+			border: { radius: rem(.55) },
+			font: { size: rem(.7) },
+			color: '#ffffff',
+			background: { color: '#7bc995' },
+		},
+		Group_sum: {
+			margin: { left: 'auto' },
+			font: { size: rem(1.1) },
+			color: '#3daa6a',
+		},
+		Group_op: {
+			align: { items: 'center' },
+			gap: rem(.75),
+			padding: { top: rem(.6), bottom: rem(.6), left: rem(3.5), right: rem(.5) },
+			color: $mol_theme.shade,
+		},
+		Group_op_dot: {
+			flex: { shrink: 0 },
+			width: rem(.6),
+			height: rem(.6),
+			border: { radius: '50%' },
+			background: { color: '#3daa6a' },
+		},
+		Group_op_sum: {
+			font: { size: rem(1.05) },
+		},
+		Group_op_note: {
+			flex: { grow: 1, shrink: 1 },
+			overflow: { x: 'hidden' },
+			textOverflow: 'ellipsis',
+			whiteSpace: 'nowrap',
+			font: { size: rem(.85) },
+		},
+		Group_op_day: {
+			whiteSpace: 'nowrap',
+		},
 		Buttons: {
+			flex: { grow: 1 },
 			justify: { content: 'space-around' },
 		},
 		Minus: {
@@ -112,41 +253,20 @@ namespace $.$$ {
 		Search: {
 			Body_content: { padding: $mol_gap.block },
 		},
-		Group_icon: {
-			width: rem(2),
-			height: rem(2),
-			margin: { right: rem(.5) },
-		},
-		Group_name: {
-			font: { size: rem(1.1) },
-		},
-		Group_count: {
-			align: { items: 'center' },
-			justify: { content: 'center' },
-			minWidth: rem(1.4),
-			height: rem(1.4),
-			margin: { left: rem(.4) },
-			padding: { left: rem(.35), right: rem(.35) },
-			border: { radius: rem(.7) },
-			font: { size: rem(.8), weight: 'bold' },
-			color: '#ffffff',
-			background: { color: '#7bc995' },
-		},
-		Group_sum: {
-			flex: { grow: 1 },
-			justify: { content: 'flex-end' },
-			whiteSpace: 'nowrap',
-			color: '#3daa6a',
-		},
 		Op: {
-			justify: { content: 'space-between' },
-			padding: { left: rem(2.5) },
+			align: { items: 'center' },
+			gap: rem(.5),
+		},
+		Op_icon: {
+			width: rem(1.75),
+			height: rem(1.75),
 		},
 		Op_title: {
 			flex: { grow: 1 },
+			color: $mol_theme.text,
 		},
 		Op_sum: {
-			whiteSpace: 'nowrap',
+			color: '#3daa6a',
 		},
 	} )
 

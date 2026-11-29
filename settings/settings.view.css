@@ -1,0 +1,105 @@
+[bog_molefy_settings] > [mol_page_body] {
+	background: #7bc995;
+	color: white;
+	--mol_theme_text: white;
+	--mol_theme_shade: #ffffffcc;
+	--mol_theme_control: white;
+	--mol_theme_current: white;
+	--mol_theme_hover: #ffffff1f;
+	--mol_theme_line: #ffffff66;
+	--mol_theme_field: #ffffff26;
+}
+
+[bog_molefy_settings_hub_categories],
+[bog_molefy_settings_hub_accounts],
+[bog_molefy_settings_hub_currencies],
+[bog_molefy_settings_hub_settings] {
+	background: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );
+	color: color-mix( in srgb, #7bc995 10%, #444 );
+	border-radius: 0;
+}
+
+[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_categories]:first-child:not(:last-child),
+[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_accounts]:first-child:not(:last-child),
+[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_currencies]:first-child:not(:last-child),
+[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_settings]:first-child:not(:last-child) {
+	border-bottom: 3px solid #5fb882;
+}
+
+[bog_molefy_settings_body_content]:has( > [bog_molefy_settings_hub_settings]:last-child:nth-child(4) ) {
+	background: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );
+	min-height: 100%;
+}
+
+[bog_molefy_settings_out_head],
+[bog_molefy_settings_in_head],
+[bog_molefy_settings_accounts_head],
+[bog_molefy_settings_rates_head],
+[bog_molefy_settings_repeats_head],
+[bog_molefy_settings_backup_head],
+[bog_molefy_settings_key_head] {
+	background: #92dbaa;
+}
+
+[bog_molefy_settings_body_content]:has( > [bog_molefy_settings_hub_settings]:last-child:nth-child(4) ) > * {
+	border-bottom: none;
+}
+
+[bog_molefy_settings_body_content] > [mol_button] > [mol_icon] > path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: .8px;
+	stroke-linejoin: round;
+}
+
+[bog_molefy_settings] [mol_pop_bubble] {
+	--mol_theme_back: #ffffff;
+	--mol_theme_card: #ffffff;
+	--mol_theme_field: #ffffff;
+	--mol_theme_text: #333333;
+	--mol_theme_shade: #888888;
+	--mol_theme_control: #3daa6a;
+	--mol_theme_current: #3daa6a;
+	--mol_theme_hover: #7bc99526;
+	--mol_theme_line: #7bc99566;
+	background: #ffffff;
+	color: #333333;
+}
+
+[bog_molefy_settings_out_head],
+[bog_molefy_settings_in_head],
+[bog_molefy_settings_accounts_head],
+[bog_molefy_settings_rates_head],
+[bog_molefy_settings_repeats_head],
+[bog_molefy_settings_backup_head],
+[bog_molefy_settings_key_head] {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+[bog_molefy_settings_repeat_list] > [mol_paragraph],
+[bog_molefy_settings_key_list] > [mol_paragraph] {
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
+
+[bog_molefy_settings] [mol_check_expand] {
+	flex-grow: 1;
+	align-items: center;
+}
+
+[bog_molefy_settings] [mol_check_expand] > [mol_check_title] {
+	display: flex;
+	flex-grow: 1;
+	align-items: center;
+}
+
+[bog_molefy_settings] [mol_check_expand] [mol_icon_chevron] {
+	display: none;
+}
+
+[bog_molefy_settings] [mol_expander_content] {
+	padding: 0 .5rem .75rem;
+	gap: .5rem;
+}

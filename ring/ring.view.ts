@@ -18,7 +18,16 @@ namespace $.$$ {
 
 		arcs() {
 			const used = this.used()
-			return [ ... used.filter( part => this.line_clear( part.id ) ).map( part => this.Line( part.id ) ), ... used.map( part => this.Arc( part.id ) ) ]
+			return [
+				... used.filter( part => this.line_clear( part.id ) ).map( part => this.Line( part.id ) ),
+				... used.map( part => this.Arc( part.id ) ),
+				... used.map( part => this.Edge( part.id ) ),
+				... used.length ? [ this.Hollow() ] : [],
+			]
+		}
+
+		part_ink( id: string ) {
+			return $bog_molefy_icon_ink( this.part( id ).icon )
 		}
 
 		spots() {
@@ -99,11 +108,24 @@ namespace $.$$ {
 			return [ 50 + Math.cos( angle ) * radius, this.middle() + Math.sin( angle ) * radius ]
 		}
 
-		arc_geometry( id: string ) {
+		arc_at( id: string, radius: number ) {
 			const [ from, size ] = this.arc_range( id )
-			const start = this.point( from, 23 ).map( num => num.toFixed( 3 ) ).join( ' ' )
-			const end = this.point( from + size, 23 ).map( num => num.toFixed( 3 ) ).join( ' ' )
-			return `M ${ start } A 23 23 0 ${ size > .5 ? 1 : 0 } 1 ${ end }`
+			const start = this.point( from, radius ).map( num => num.toFixed( 3 ) ).join( ' ' )
+			const end = this.point( from + size, radius ).map( num => num.toFixed( 3 ) ).join( ' ' )
+			return `M ${ start } A ${ radius } ${ radius } 0 ${ size > .5 ? 1 : 0 } 1 ${ end }`
+		}
+
+		arc_geometry( id: string ) {
+			return this.arc_at( id, 23 )
+		}
+
+		edge_geometry( id: string ) {
+			return this.arc_at( id, 29.4 )
+		}
+
+		hollow_geometry() {
+			const middle = this.middle()
+			return `M 33.6 ${ middle } A 16.4 16.4 0 1 1 66.4 ${ middle } A 16.4 16.4 0 1 1 33.6 ${ middle }`
 		}
 
 		line_clear( id: string ) {

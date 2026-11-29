@@ -1,0 +1,9 @@
+$bog_molefy_amount $mol_view
+	value \
+	sub /
+		<= Whole $mol_view
+			sub /
+				<= whole \
+		<= Rest $mol_view
+			sub /
+				<= rest \

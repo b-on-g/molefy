@@ -82,8 +82,7 @@ namespace $ {
 	}
 
 	export function $bog_molefy_money( cents: number, cur: string ) {
-		const digits = cents % 100 ? 2 : 0
-		const options = { minimumFractionDigits: digits, maximumFractionDigits: digits }
+		const options = { minimumFractionDigits: 2, maximumFractionDigits: 2 }
 		if( !/^[A-Z]{3}$/.test( cur ) ) return new Intl.NumberFormat( 'ru-RU', options ).format( cents / 100 )
 		return new Intl.NumberFormat( 'ru-RU', { ... options, style: 'currency', currency: cur } ).format( cents / 100 )
 	}

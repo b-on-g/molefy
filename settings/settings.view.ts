@@ -38,7 +38,60 @@ namespace $.$$ {
 		}
 
 		account_rows() {
-			return [ ... [ ... this.book().accounts().keys() ].map( id => this.Account( id ) ), this.Account_add() ]
+			return [ ... this.book().accounts().keys() ].map( id => this.Account( id ) )
+		}
+
+		account_balance( id: string ) {
+			return $bog_molefy_money( this.book().balance([ id, '9999-12-31' ]), this.account( id ).cur )
+		}
+
+		@ $mol_mem
+		section( next?: string ) {
+			return next ?? ''
+		}
+
+		section_toggle( name: string ) {
+			this.section( this.section() === name ? '' : name )
+		}
+
+		open_categories() {
+			this.section_toggle( 'categories' )
+		}
+
+		open_accounts() {
+			this.section_toggle( 'accounts' )
+		}
+
+		open_currencies() {
+			this.section_toggle( 'currencies' )
+		}
+
+		open_settings() {
+			this.section_toggle( 'settings' )
+		}
+
+		section_rows() {
+			switch( this.section() ) {
+				case 'categories': return [ this.Hub_categories(), this.Out_head(), this.Out_list(), this.In_head(), this.In_list() ]
+				case 'accounts': return [ this.Hub_accounts(), this.Accounts_head(), this.Account_list() ]
+				case 'currencies': return [ this.Hub_currencies(), this.Money(), ... this.rate_rows().length ? [ this.Rates_head(), this.Rates() ] : [] ]
+				case 'settings': return [
+					this.Hub_settings(), this.Budget(), this.Carry(),
+					this.Repeats_head(), this.Repeat_list(),
+					this.Backup_head(), this.Export(), this.Restore_list(),
+					this.Key_head(), this.Key_list(),
+				]
+			}
+			return [ this.Hub_categories(), this.Hub_accounts(), this.Hub_currencies(), this.Hub_settings() ]
+		}
+
+		@ $mol_mem
+		currency_names() {
+			const names = new Intl.DisplayNames( [ 'ru' ], { type: 'currency' } )
+			const popular = [ 'RUB', 'USD', 'EUR', 'CNY', 'KZT', 'BYN', 'UAH', 'GBP', 'TRY', 'GEL', 'AMD', 'AED', 'THB', 'JPY' ]
+			const known = ( Intl as unknown as { supportedValuesOf?( key: 'currency' ): string[] } ).supportedValuesOf?.( 'currency' ) ?? []
+			const codes = new Set( [ this.book().currency(), ... popular, ... known, ... [ ... this.book().accounts().values() ].map( row => row.cur ), this.book().currency() ] )
+			return Object.fromEntries( [ ... codes ].filter( Boolean ).map( code => [ code, `${ code } ${ names.of( code ) ?? '' }` ] ) )
 		}
 
 		account_name( id: string, next?: string ) {
@@ -80,8 +133,23 @@ namespace $.$$ {
 			return next ? { ... row, ... next } : row
 		}
 
-		category_rows() {
-			return [ ... [ ... this.book().categories().keys() ].map( id => this.Category( id ) ), this.Category_add_out(), this.Category_add_in() ]
+		kind_rows( kind: $bog_molefy_kind ) {
+			return [ ... this.book().categories() ]
+				.filter( ([ , row ])=> row.kind === kind )
+				.sort( ( [ , a ], [ , b ] )=> a.name.localeCompare( b.name ) )
+				.map( ([ id ])=> this.Category( id ) )
+		}
+
+		out_rows() {
+			return this.kind_rows( 'out' )
+		}
+
+		in_rows() {
+			return this.kind_rows( 'in' )
+		}
+
+		option_icon( name: string ) {
+			return name
 		}
 
 		category_name( id: string, next?: string ) {
@@ -142,7 +210,7 @@ namespace $.$$ {
 
 		restore_rows() {
 			return [
-				this.Open(),
+				this.Restore_row(),
 				... this.files().length ? [ this.Found(), this.Append(), this.Replace() ] : [],
 				this.Restore_status(),
 			]

@@ -18,6 +18,15 @@ namespace $.$$ {
 			fill: 'none',
 			strokeWidth: '14px',
 		},
+		Edge: {
+			fill: 'none',
+			strokeWidth: '1.2px',
+		},
+		Hollow: {
+			fill: 'none',
+			strokeWidth: '1.4px',
+			stroke: '#00000018',
+		},
 		Line: {
 			fill: 'none',
 			strokeWidth: '.4px',
@@ -33,14 +42,12 @@ namespace $.$$ {
 			pointerEvents: 'none',
 		},
 		Income: {
-			color: '#3daa6a',
-			font: { size: rem(1.3) },
-			padding: 0,
+			color: '#5cc08a',
+			font: { size: rem(1.2), weight: 'bold' },
 		},
 		Expense: {
-			color: '#c8605c',
-			font: { size: rem(1.3) },
-			padding: 0,
+			color: '#d26a66',
+			font: { size: rem(1.2), weight: 'bold' },
 		},
 		Spot: {
 			position: 'absolute',
@@ -59,7 +66,7 @@ namespace $.$$ {
 			height: rem(2.6),
 		},
 		Spot_share: {
-			font: { size: rem(.95) },
+			font: { size: rem(.9), weight: 'bold' },
 			minHeight: rem(1.25),
 			lineHeight: rem(1.25),
 		},

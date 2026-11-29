@@ -106,7 +106,15 @@ namespace $ {
 			for( const id of [ 'cash', 'card' ] ) app.Book().store()!.Accounts()!.has( id, false )
 			$mol_assert_equal( app.main_body(), [ app.Seed() ] )
 			await app.seed()
-			$mol_assert_equal( app.main_body(), [ app.Period_bar(), app.Ring() ] )
+			$mol_assert_equal( app.main_body(), [ app.Period_bar(), app.Ring(), app.Balance_row() ] )
+		},
+
+		'balance lines switch ring to list and back'( $ ) {
+			const app = app_make( $ )
+			$.$mol_state_arg.dict( app.view_arg() )
+			$mol_assert_equal( app.main_body(), [ app.Period_bar(), app.Balance_row(), app.Groups() ] )
+			$.$mol_state_arg.dict( app.view_arg() )
+			$mol_assert_equal( app.main_body(), [ app.Period_bar(), app.Ring(), app.Balance_row() ] )
 		},
 
 		'drawers open over main and swipe turns period'( $ ) {
@@ -114,6 +122,9 @@ namespace $ {
 			app.mode( 'own' )
 			$.$mol_state_arg.dict( app.menu_arg() )
 			$mol_assert_equal( app.pages(), [ app.Main(), app.Shade(), app.Menu() ] )
+			$.$mol_state_arg.dict( app.menu_arg() )
+			$mol_assert_equal( app.pages(), [ app.Main() ] )
+			$.$mol_state_arg.dict( app.menu_arg() )
 			app.Menu_swipe().to_left( null )
 			$mol_assert_equal( app.pages(), [ app.Main() ] )
 			app.day( '2025-03-10' )

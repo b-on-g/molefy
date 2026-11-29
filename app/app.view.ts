@@ -112,7 +112,21 @@ namespace $.$$ {
 		}
 
 		main_body() {
-			return this.Book().empty() ? [ this.Seed() ] : [ this.Period_bar(), this.Ring(), ... this.budget_text() ? [ this.Budget() ] : [] ]
+			if( this.Book().empty() ) return [ this.Seed() ]
+			if( this.listed() ) return [ this.Period_bar(), this.Balance_row(), this.Groups() ]
+			return [ this.Period_bar(), this.Ring(), ... this.budget_text() ? [ this.Budget() ] : [], this.Balance_row() ]
+		}
+
+		listed() {
+			return this.arg( 'view' ) === 'list'
+		}
+
+		view_arg() {
+			return { ... this.target( '' ), view: this.listed() ? null : 'list' }
+		}
+
+		list_hint() {
+			return this.listed() ? 'Диаграмма' : super.list_hint()
 		}
 
 		seed() {
@@ -124,7 +138,6 @@ namespace $.$$ {
 			if( open === 'menu' ) return [ this.Shade(), this.Menu() ]
 			if( open === 'settings' ) return [ this.Shade(), this.Settings() ]
 			if( open === 'search' ) return [ this.Search() ]
-			if( open === 'feed' ) return [ this.Feed() ]
 			if( open === 'entry' ) return [ this.Entry([ this.arg( 'kind' ), this.arg( 'op' ), this.arg( 'category' ) ].join( ':' )) ]
 			return []
 		}
@@ -144,24 +157,37 @@ namespace $.$$ {
 			}
 		}
 
+		toggle( open: string ) {
+			return this.target( this.arg( 'open' ) === open ? '' : open )
+		}
+
 		menu_arg() {
-			return this.target( 'menu' )
+			return this.toggle( 'menu' )
 		}
 
 		account_title() {
 			return this.account_name( this.account() )
 		}
 
+		account_current_icon() {
+			return this.account_icon( this.account() )
+		}
+
+		account_current_balance() {
+			return this.account_balance( this.account() )
+		}
+
+		@ $mol_mem
+		account_pick_showed( next?: boolean ) {
+			return next ?? false
+		}
+
 		settings_arg() {
-			return this.target( 'settings' )
+			return this.toggle( 'settings' )
 		}
 
 		search_arg() {
 			return this.target( 'search' )
-		}
-
-		feed_arg() {
-			return this.target( 'feed' )
 		}
 
 		minus_arg() {
@@ -232,16 +258,37 @@ namespace $.$$ {
 			this.move( 1 )
 		}
 
-		@ $mol_mem
-		period_title() {
-			const [ from, till ] = this.range()
+		range_title( [ from, till ]: readonly [ string, string ] ) {
 			const text = ( day: string, mask: string )=> new $mol_time_moment( day ).toString( mask, 'ru' )
+			const year = from.slice( 0, 4 ) === $bog_molefy_today().slice( 0, 4 ) ? '' : ' YYYY'
 			const period = this.period()
 			if( period === 'all' ) return 'Всё время'
-			if( period === 'day' ) return text( from, 'D Month YYYY' )
-			if( period === 'month' ) return text( from, 'Month YYYY' )
+			if( period === 'day' ) return text( from, 'D Month' + year )
+			if( period === 'month' ) {
+				const month = text( from, 'Month' + year )
+				return month[0].toUpperCase() + month.slice( 1 )
+			}
 			if( period === 'year' ) return from.slice( 0, 4 )
 			return text( from, 'DD.MM.YY' ) + ' – ' + text( till, 'DD.MM.YY' )
+		}
+
+		@ $mol_mem
+		period_title() {
+			return this.range_title( this.range() )
+		}
+
+		side_title( count: number ) {
+			const period = this.period()
+			if( period === 'all' || period === 'range' ) return ''
+			return this.range_title( $bog_molefy_range( period as $bog_molefy_period, $bog_molefy_shift( this.day(), period, count ) ) )
+		}
+
+		prev_title() {
+			return this.side_title( -1 )
+		}
+
+		next_title() {
+			return this.side_title( 1 )
 		}
 
 		@ $mol_mem
@@ -303,8 +350,8 @@ namespace $.$$ {
 			return this.period_balance() < 0
 		}
 
-		balance_text() {
-			return 'Баланс ' + this.money( this.period_balance() )
+		balance_sum() {
+			return this.money( this.period_balance() )
 		}
 
 		@ $mol_mem
@@ -365,6 +412,14 @@ namespace $.$$ {
 			return $bog_molefy_icon_color( this.group_icon( id ) )
 		}
 
+		group_ink( id: string ) {
+			return $bog_molefy_icon_ink( this.group_icon( id ) )
+		}
+
+		account_color( id: string ) {
+			return $bog_molefy_icon_color( this.account_icon( id ) )
+		}
+
 		group_name( id: string ) {
 			if( id === 'transfer' ) return 'Переводы'
 			return this.Book().categories().get( id )?.name ?? 'Без категории'
@@ -384,7 +439,24 @@ namespace $.$$ {
 		}
 
 		group_ops( id: string ) {
-			return ( this.groups().get( id ) ?? [] ).map( op => this.Op( op ) )
+			return ( this.groups().get( id ) ?? [] ).map( op => this.Group_op( op ) )
+		}
+
+		op_minus( id: string ) {
+			return ( this.op_index().get( id )?.sum ?? 0 ) < 0
+		}
+
+		op_note( id: string ) {
+			return this.op_index().get( id )?.note ?? ''
+		}
+
+		op_day( id: string ) {
+			const day = this.op_index().get( id )?.day
+			return day ? new $mol_time_moment( day ).toString( 'D Mon', 'ru' ) : ''
+		}
+
+		op_color( id: string ) {
+			return $bog_molefy_icon_color( this.op_icon( id ) )
 		}
 
 		@ $mol_mem

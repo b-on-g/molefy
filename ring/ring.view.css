@@ -1,3 +1,7 @@
 [bog_molefy_ring_arc] {
-	filter: drop-shadow( 0 .6px .5px #00000038 );
+	filter: drop-shadow( 0 .4px .4px #00000030 );
+}
+
+[bog_molefy_ring_spot]:hover {
+	background: transparent;
 }

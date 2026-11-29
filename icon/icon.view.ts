@@ -1,12 +1,12 @@
 namespace $ {
 
 	const icons = {
-		food: $mol_icon_food_apple, home: $mol_icon_home_outline, car: $mol_icon_car, cafe: $mol_icon_coffee, bus: $mol_icon_bus,
-		hygiene: $mol_icon_shower, fun: $mol_icon_movie_open, sport: $mol_icon_dumbbell, taxi: $mol_icon_taxi, health: $mol_icon_heart_pulse,
-		clothes: $mol_icon_tshirt_crew, phone: $mol_icon_phone, gift: $mol_icon_gift, pet: $mol_icon_paw, cash: $mol_icon_cash,
-		piggy: $mol_icon_piggy_bank, bank: $mol_icon_bank, bill: $mol_icon_file_document, gadget: $mol_icon_laptop, family: $mol_icon_account_group,
-		promo: $mol_icon_bullhorn, work: $mol_icon_briefcase, study: $mol_icon_school, book: $mol_icon_book_open_variant, pill: $mol_icon_pill,
-		hammer: $mol_icon_hammer, debt: $mol_icon_hand_coin, chart: $mol_icon_chart_line, plane: $mol_icon_airplane, baby: $mol_icon_baby_carriage,
+		food: $mol_icon_basket, home: $mol_icon_home, car: $mol_icon_car, cafe: $mol_icon_silverware_fork_knife, bus: $mol_icon_train,
+		hygiene: $mol_icon_toothbrush, fun: $mol_icon_glass_cocktail, sport: $mol_icon_soccer, taxi: $mol_icon_taxi, health: $mol_icon_thermometer,
+		clothes: $mol_icon_tshirt_crew, phone: $mol_icon_phone, gift: $mol_icon_gift, pet: $mol_icon_cat, cash: $mol_icon_circle_multiple,
+		piggy: $mol_icon_piggy_bank, bank: $mol_icon_bank, bill: $mol_icon_file_document, gadget: $mol_icon_devices, family: $mol_icon_account_group,
+		promo: $mol_icon_bullhorn, work: $mol_icon_briefcase, study: $mol_icon_school, book: $mol_icon_book_open, pill: $mol_icon_pill,
+		hammer: $mol_icon_hammer_wrench, debt: $mol_icon_hand_coin, chart: $mol_icon_sack, plane: $mol_icon_airplane, baby: $mol_icon_baby_carriage,
 		cart: $mol_icon_cart, wallet: $mol_icon_wallet, card: $mol_icon_credit_card, safe: $mol_icon_safe, tag: $mol_icon_tag, transfer: $mol_icon_swap_horizontal,
 	}
 
@@ -42,6 +42,7 @@ namespace $ {
 	const colors: Record< string, string > = {
 		food: '#ee7fab', home: '#5ba9dd', car: '#6f7f9c', cafe: '#6cc493', bus: '#ef7a74', hygiene: '#56789f', fun: '#eb9a3f', sport: '#5fbca2',
 		taxi: '#dc9c12', health: '#e14848', clothes: '#a865cf', phone: '#a984ad', gift: '#bf9a9a', pet: '#5fc792', cash: '#4f9a52', bill: '#d9a90f',
+		chart: '#5fae84', piggy: '#6bbf4e', bank: '#5560c0', gadget: '#22c9b8', study: '#1fb8d8', card: '#e14848', wallet: '#22b98a', transfer: '#6cc493',
 	}
 
 	const palette = [ '#ee7fab', '#5ba9dd', '#6f7f9c', '#ef7a74', '#dc9c12', '#6cc493', '#a865cf', '#eb9a3f', '#56789f', '#e14848', '#5fbca2', '#a984ad' ]
@@ -49,6 +50,10 @@ namespace $ {
 	export function $bog_molefy_icon_color( name: string ) {
 		const index = Math.max( 0, $bog_molefy_icon_names.indexOf( name ) )
 		return colors[ name ] ?? palette[ index % palette.length ]
+	}
+
+	export function $bog_molefy_icon_ink( name: string ) {
+		return `color-mix( in srgb, ${ $bog_molefy_icon_color( name ) } 72%, black )`
 	}
 
 }

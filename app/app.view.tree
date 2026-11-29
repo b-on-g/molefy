@@ -7,7 +7,7 @@ $bog_molefy_app $mol_view
 			sub <= pages /
 	Shade $mol_view
 		event *
-			click? <=> close?
+			click? <=> close? null
 	Book $bog_molefy_book
 		store <= store null
 	Own_book $bog_molefy_book
@@ -27,11 +27,7 @@ $bog_molefy_app $mol_view
 		plugins /
 			<= Menu_swipe $bog_molefy_swipe
 				to_left? <=> close?
-		title @ \Molefy
-		tools /
-			<= Status $giper_baza_status
-			<= Theme_toggle $bog_theme_toggle
-				theme_auto <= Theme
+		title @ \Фильтр
 		body /
 			<= Merge $mol_list
 				rows <= merge_rows /
@@ -43,6 +39,39 @@ $bog_molefy_app $mol_view
 					<= Merge_skip $mol_button_minor
 						title @ \Не переносить
 						click? <=> merge_skip? null
+			<= Account_pick $mol_pick
+				hint @ \Выбрать счёт
+				showed? <=> account_pick_showed? false
+				trigger_content /
+					<= Account_current $mol_view
+						sub /
+							<= Account_current_icon $bog_molefy_icon
+								name <= account_current_icon \
+							<= Account_current_text $mol_view
+								sub /
+									<= Account_current_name $mol_view
+										sub /
+											<= account_title
+									<= Account_current_balance $bog_molefy_amount
+										value <= account_current_balance \
+				bubble_content /
+					<= Accounts $mol_list
+						rows <= account_links /
+							<= Account* $mol_link
+								arg <= account_arg* *
+								sub /
+									<= Account_icon* $bog_molefy_icon
+										name <= account_icon* \
+										style *
+											^
+											color <= account_color* \
+									<= Account_text* $mol_view
+										sub /
+											<= Account_name* $mol_view
+												sub /
+													<= account_name* @ \Все счета
+											<= Account_balance* $bog_molefy_amount
+												value <= account_balance* \
 			<= Period $mol_switch
 				value? <=> period? \month
 				options *
@@ -53,7 +82,7 @@ $bog_molefy_app $mol_view
 					all @ \Всё время
 					range @ \Интервал
 			<= Date $mol_date
-				hint @ \Выбрать дату
+				hint @ \Выбор даты
 				value? <=> day? \
 			<= Range $mol_view
 				sub <= range_fields /
@@ -61,27 +90,19 @@ $bog_molefy_app $mol_view
 						value? <=> range_from? \
 					<= Range_till $mol_date
 						value? <=> range_till? \
-			<= Accounts $mol_list
-				rows <= account_links /
-					<= Account* $mol_link
-						arg <= account_arg* *
-						sub /
-							<= Account_icon* $bog_molefy_icon
-								name <= account_icon* \
-							<= Account_name* $mol_view
-								sub /
-									<= account_name* @ \Все счета
-							<= Account_balance* $mol_view
-								sub /
-									<= account_balance* \
+			<= Menu_tools $mol_view
+				sub /
+					<= Status $giper_baza_status
+					<= Theme_toggle $bog_theme_toggle
+						theme_auto <= Theme
 	Main $mol_page
 		title <= account_title @ \Все счета
 		head /
 			<= Menu_link $mol_link
-				hint @ \Периоды и счета
+				hint @ \Период и счёт
 				arg <= menu_arg *
 				sub /
-					<= Menu_icon $mol_icon_menu
+					<= Menu_icon $mol_icon_filter
 			<= Account_title $mol_view
 				sub /
 					<= Logo $mol_view
@@ -101,7 +122,7 @@ $bog_molefy_app $mol_view
 				sub /
 					<= Transfer_icon $mol_icon_swap_horizontal
 			<= Settings_link $mol_link
-				hint @ \Настройки
+				hint @ \Меню
 				arg <= settings_arg *
 				sub /
 					<= Settings_icon $mol_icon_dots_vertical
@@ -118,16 +139,14 @@ $bog_molefy_app $mol_view
 					<= Prev $mol_button_minor
 						hint @ \Назад
 						click? <=> prev?
-						sub /
-							<= Prev_icon $mol_icon_chevron_left
+						title <= prev_title \
 					<= Period_title $mol_view
 						sub /
 							<= period_title \
 					<= Next $mol_button_minor
 						hint @ \Вперёд
 						click? <=> next?
-						sub /
-							<= Next_icon $mol_icon_chevron_right
+						title <= next_title \
 			<= Ring $bog_molefy_ring
 				parts <= parts /$bog_molefy_ring_part
 				income <= income_text \
@@ -135,37 +154,27 @@ $bog_molefy_app $mol_view
 				pick? <=> part_pick? \
 			<= Budget $mol_paragraph
 				title <= budget_text \
-		foot /
 			<= Balance_row $mol_view
 				sub /
+					<= List_left $mol_link
+						hint <= list_hint @ \Список операций
+						arg <= view_arg *
+						sub /
 					<= Balance $mol_link
 						attr *
 							^
 							bog_molefy_app_negative <= balance_minus false
-						arg <= feed_arg *
+						arg <= view_arg
 						sub /
-							<= balance_text \
-			<= Buttons $mol_view
-				sub /
-					<= Minus $mol_link
-						hint @ \Расход
-						arg <= minus_arg *
+							<= Balance_label $mol_view
+								sub /
+									<= balance_label @ \Баланс
+							<= Balance_amount $bog_molefy_amount
+								value <= balance_sum \
+					<= List_right $mol_link
+						hint <= list_hint
+						arg <= view_arg
 						sub /
-							<= Minus_icon $mol_icon_minus
-					<= Plus $mol_link
-						hint @ \Доход
-						arg <= plus_arg *
-						sub /
-							<= Plus_icon $mol_icon_plus
-	Feed $mol_page
-		title @ \Операции
-		tools /
-			<= Feed_close $mol_button_minor
-				hint @ \Закрыть
-				click? <=> close? null
-				sub /
-					<= Feed_close_icon $mol_icon_close
-		body /
 			<= Groups $mol_list
 				rows <= group_rows /
 					<= Group* $mol_expander
@@ -178,23 +187,50 @@ $bog_molefy_app $mol_view
 							<= Group_name* $mol_view
 								style *
 									^
-									color <= group_color* \
+									color <= group_ink* \
 								sub /
 									<= group_name* \
 							<= Group_count* $mol_view
 								sub /
 									<= group_count* \
-							<= Group_sum* $mol_view
+							<= Group_sum* $bog_molefy_amount
 								attr *
 									^
 									bog_molefy_app_negative <= group_minus* false
-								sub /
-									<= group_sum* \
+								value <= group_sum* \
 						content /
 							<= Group_ops* $mol_list
 								rows <= group_ops* /
-				Empty <= Feed_empty $mol_paragraph
+				Empty <= Groups_empty $mol_paragraph
 					title @ \Операций нет
+		foot /
+			<= Buttons $mol_view
+				sub /
+					<= Minus $mol_link
+						hint @ \Расход
+						arg <= minus_arg *
+						sub /
+							<= Minus_icon $mol_icon_minus
+					<= Plus $mol_link
+						hint @ \Доход
+						arg <= plus_arg *
+						sub /
+							<= Plus_icon $mol_icon_plus
+	Group_op* $mol_link
+		arg <= op_arg* *
+		sub /
+			<= Group_op_dot* $mol_view
+				attr *
+					^
+					bog_molefy_app_negative <= op_minus* false
+			<= Group_op_sum* $bog_molefy_amount
+				value <= op_sum* \
+			<= Group_op_note* $mol_view
+				sub /
+					<= op_note* \
+			<= Group_op_day* $mol_view
+				sub /
+					<= op_day* \
 	Search $mol_page
 		title @ \Поиск
 		tools /
@@ -214,12 +250,17 @@ $bog_molefy_app $mol_view
 		sub /
 			<= Op_icon* $bog_molefy_icon
 				name <= op_icon* \
+				style *
+					^
+					color <= op_color* \
 			<= Op_title* $mol_view
 				sub /
 					<= op_title* \
-			<= Op_sum* $mol_view
-				sub /
-					<= op_sum* \
+			<= Op_sum* $bog_molefy_amount
+				attr *
+					^
+					bog_molefy_app_negative <= op_minus*
+				value <= op_sum*
 	Entry* $bog_molefy_entry
 		book <= Book
 		id <= entry_id* \
