@@ -19,7 +19,7 @@ namespace $.$$ {
 		arcs() {
 			const used = this.used()
 			return [
-				... used.filter( part => this.line_near( part.id ) && this.line_clear( part.id ) ).map( part => this.Line( part.id ) ),
+				... used.filter( part => this.layout().has( part.id ) && this.line_near( part.id ) && this.line_clear( part.id ) ).map( part => this.Line( part.id ) ),
 				... used.map( part => this.Arc( part.id ) ),
 				... used.map( part => this.Edge( part.id ) ),
 				... used.length ? [ this.Hollow() ] : [],
@@ -31,7 +31,8 @@ namespace $.$$ {
 		}
 
 		spots() {
-			return this.parts().map( part => this.Spot( part.id ) )
+			const layout = this.layout()
+			return this.parts().filter( part => layout.has( part.id ) ).map( part => this.Spot( part.id ) )
 		}
 
 		part_name( id: string ) {
@@ -88,19 +89,57 @@ namespace $.$$ {
 		}
 
 		spot_angle( id: string ) {
-			const [ left, top ] = this.spot_place( id )
+			return this.slot_angle( this.layout().get( id ) ?? 0 )
+		}
+
+		turn() {
+			return -.25
+		}
+
+		slot_count() {
+			return Math.min( 16, Math.max( 8, Math.ceil( this.parts().length / 4 ) * 4 ) )
+		}
+
+		slot_place( slot: number ) {
+			const side = this.slot_count() / 4
+			const along = slot % side / side * 84
+			return [ [ 8 + along, 7 ], [ 92, 7 + along ], [ 92 - along, 91 ], [ 8, 91 - along ] ][ Math.floor( slot / side ) ]
+		}
+
+		slot_angle( slot: number ) {
+			const [ left, top ] = this.slot_place( slot )
 			return Math.atan2( top * this.aspect() - this.middle(), left - 50 ) / Math.PI / 2
 		}
 
 		@ $mol_mem
-		turn() {
-			const gaps = this.used().map( ({ id })=> {
+		layout() {
+			const free = new Set( Array.from( { length: this.slot_count() }, ( _, slot )=> slot ) )
+			const layout = new Map< string, number >()
+			const miss = ( a: number, b: number )=> Math.abs( a - b - Math.round( a - b ) )
+			const used = [ ... this.used() ].sort( ( a, b )=> b.sum - a.sum )
+			for( const { id } of used ) {
+				if( !free.size ) break
 				const [ from, size ] = this.arc_range( id )
-				return this.spot_angle( id ) - from - size / 2
-			} )
-			const miss = ( turn: number )=> gaps.reduce( ( sum, gap )=> sum + Math.abs( gap - turn - Math.round( gap - turn ) ), 0 )
-			const turns = Array.from( { length: 72 }, ( _, step )=> step / 72 )
-			return turns.reduce( ( best, turn )=> miss( turn ) < miss( best ) ? turn : best, 0 )
+				const middle = from + size / 2 + this.turn()
+				const slot = [ ... free ].reduce( ( best, slot )=> miss( this.slot_angle( slot ), middle ) < miss( this.slot_angle( best ), middle ) ? slot : best )
+				free.delete( slot )
+				layout.set( id, slot )
+			}
+			const turn = ( angle: number )=> angle - Math.floor( angle )
+			const middle = ( id: string )=> turn( this.arc_range( id )[0] + this.arc_range( id )[1] / 2 + this.turn() )
+			const placed = [ ... layout.keys() ].sort( ( a, b )=> middle( a ) - middle( b ) )
+			const seats = [ ... layout.values() ].sort( ( a, b )=> turn( this.slot_angle( a ) ) - turn( this.slot_angle( b ) ) )
+			const cost = ( shift: number )=> placed.reduce( ( sum, id, index )=> sum + miss( this.slot_angle( seats[ ( index + shift ) % seats.length ] ), middle( id ) ), 0 )
+			const shift = seats.map( ( _, shift )=> shift ).reduce( ( best, shift )=> cost( shift ) < cost( best ) ? shift : best, 0 )
+			placed.forEach( ( id, index )=> layout.set( id, seats[ ( index + shift ) % seats.length ] ) )
+			for( const { id } of this.parts() ) {
+				if( !free.size ) break
+				if( layout.has( id ) ) continue
+				const slot = Math.min( ... free )
+				free.delete( slot )
+				layout.set( id, slot )
+			}
+			return layout
 		}
 
 		point( share: number, radius: number ) {
@@ -131,7 +170,7 @@ namespace $.$$ {
 		line_near( id: string ) {
 			const [ from, size ] = this.arc_range( id )
 			const gap = this.spot_angle( id ) - from - size / 2 - this.turn()
-			return Math.abs( gap - Math.round( gap ) ) <= .1
+			return Math.abs( gap - Math.round( gap ) ) <= .16
 		}
 
 		line_clear( id: string ) {
@@ -152,13 +191,8 @@ namespace $.$$ {
 			return `M ${ x.toFixed( 3 ) } ${ y.toFixed( 3 ) } L ${ ( x + dx * keep ).toFixed( 3 ) } ${ ( y + dy * keep ).toFixed( 3 ) }`
 		}
 
-		@ $mol_mem_key
 		spot_place( id: string ) {
-			const index = this.parts().findIndex( part => part.id === id )
-			const slots = Math.max( 2, Math.ceil( this.parts().length / 4 ) )
-			const side = index / slots
-			const along = index % slots / slots * 84
-			return [ [ 8 + along, 7 ], [ 92, 7 + along ], [ 92 - along, 91 ], [ 8, 91 - along ] ][ Math.floor( side ) ]
+			return this.slot_place( this.layout().get( id ) ?? 0 )
 		}
 
 		spot_left( id: string ) {

@@ -16,6 +16,18 @@ namespace $ {
 			$mol_assert_equal( ring.part_share( '0' ), '' )
 		},
 
+		'many categories: at most 16 icons, every spent one beside its segment'( $ ) {
+			const ring = $bog_molefy_ring.make({ $ }) as $$.$bog_molefy_ring
+			const sums = [ 0, 4600, 0, 300, 200, 0, 900, 0, 0, 0, 1500, 0, 0, 100, 0, 1400, 0, 900, 20, 0, 0 ]
+			ring.parts = ()=> sums.map( ( sum, index )=> ({ id: String( index ), name: '', icon: 'food', sum }) )
+
+			$mol_assert_equal( ring.spots().length, 16 )
+			for( const { id } of ring.used() ) {
+				$mol_assert_equal( ring.spots().includes( ring.Spot( id ) ), true )
+				$mol_assert_equal( ring.line_near( id ), true )
+			}
+		},
+
 	})
 
 }
