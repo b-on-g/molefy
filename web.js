@@ -33311,6 +33311,30 @@ var $;
 })($ || ($ = {}));
 
 ;
+	($.$mol_icon_sort) = class $mol_icon_sort extends ($.$mol_icon) {
+		path(){
+			return "M18 21L14 17H17V7H14L18 3L22 7H19V17H22M2 19V17H12V19M2 13V11H9V13M2 7V5H6V7H2Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_sort_calendar_descending) = class $mol_icon_sort_calendar_descending extends ($.$mol_icon) {
+		path(){
+			return "M19 7H16L20 3L24 7H21V21H19V7M8 16H11V13H8V16M13 5H12V3H10V5H6V3H4V5H3C1.89 5 1 5.89 1 7V18C1 19.11 1.89 20 3 20H13C14.11 20 15 19.11 15 18V7C15 5.89 14.11 5 13 5M3 18L3 11H13L13 18L3 18Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_minus) = class $mol_icon_minus extends ($.$mol_icon) {
 		path(){
 			return "M19,13H5V11H19V13Z";
@@ -47799,11 +47823,27 @@ var $;
 		view_arg(){
 			return {};
 		}
+		List_left_top(){
+			const obj = new this.$.$mol_view();
+			return obj;
+		}
+		List_left_middle(){
+			const obj = new this.$.$mol_view();
+			return obj;
+		}
+		List_left_bottom(){
+			const obj = new this.$.$mol_view();
+			return obj;
+		}
 		List_left(){
 			const obj = new this.$.$mol_link();
 			(obj.hint) = () => ((this.list_hint()));
 			(obj.arg) = () => ((this.view_arg()));
-			(obj.sub) = () => ([]);
+			(obj.sub) = () => ([
+				(this.List_left_top()), 
+				(this.List_left_middle()), 
+				(this.List_left_bottom())
+			]);
 			return obj;
 		}
 		balance_minus(){
@@ -47832,20 +47872,65 @@ var $;
 			(obj.sub) = () => ([(this.Balance_label()), (this.Balance_amount())]);
 			return obj;
 		}
+		List_right_top(){
+			const obj = new this.$.$mol_view();
+			return obj;
+		}
+		List_right_middle(){
+			const obj = new this.$.$mol_view();
+			return obj;
+		}
+		List_right_bottom(){
+			const obj = new this.$.$mol_view();
+			return obj;
+		}
 		List_right(){
 			const obj = new this.$.$mol_link();
 			(obj.hint) = () => ((this.list_hint()));
 			(obj.arg) = () => ((this.view_arg()));
-			(obj.sub) = () => ([]);
+			(obj.sub) = () => ([
+				(this.List_right_top()), 
+				(this.List_right_middle()), 
+				(this.List_right_bottom())
+			]);
 			return obj;
+		}
+		sort_hint(){
+			return "";
+		}
+		sort_toggle(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		Sort_day_icon(){
+			const obj = new this.$.$mol_icon_sort_calendar_descending();
+			return obj;
+		}
+		Sort_category_icon(){
+			const obj = new this.$.$mol_icon_tag();
+			return obj;
+		}
+		sort_sub(){
+			return [(this.Sort_day_icon()), (this.Sort_category_icon())];
+		}
+		Sort(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.hint) = () => ((this.sort_hint()));
+			(obj.click) = (next) => ((this.sort_toggle(next)));
+			(obj.sub) = () => ((this.sort_sub()));
+			return obj;
+		}
+		balance_row(){
+			return [
+				(this.List_left()), 
+				(this.Balance()), 
+				(this.List_right()), 
+				(this.Sort())
+			];
 		}
 		Balance_row(){
 			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([
-				(this.List_left()), 
-				(this.Balance()), 
-				(this.List_right())
-			]);
+			(obj.sub) = () => ((this.balance_row()));
 			return obj;
 		}
 		group_icon(id){
@@ -47892,6 +47977,14 @@ var $;
 			(obj.value) = () => ((this.group_sum(id)));
 			return obj;
 		}
+		group_label(id){
+			return [
+				(this.Group_icon(id)), 
+				(this.Group_name(id)), 
+				(this.Group_count(id)), 
+				(this.Group_sum(id))
+			];
+		}
 		group_ops(id){
 			return [];
 		}
@@ -47902,12 +47995,7 @@ var $;
 		}
 		Group(id){
 			const obj = new this.$.$mol_expander();
-			(obj.label) = () => ([
-				(this.Group_icon(id)), 
-				(this.Group_name(id)), 
-				(this.Group_count(id)), 
-				(this.Group_sum(id))
-			]);
+			(obj.label) = () => ((this.group_label(id)));
 			(obj.content) = () => ([(this.Group_ops(id))]);
 			return obj;
 		}
@@ -47971,6 +48059,18 @@ var $;
 		op_arg(id){
 			return {};
 		}
+		op_icon(id){
+			return "";
+		}
+		op_color(id){
+			return "";
+		}
+		Group_op_icon(id){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.op_icon(id)));
+			(obj.style) = () => ({...(this.$.$bog_molefy_icon.prototype.style.call(obj)), "color": (this.op_color(id))});
+			return obj;
+		}
 		op_minus(id){
 			return false;
 		}
@@ -48003,6 +48103,15 @@ var $;
 			(obj.sub) = () => ([(this.op_day(id))]);
 			return obj;
 		}
+		group_op_sub(id){
+			return [
+				(this.Group_op_icon(id)), 
+				(this.Group_op_dot(id)), 
+				(this.Group_op_sum(id)), 
+				(this.Group_op_note(id)), 
+				(this.Group_op_day(id))
+			];
+		}
 		Search_close_icon(){
 			const obj = new this.$.$mol_icon_close();
 			return obj;
@@ -48031,12 +48140,6 @@ var $;
 			const obj = new this.$.$mol_list();
 			(obj.rows) = () => ((this.found_rows()));
 			return obj;
-		}
-		op_icon(id){
-			return "";
-		}
-		op_color(id){
-			return "";
 		}
 		Op_icon(id){
 			const obj = new this.$.$bog_molefy_icon();
@@ -48151,12 +48254,7 @@ var $;
 		Group_op(id){
 			const obj = new this.$.$mol_link();
 			(obj.arg) = () => ((this.op_arg(id)));
-			(obj.sub) = () => ([
-				(this.Group_op_dot(id)), 
-				(this.Group_op_sum(id)), 
-				(this.Group_op_note(id)), 
-				(this.Group_op_day(id))
-			]);
+			(obj.sub) = () => ((this.group_op_sub(id)));
 			return obj;
 		}
 		Search(){
@@ -48264,11 +48362,21 @@ var $;
 	($mol_mem(($.$bog_molefy_app.prototype), "part_pick"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Ring"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Budget"));
+	($mol_mem(($.$bog_molefy_app.prototype), "List_left_top"));
+	($mol_mem(($.$bog_molefy_app.prototype), "List_left_middle"));
+	($mol_mem(($.$bog_molefy_app.prototype), "List_left_bottom"));
 	($mol_mem(($.$bog_molefy_app.prototype), "List_left"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Balance_label"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Balance_amount"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Balance"));
+	($mol_mem(($.$bog_molefy_app.prototype), "List_right_top"));
+	($mol_mem(($.$bog_molefy_app.prototype), "List_right_middle"));
+	($mol_mem(($.$bog_molefy_app.prototype), "List_right_bottom"));
 	($mol_mem(($.$bog_molefy_app.prototype), "List_right"));
+	($mol_mem(($.$bog_molefy_app.prototype), "sort_toggle"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Sort_day_icon"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Sort_category_icon"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Sort"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Balance_row"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_icon"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_name"));
@@ -48283,6 +48391,7 @@ var $;
 	($mol_mem(($.$bog_molefy_app.prototype), "Plus_icon"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Plus"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Buttons"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_op_icon"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_op_dot"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_op_sum"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Group_op_note"));
@@ -49120,17 +49229,46 @@ var $;
                 const cur = this.Book().accounts().get(id)?.cur ?? this.Book().currency();
                 return $bog_molefy_money(this.Book().balance([id, '9999-12-31']), cur);
             }
+            by_day() {
+                return this.arg('sort') === 'day';
+            }
+            sort_toggle() {
+                this.$.$mol_state_arg.value('sort', this.by_day() ? null : 'day');
+            }
+            sort_hint() {
+                return this.by_day() ? 'По категориям' : 'По дням';
+            }
+            sort_sub() {
+                return [this.by_day() ? this.Sort_category_icon() : this.Sort_day_icon()];
+            }
+            balance_row() {
+                return [this.List_left(), this.Balance(), this.listed() ? this.Sort() : this.List_right()];
+            }
             groups() {
                 const groups = new Map();
+                const by_day = this.by_day();
                 for (const [id, op] of this.ops()) {
-                    const key = op.to === undefined ? op.category : 'transfer';
+                    const key = by_day ? op.day : op.to === undefined ? op.category : 'transfer';
                     groups.set(key, [...groups.get(key) ?? [], id]);
                 }
                 return groups;
             }
+            group_total(id) {
+                return (this.groups().get(id) ?? []).reduce((sum, op_id) => {
+                    const op = this.op_index().get(op_id);
+                    return op && op.to === undefined ? sum + this.op_value(op) : sum;
+                }, 0);
+            }
             group_rows() {
-                const size = (id) => Math.abs(this.category_sums().get(id) ?? 0);
-                return [...this.groups().keys()].sort((a, b) => size(b) - size(a)).map(id => this.Group(id));
+                const keys = [...this.groups().keys()];
+                if (this.by_day())
+                    return keys.sort().reverse().map(id => this.Group(id));
+                const size = (id) => Math.abs(this.group_total(id));
+                return keys.sort((a, b) => size(b) - size(a)).map(id => this.Group(id));
+            }
+            group_label(id) {
+                const tail = [this.Group_name(id), this.Group_count(id), this.Group_sum(id)];
+                return this.by_day() ? tail : [this.Group_icon(id), ...tail];
             }
             group_icon(id) {
                 if (id === 'transfer')
@@ -49141,12 +49279,18 @@ var $;
                 return $bog_molefy_icon_color(this.group_icon(id));
             }
             group_ink(id) {
+                if (this.by_day())
+                    return '';
                 return $bog_molefy_icon_ink(this.group_icon(id));
             }
             account_color(id) {
                 return $bog_molefy_icon_color(this.account_icon(id));
             }
             group_name(id) {
+                if (this.by_day()) {
+                    const text = new $mol_time_moment(id).toString('D Month, WD', 'ru');
+                    return text[0].toUpperCase() + text.slice(1);
+                }
                 if (id === 'transfer')
                     return 'Переводы';
                 return this.Book().categories().get(id)?.name ?? 'Без категории';
@@ -49155,12 +49299,17 @@ var $;
                 return String(this.groups().get(id)?.length ?? 0);
             }
             group_sum(id) {
-                if (id === 'transfer')
+                if (id === 'transfer' && !this.by_day())
                     return '';
-                return this.money(this.category_sums().get(id) ?? 0);
+                return this.money(this.group_total(id));
             }
             group_minus(id) {
-                return (this.category_sums().get(id) ?? 0) < 0;
+                return this.group_total(id) < 0;
+            }
+            group_op_sub(id) {
+                return this.by_day()
+                    ? [this.Group_op_icon(id), this.Group_op_sum(id), this.Group_op_note(id)]
+                    : [this.Group_op_dot(id), this.Group_op_sum(id), this.Group_op_note(id), this.Group_op_day(id)];
             }
             group_ops(id) {
                 return (this.groups().get(id) ?? []).map(op => this.Group_op(op));
@@ -49169,7 +49318,10 @@ var $;
                 return (this.op_index().get(id)?.sum ?? 0) < 0;
             }
             op_note(id) {
-                return this.op_index().get(id)?.note ?? '';
+                const op = this.op_index().get(id);
+                if (!op)
+                    return '';
+                return this.by_day() ? [this.op_name(op), op.note].filter(Boolean).join(', ') : op.note;
             }
             op_day(id) {
                 const day = this.op_index().get(id)?.day;
@@ -49281,8 +49433,14 @@ var $;
             $mol_mem
         ], $bog_molefy_app.prototype, "budget_text", null);
         __decorate([
+            $mol_action
+        ], $bog_molefy_app.prototype, "sort_toggle", null);
+        __decorate([
             $mol_mem
         ], $bog_molefy_app.prototype, "groups", null);
+        __decorate([
+            $mol_mem_key
+        ], $bog_molefy_app.prototype, "group_total", null);
         __decorate([
             $mol_mem
         ], $bog_molefy_app.prototype, "op_index", null);
@@ -49297,7 +49455,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 145deg;\n\t--bog_molefy_green: #7bc995;\n\t--bog_molefy_light: #92dbaa;\n\t--bog_molefy_ink: #5fb882;\n\t--bog_molefy_mint: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\t--bog_molefy_top: env( safe-area-inset-top, 0px );\n\t--bog_molefy_bottom: env( safe-area-inset-bottom, 0px );\n\t--bog_molefy_head: calc( 4rem + var(--bog_molefy_top) );\n\t--bog_molefy_ease: cubic-bezier( .2, .8, .2, 1 );\n\tbackground: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );\n\theight: 100%;\n\t-webkit-tap-highlight-color: transparent;\n}\n\nhtml:has( [bog_molefy_app] ) {\n\tbackground: #7bc995;\n}\n\nbody:has( > [bog_molefy_app] ) {\n\tbackground: linear-gradient( #7bc995 0 50%, #f0fcf4 50% );\n}\n\n@media ( max-width: 30rem ) {\n\t[bog_molefy_app] {\n\t\tbackground: var(--bog_molefy_mint);\n\t}\n\t[bog_molefy_app_frame] {\n\t\tbox-shadow: none;\n\t}\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tbox-shadow: none;\n\tborder-radius: 0;\n\tpadding-top: calc( var(--mol_gap_block) + var(--bog_molefy_top) );\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app] [mol_page_head] *,\n[bog_molefy_settings] [mol_page_body] * {\n\ttext-shadow: none;\n\tfilter: none;\n}\n\n[bog_molefy_app] [mol_page_foot] {\n\tborder-radius: 0;\n}\n\n[bog_molefy_app_main] > [mol_page_head] {\n\theight: var(--bog_molefy_head);\n\tbox-sizing: border-box;\n\tposition: relative;\n\tz-index: 3;\n\tflex-wrap: nowrap;\n}\n\n[bog_molefy_app_main] > [mol_page_foot] {\n\tpadding-bottom: calc( 1rem + var(--bog_molefy_bottom) );\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon]:not([mol_icon_dots_vertical]) > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .9px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon] {\n\twidth: 1.6rem;\n\theight: 1.6rem;\n}\n\n[bog_molefy_app_logo] {\n\tfont-family: 'Snell Roundhand', 'Pacifico', 'Segoe Script', 'Brush Script MT', cursive;\n\tfont-weight: 900;\n\tletter-spacing: .02em;\n}\n\n[bog_molefy_app_frame] > [mol_page]:not([bog_molefy_app_settings]) > [mol_page_body],\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbackground: var(--bog_molefy_mint);\n\tbox-shadow: none;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page] {\n\tz-index: 4;\n\tanimation: bog_molefy_rise .26s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_shade] {\n\ttop: var(--bog_molefy_head);\n\tbackground: #00000059;\n\tz-index: 1;\n\tanimation: bog_molefy_fade .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\ttop: var(--bog_molefy_head);\n\tbottom: 0;\n\twidth: 55%;\n\tmin-width: 14rem;\n\ttransition: transform .2s var(--bog_molefy_ease);\n\tbox-shadow: 0 0 1rem #00000026;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu][bog_molefy_swipe_dragging=\"true\"],\n[bog_molefy_app_frame] > [bog_molefy_app_settings][bog_molefy_swipe_dragging=\"true\"] {\n\ttransition: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] > [mol_page_head],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n\tanimation: bog_molefy_drawer_left .24s var(--bog_molefy_ease);\n\ttransform: translateX( min( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\tanimation: bog_molefy_drawer_right .24s var(--bog_molefy_ease);\n\ttransform: translateX( max( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"menu\"] > [bog_molefy_app_menu] {\n\tanimation: bog_molefy_drawer_left_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"settings\"] > [bog_molefy_app_settings] {\n\tanimation: bog_molefy_drawer_right_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame]:not([bog_molefy_app_leaving=\"\"]) > [bog_molefy_app_shade] {\n\tanimation: bog_molefy_fade_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_main_body_content] {\n\ttransform: translateX( var(--bog_molefy_drag, 0px) );\n\ttransition: transform .22s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\ttransition: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\tanimation: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_listed=\"true\"] [bog_molefy_app_groups],\n[bog_molefy_app_main]:not([bog_molefy_app_listed=\"true\"]) [bog_molefy_app_ring] {\n\tanimation: bog_molefy_fade .25s ease-out;\n}\n\n[bog_molefy_app_account_pick] > [mol_check] {\n\twidth: 100%;\n\tjustify-content: flex-start;\n\tpadding: .5rem .75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_account_pick] [mol_pop_bubble] {\n\tborder-radius: .25rem;\n\tbox-shadow: 0 .25rem 1rem #00000030;\n\tbackground: var(--mol_theme_back);\n\tanimation: bog_molefy_drop .16s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_account]:hover,\n[bog_molefy_app_account][mol_link_current=\"true\"] {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_period] > [mol_check],\n[bog_molefy_app_date] {\n\tjustify-content: center;\n\tmin-height: 2.75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text);\n\tfont-size: 1.1rem;\n\ttransition: background .15s, color .15s;\n}\n\n[bog_molefy_app_date] {\n\talign-self: stretch;\n\t--mol_theme_control: var(--mol_theme_text);\n}\n\n[bog_molefy_app_period] > [mol_check][mol_check_checked=\"true\"] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 2px solid var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_menu_tools] {\n\topacity: .7;\n}\n\n[bog_molefy_app_period_title] {\n\tcolor: var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_prev],\n[bog_molefy_app_next] {\n\tcolor: var(--bog_molefy_ink);\n\tfont-size: 1.1rem;\n\tbackground: transparent;\n}\n\n[bog_molefy_app_list_left],\n[bog_molefy_app_list_right] {\n\tbackground: linear-gradient(\n\t\tto bottom,\n\t\ttransparent 0 calc( 50% - .55rem ),\n\t\tvar(--bog_molefy_green) calc( 50% - .55rem ) calc( 50% - .55rem + 2px ),\n\t\ttransparent calc( 50% - .55rem + 2px ) calc( 50% - 1px ),\n\t\tvar(--bog_molefy_green) calc( 50% - 1px ) calc( 50% + 1px ),\n\t\ttransparent calc( 50% + 1px ) calc( 50% + .55rem - 2px ),\n\t\tvar(--bog_molefy_green) calc( 50% + .55rem - 2px ) calc( 50% + .55rem ),\n\t\ttransparent calc( 50% + .55rem )\n\t);\n}\n\n[bog_molefy_app_balance] {\n\tbackground: var(--bog_molefy_green);\n\tborder-bottom: 3px solid var(--bog_molefy_ink);\n\tborder-right: 2px solid var(--bog_molefy_ink);\n\ttransition: background .2s;\n}\n\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f28682;\n\tborder-color: #d86a66;\n}\n\n[bog_molefy_app_minus],\n[bog_molefy_app_plus] {\n\tbackground: var(--mol_theme_back);\n\ttransition: transform .12s ease-out, background .15s;\n}\n\n[bog_molefy_app_minus]:active,\n[bog_molefy_app_plus]:active,\n[bog_molefy_app_balance]:active {\n\ttransform: scale( .94 );\n}\n\n[bog_molefy_app_minus]:hover,\n[bog_molefy_app_plus]:hover {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_group] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n\tcolor: var(--mol_theme_shade);\n\tpadding-top: .6rem;\n\tpadding-bottom: .6rem;\n}\n\n[bog_molefy_app_group] [mol_check_expand] [mol_icon_chevron] {\n\ttransition: transform .2s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_app_group_ops] {\n\tanimation: bog_molefy_drop .2s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_group_sum][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_op_sum][bog_molefy_app_negative=\"true\"] {\n\tcolor: #f07b76;\n}\n\n[bog_molefy_app_group_op_dot][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f07b76;\n}\n\n[bog_molefy_app_wait_logo] {\n\tanimation: bog_molefy_pulse 1.2s ease-in-out infinite alternate;\n}\n\n[bog_molefy_app_wait] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n\toverflow-x: hidden;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n\n@keyframes bog_molefy_pulse {\n\tfrom { opacity: .55; transform: scale( .94 ) }\n}\n\n@keyframes bog_molefy_fade {\n\tfrom { opacity: 0 }\n}\n\n@keyframes bog_molefy_fade_out {\n\tto { opacity: 0 }\n}\n\n@keyframes bog_molefy_rise {\n\tfrom { transform: translateY( 1.5rem ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drop {\n\tfrom { transform: scaleY( .9 ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_drawer_left_out {\n\tto { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right_out {\n\tto { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_from_right_0 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_right_1 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_0 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_1 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@media ( prefers-reduced-motion: reduce ) {\n\t[bog_molefy_app] * {\n\t\tanimation-duration: 1ms !important;\n\t\ttransition-duration: 1ms !important;\n\t}\n}\n");
+    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 145deg;\n\t--bog_molefy_green: #7bc995;\n\t--bog_molefy_light: #92dbaa;\n\t--bog_molefy_ink: #5fb882;\n\t--bog_molefy_mint: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\t--bog_molefy_top: env( safe-area-inset-top, 0px );\n\t--bog_molefy_bottom: env( safe-area-inset-bottom, 0px );\n\t--bog_molefy_head: calc( 4rem + var(--bog_molefy_top) );\n\t--bog_molefy_ease: cubic-bezier( .2, .8, .2, 1 );\n\tbackground: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );\n\theight: 100%;\n\t-webkit-tap-highlight-color: transparent;\n}\n\nhtml:has( [bog_molefy_app] ) {\n\tbackground: #7bc995;\n}\n\nbody:has( > [bog_molefy_app] ) {\n\tbackground: linear-gradient( #7bc995 0 50%, #f0fcf4 50% );\n}\n\n@media ( max-width: 48rem ) {\n\t[bog_molefy_app] {\n\t\tbackground: var(--bog_molefy_mint);\n\t}\n\t[bog_molefy_app_frame] {\n\t\tbox-shadow: none;\n\t}\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tbox-shadow: none;\n\tborder-radius: 0;\n\tpadding-top: calc( var(--mol_gap_block) + var(--bog_molefy_top) );\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app] [mol_page_head] *,\n[bog_molefy_settings] [mol_page_body] * {\n\ttext-shadow: none;\n\tfilter: none;\n}\n\n[bog_molefy_app] [mol_page_foot] {\n\tborder-radius: 0;\n}\n\n[bog_molefy_app_main] > [mol_page_head] {\n\theight: var(--bog_molefy_head);\n\tbox-sizing: border-box;\n\tposition: relative;\n\tz-index: 3;\n\tflex-wrap: nowrap;\n}\n\n[bog_molefy_app_main] > [mol_page_foot] {\n\tpadding-bottom: calc( 1rem + var(--bog_molefy_bottom) );\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon]:not([mol_icon_dots_vertical]) > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .9px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon] {\n\twidth: 1.6rem;\n\theight: 1.6rem;\n}\n\n[bog_molefy_app_logo] {\n\tfont-family: 'Snell Roundhand', 'Pacifico', 'Segoe Script', 'Brush Script MT', cursive;\n\tfont-weight: 900;\n\tletter-spacing: .02em;\n}\n\n[bog_molefy_app_frame] > [mol_page]:not([bog_molefy_app_settings]) > [mol_page_body],\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbackground: var(--bog_molefy_mint);\n\tbox-shadow: none;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page] {\n\tz-index: 4;\n\tanimation: bog_molefy_rise .26s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_shade] {\n\ttop: var(--bog_molefy_head);\n\tbackground: #00000059;\n\tz-index: 1;\n\tanimation: bog_molefy_fade .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\ttop: var(--bog_molefy_head);\n\tbottom: 0;\n\twidth: 55%;\n\tmin-width: 14rem;\n\ttransition: transform .2s var(--bog_molefy_ease);\n\tbox-shadow: 0 0 1rem #00000026;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu][bog_molefy_swipe_dragging=\"true\"],\n[bog_molefy_app_frame] > [bog_molefy_app_settings][bog_molefy_swipe_dragging=\"true\"] {\n\ttransition: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] > [mol_page_head],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n\tanimation: bog_molefy_drawer_left .24s var(--bog_molefy_ease);\n\ttransform: translateX( min( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\tanimation: bog_molefy_drawer_right .24s var(--bog_molefy_ease);\n\ttransform: translateX( max( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"menu\"] > [bog_molefy_app_menu] {\n\tanimation: bog_molefy_drawer_left_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"settings\"] > [bog_molefy_app_settings] {\n\tanimation: bog_molefy_drawer_right_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame]:not([bog_molefy_app_leaving=\"\"]) > [bog_molefy_app_shade] {\n\tanimation: bog_molefy_fade_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_main_body_content] {\n\ttransform: translateX( var(--bog_molefy_drag, 0px) );\n\ttransition: transform .22s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\ttransition: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\tanimation: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_listed=\"true\"] [bog_molefy_app_groups],\n[bog_molefy_app_main]:not([bog_molefy_app_listed=\"true\"]) [bog_molefy_app_ring] {\n\tanimation: bog_molefy_fade .25s ease-out;\n}\n\n[bog_molefy_app_account_pick] > [mol_check] {\n\twidth: 100%;\n\tjustify-content: flex-start;\n\tpadding: .5rem .75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_account_pick] [mol_pop_bubble] {\n\tborder-radius: .25rem;\n\tbox-shadow: 0 .25rem 1rem #00000030;\n\tbackground: var(--mol_theme_back);\n\tanimation: bog_molefy_drop .16s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_account]:hover,\n[bog_molefy_app_account][mol_link_current=\"true\"] {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_period] > [mol_check],\n[bog_molefy_app_date] {\n\tjustify-content: center;\n\tmin-height: 2.75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text);\n\tfont-size: 1.1rem;\n\ttransition: background .15s, color .15s;\n}\n\n[bog_molefy_app_date] {\n\talign-self: stretch;\n\t--mol_theme_control: var(--mol_theme_text);\n}\n\n[bog_molefy_app_period] > [mol_check][mol_check_checked=\"true\"] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 2px solid var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_menu_tools] {\n\topacity: .7;\n}\n\n[bog_molefy_app_period_title] {\n\tcolor: var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_prev],\n[bog_molefy_app_next] {\n\tcolor: var(--bog_molefy_ink);\n\tfont-size: 1.1rem;\n\tbackground: transparent;\n}\n\n[bog_molefy_app_list_left],\n[bog_molefy_app_list_right] {\n\tflex-direction: column;\n\tjustify-content: center;\n\talign-items: stretch;\n\tgap: .4rem;\n}\n\n[bog_molefy_app_list_left] > [mol_view],\n[bog_molefy_app_list_right] > [mol_view] {\n\tflex: none;\n\theight: 2px;\n\tborder-radius: 1px;\n\tbackground: var(--bog_molefy_green);\n}\n\n[bog_molefy_app_sort] {\n\tcolor: var(--bog_molefy_green);\n}\n\n[bog_molefy_app_sort] > [mol_icon] > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .9px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_balance] {\n\tbackground: var(--bog_molefy_green);\n\tborder-bottom: 3px solid var(--bog_molefy_ink);\n\tborder-right: 2px solid var(--bog_molefy_ink);\n\ttransition: background .2s;\n}\n\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f28682;\n\tborder-color: #d86a66;\n}\n\n[bog_molefy_app_minus],\n[bog_molefy_app_plus] {\n\tbackground: var(--mol_theme_back);\n\ttransition: transform .12s ease-out, background .15s;\n}\n\n[bog_molefy_app_minus]:active,\n[bog_molefy_app_plus]:active,\n[bog_molefy_app_balance]:active {\n\ttransform: scale( .94 );\n}\n\n[bog_molefy_app_minus]:hover,\n[bog_molefy_app_plus]:hover {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_group] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n\tcolor: var(--mol_theme_shade);\n\tpadding-top: .6rem;\n\tpadding-bottom: .6rem;\n}\n\n[bog_molefy_app_group] [mol_check_expand] [mol_icon_chevron] {\n\ttransition: transform .2s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_app_group_ops] {\n\tanimation: bog_molefy_drop .2s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_group_sum][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_op_sum][bog_molefy_app_negative=\"true\"] {\n\tcolor: #f07b76;\n}\n\n[bog_molefy_app_group_op_dot][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f07b76;\n}\n\n[bog_molefy_app_wait_logo] {\n\tanimation: bog_molefy_pulse 1.2s ease-in-out infinite alternate;\n}\n\n[bog_molefy_app_wait] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n\toverflow-x: hidden;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n\n@keyframes bog_molefy_pulse {\n\tfrom { opacity: .55; transform: scale( .94 ) }\n}\n\n@keyframes bog_molefy_fade {\n\tfrom { opacity: 0 }\n}\n\n@keyframes bog_molefy_fade_out {\n\tto { opacity: 0 }\n}\n\n@keyframes bog_molefy_rise {\n\tfrom { transform: translateY( 1.5rem ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drop {\n\tfrom { transform: scaleY( .9 ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_drawer_left_out {\n\tto { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right_out {\n\tto { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_from_right_0 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_right_1 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_0 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_1 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@media ( prefers-reduced-motion: reduce ) {\n\t[bog_molefy_app] * {\n\t\tanimation-duration: 1ms !important;\n\t\ttransition-duration: 1ms !important;\n\t}\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -49314,8 +49472,12 @@ var $;
                 position: 'relative',
                 overflow: { x: 'hidden', y: 'hidden' },
                 width: '100%',
-                maxWidth: rem(28),
                 height: '100%',
+                '@media': {
+                    '(min-width: 48rem)': {
+                        maxWidth: rem(28),
+                    },
+                },
             },
             Wait: {
                 flex: { grow: 1 },
@@ -49460,6 +49622,27 @@ var $;
                 width: rem(3),
                 height: rem(2.5),
                 padding: 0,
+            },
+            Sort: {
+                flex: { shrink: 0 },
+                width: rem(3),
+                height: rem(2.5),
+                padding: 0,
+                justify: { content: 'center' },
+                align: { items: 'center' },
+            },
+            Sort_day_icon: {
+                width: rem(2),
+                height: rem(2),
+            },
+            Sort_category_icon: {
+                width: rem(2),
+                height: rem(2),
+            },
+            Group_op_icon: {
+                flex: { shrink: 0 },
+                width: rem(1.75),
+                height: rem(1.75),
             },
             Balance: {
                 flex: { grow: 1 },
