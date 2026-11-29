@@ -161,11 +161,14 @@ $bog_molefy_app $mol_view
 			<= Budget $mol_paragraph
 				title <= budget_text \
 			<= Balance_row $mol_view
-				sub /
+				sub <= balance_row /
 					<= List_left $mol_link
 						hint <= list_hint @ \Список операций
 						arg <= view_arg *
 						sub /
+							<= List_left_top $mol_view
+							<= List_left_middle $mol_view
+							<= List_left_bottom $mol_view
 					<= Balance $mol_link
 						attr *
 							^
@@ -181,10 +184,19 @@ $bog_molefy_app $mol_view
 						hint <= list_hint
 						arg <= view_arg
 						sub /
+							<= List_right_top $mol_view
+							<= List_right_middle $mol_view
+							<= List_right_bottom $mol_view
+					<= Sort $mol_button_minor
+						hint <= sort_hint \
+						click? <=> sort_toggle? null
+						sub <= sort_sub /
+							<= Sort_day_icon $mol_icon_sort_calendar_descending
+							<= Sort_category_icon $mol_icon_tag
 			<= Groups $mol_list
 				rows <= group_rows /
 					<= Group* $mol_expander
-						label /
+						label <= group_label* /
 							<= Group_icon* $bog_molefy_icon
 								name <= group_icon* \
 								style *
@@ -224,7 +236,12 @@ $bog_molefy_app $mol_view
 							<= Plus_icon $mol_icon_plus
 	Group_op* $mol_link
 		arg <= op_arg* *
-		sub /
+		sub <= group_op_sub* /
+			<= Group_op_icon* $bog_molefy_icon
+				name <= op_icon* \
+				style *
+					^
+					color <= op_color* \
 			<= Group_op_dot* $mol_view
 				attr *
 					^

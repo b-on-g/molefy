@@ -21,7 +21,7 @@ body:has( > [bog_molefy_app] ) {
 	background: linear-gradient( #7bc995 0 50%, #f0fcf4 50% );
 }
 
-@media ( max-width: 30rem ) {
+@media ( max-width: 48rem ) {
 	[bog_molefy_app] {
 		background: var(--bog_molefy_mint);
 	}
@@ -257,16 +257,29 @@ body:has( > [bog_molefy_app] ) {
 
 [bog_molefy_app_list_left],
 [bog_molefy_app_list_right] {
-	background: linear-gradient(
-		to bottom,
-		transparent 0 calc( 50% - .55rem ),
-		var(--bog_molefy_green) calc( 50% - .55rem ) calc( 50% - .55rem + 2px ),
-		transparent calc( 50% - .55rem + 2px ) calc( 50% - 1px ),
-		var(--bog_molefy_green) calc( 50% - 1px ) calc( 50% + 1px ),
-		transparent calc( 50% + 1px ) calc( 50% + .55rem - 2px ),
-		var(--bog_molefy_green) calc( 50% + .55rem - 2px ) calc( 50% + .55rem ),
-		transparent calc( 50% + .55rem )
-	);
+	flex-direction: column;
+	justify-content: center;
+	align-items: stretch;
+	gap: .4rem;
+}
+
+[bog_molefy_app_list_left] > [mol_view],
+[bog_molefy_app_list_right] > [mol_view] {
+	flex: none;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--bog_molefy_green);
+}
+
+[bog_molefy_app_sort] {
+	color: var(--bog_molefy_green);
+}
+
+[bog_molefy_app_sort] > [mol_icon] > path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: .9px;
+	stroke-linejoin: round;
 }
 
 [bog_molefy_app_balance] {

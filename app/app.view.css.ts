@@ -9,8 +9,12 @@ namespace $.$$ {
 			position: 'relative',
 			overflow: { x: 'hidden', y: 'hidden' },
 			width: '100%',
-			maxWidth: rem(28),
 			height: '100%',
+			'@media': {
+				'(min-width: 48rem)': {
+					maxWidth: rem(28),
+				},
+			},
 		},
 		Wait: {
 			flex: { grow: 1 },
@@ -155,6 +159,27 @@ namespace $.$$ {
 			width: rem(3),
 			height: rem(2.5),
 			padding: 0,
+		},
+		Sort: {
+			flex: { shrink: 0 },
+			width: rem(3),
+			height: rem(2.5),
+			padding: 0,
+			justify: { content: 'center' },
+			align: { items: 'center' },
+		},
+		Sort_day_icon: {
+			width: rem(2),
+			height: rem(2),
+		},
+		Sort_category_icon: {
+			width: rem(2),
+			height: rem(2),
+		},
+		Group_op_icon: {
+			flex: { shrink: 0 },
+			width: rem(1.75),
+			height: rem(1.75),
 		},
 		Balance: {
 			flex: { grow: 1 },

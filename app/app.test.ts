@@ -109,6 +109,29 @@ namespace $ {
 			$mol_assert_equal( app.main_body(), [ app.Period_bar(), app.Ring(), app.Balance_row() ] )
 		},
 
+		'list sorts by categories or by days'( $ ) {
+			const app = app_make( $ )
+			app.day( '2025-03-10' )
+			const entry = app.Entry( 'out::' ) as $$.$bog_molefy_entry
+			entry.day( '2025-03-02' )
+			spend( app, 'out::', '100', 'food' )
+			entry.day( '2025-03-05' )
+			spend( app, 'out::', '30', 'food' )
+			spend( app, 'out::', '20', 'taxi' )
+			$.$mol_state_arg.dict( app.view_arg() )
+
+			$mol_assert_equal( app.group_rows(), [ app.Group( 'food' ), app.Group( 'taxi' ) ] )
+			$mol_assert_equal( app.group_total( 'food' ), -13000 )
+			$mol_assert_equal( app.balance_row(), [ app.List_left(), app.Balance(), app.Sort() ] )
+
+			app.sort_toggle()
+			$mol_assert_equal( app.group_rows(), [ app.Group( '2025-03-05' ), app.Group( '2025-03-02' ) ] )
+			$mol_assert_equal( app.group_total( '2025-03-05' ), -5000 )
+			$mol_assert_equal( app.group_count( '2025-03-05' ), '2' )
+			app.sort_toggle()
+			$mol_assert_equal( app.by_day(), false )
+		},
+
 		'balance lines switch ring to list and back'( $ ) {
 			const app = app_make( $ )
 			$.$mol_state_arg.dict( app.view_arg() )

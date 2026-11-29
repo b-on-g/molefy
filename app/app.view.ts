@@ -421,19 +421,56 @@ namespace $.$$ {
 			return $bog_molefy_money( this.Book().balance([ id, '9999-12-31' ]), cur )
 		}
 
+		by_day() {
+			return this.arg( 'sort' ) === 'day'
+		}
+
+		@ $mol_action
+		sort_toggle() {
+			this.$.$mol_state_arg.value( 'sort', this.by_day() ? null : 'day' )
+		}
+
+		sort_hint() {
+			return this.by_day() ? 'По категориям' : 'По дням'
+		}
+
+		sort_sub() {
+			return [ this.by_day() ? this.Sort_category_icon() : this.Sort_day_icon() ]
+		}
+
+		balance_row() {
+			return [ this.List_left(), this.Balance(), this.listed() ? this.Sort() : this.List_right() ]
+		}
+
 		@ $mol_mem
 		groups() {
 			const groups = new Map< string, string[] >()
+			const by_day = this.by_day()
 			for( const [ id, op ] of this.ops() ) {
-				const key = op.to === undefined ? op.category : 'transfer'
+				const key = by_day ? op.day : op.to === undefined ? op.category : 'transfer'
 				groups.set( key, [ ... groups.get( key ) ?? [], id ] )
 			}
 			return groups
 		}
 
+		@ $mol_mem_key
+		group_total( id: string ) {
+			return ( this.groups().get( id ) ?? [] ).reduce( ( sum, op_id )=> {
+				const op = this.op_index().get( op_id )
+				return op && op.to === undefined ? sum + this.op_value( op ) : sum
+			}, 0 )
+		}
+
 		group_rows() {
-			const size = ( id: string )=> Math.abs( this.category_sums().get( id ) ?? 0 )
-			return [ ... this.groups().keys() ].sort( ( a, b )=> size( b ) - size( a ) ).map( id => this.Group( id ) )
+			const keys = [ ... this.groups().keys() ]
+			if( this.by_day() ) return keys.sort().reverse().map( id => this.Group( id ) )
+			const size = ( id: string )=> Math.abs( this.group_total( id ) )
+			return keys.sort( ( a, b )=> size( b ) - size( a ) ).map( id => this.Group( id ) )
+		}
+
+		group_label( id: string ) {
+			const tail = [ this.Group_name( id ), this.Group_count( id ), this.Group_sum( id ) ]
+			return this.by_day() ? tail : [ this.Group_icon( id ), ... tail ]
 		}
 
 		group_icon( id: string ) {
@@ -446,6 +483,7 @@ namespace $.$$ {
 		}
 
 		group_ink( id: string ) {
+			if( this.by_day() ) return ''
 			return $bog_molefy_icon_ink( this.group_icon( id ) )
 		}
 
@@ -454,6 +492,10 @@ namespace $.$$ {
 		}
 
 		group_name( id: string ) {
+			if( this.by_day() ) {
+				const text = new $mol_time_moment( id ).toString( 'D Month, WD', 'ru' )
+				return text[0].toUpperCase() + text.slice( 1 )
+			}
 			if( id === 'transfer' ) return 'Переводы'
 			return this.Book().categories().get( id )?.name ?? 'Без категории'
 		}
@@ -463,12 +505,18 @@ namespace $.$$ {
 		}
 
 		group_sum( id: string ) {
-			if( id === 'transfer' ) return ''
-			return this.money( this.category_sums().get( id ) ?? 0 )
+			if( id === 'transfer' && !this.by_day() ) return ''
+			return this.money( this.group_total( id ) )
 		}
 
 		group_minus( id: string ) {
-			return ( this.category_sums().get( id ) ?? 0 ) < 0
+			return this.group_total( id ) < 0
+		}
+
+		group_op_sub( id: string ) {
+			return this.by_day()
+				? [ this.Group_op_icon( id ), this.Group_op_sum( id ), this.Group_op_note( id ) ]
+				: [ this.Group_op_dot( id ), this.Group_op_sum( id ), this.Group_op_note( id ), this.Group_op_day( id ) ]
 		}
 
 		group_ops( id: string ) {
@@ -480,7 +528,9 @@ namespace $.$$ {
 		}
 
 		op_note( id: string ) {
-			return this.op_index().get( id )?.note ?? ''
+			const op = this.op_index().get( id )
+			if( !op ) return ''
+			return this.by_day() ? [ this.op_name( op ), op.note ].filter( Boolean ).join( ', ' ) : op.note
 		}
 
 		op_day( id: string ) {
