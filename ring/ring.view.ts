@@ -108,16 +108,16 @@ namespace $.$$ {
 
 		line_clear( id: string ) {
 			const [ from, size ] = this.arc_range( id )
-			const [ x, y ] = this.point( from + size / 2, 28 )
+			const [ x, y ] = this.point( from + size / 2, 32 )
 			const [ left, top ] = this.spot_place( id )
 			return Array.from( { length: 20 }, ( _, step )=> step / 20 ).every( part =>
-				Math.hypot( x + ( left - x ) * part - 50, y + ( top * this.aspect() - y ) * part - this.middle() ) >= 27.5
+				Math.hypot( x + ( left - x ) * part - 50, y + ( top * this.aspect() - y ) * part - this.middle() ) >= 31.5
 			)
 		}
 
 		line_geometry( id: string ) {
 			const [ from, size ] = this.arc_range( id )
-			const [ x, y ] = this.point( from + size / 2, 27 )
+			const [ x, y ] = this.point( from + size / 2, 31 )
 			const [ left, top ] = this.spot_place( id )
 			const [ dx, dy ] = [ left - x, top * this.aspect() - y ]
 			const keep = Math.max( 0, 1 - 8 / Math.hypot( dx, dy ) )

@@ -1,26 +1,83 @@
 [bog_molefy_app] {
-	--mol_theme_hue: 155deg;
+	--mol_theme_hue: 145deg;
+	--bog_molefy_green: #7bc995;
+	--bog_molefy_mint: color-mix( in srgb, #7bc995 12%, var(--mol_theme_back) );
 }
 
 [bog_molefy_app] [mol_page_head] {
-	background: #3f9c7d;
+	background: color-mix( in srgb, var(--bog_molefy_green) 90%, var(--mol_theme_back) );
 	color: white;
+	box-shadow: none;
 	--mol_theme_text: white;
 	--mol_theme_control: white;
 	--mol_theme_current: white;
 	--mol_theme_shade: white;
 }
 
-[bog_molefy_app_main_body] {
-	background: color-mix( in srgb, #3f9c7d 8%, transparent );
+[bog_molefy_app_frame] > [mol_page] > [mol_page_body],
+[bog_molefy_app_main] > [mol_page_foot] {
+	background: var(--bog_molefy_mint);
 }
 
-[bog_molefy_app_balance][bog_molefy_app_minus="true"] {
-	background: #d9534f;
+[bog_molefy_app_main] > [mol_page_foot] {
+	box-shadow: none;
+}
+
+[bog_molefy_app_balance] {
+	background: var(--bog_molefy_green);
+	border-bottom: 3px solid color-mix( in srgb, var(--bog_molefy_green) 70%, black );
+}
+
+[bog_molefy_app_balance][bog_molefy_app_negative="true"] {
+	background: #f28682;
+	border-bottom-color: color-mix( in srgb, #f28682 70%, black );
+}
+
+[bog_molefy_app_balance_row]::before,
+[bog_molefy_app_balance_row]::after {
+	content: '';
+	flex: 0 0 2.5rem;
+	height: .8rem;
+	background: repeating-linear-gradient(
+		to bottom,
+		var(--bog_molefy_green) 0 1px,
+		transparent 1px calc( .4rem - 1px ),
+		var(--bog_molefy_green) calc( .4rem - 1px ) .4rem
+	);
+}
+
+[bog_molefy_app_minus],
+[bog_molefy_app_plus] {
+	background: var(--mol_theme_back);
+}
+
+[bog_molefy_app_minus]:hover,
+[bog_molefy_app_plus]:hover {
+	background: var(--bog_molefy_mint);
+}
+
+[bog_molefy_app_group_sum][bog_molefy_app_negative="true"] {
+	color: #f07b76;
+}
+
+[bog_molefy_app_group] [mol_check_expand] {
+	flex-grow: 1;
+	align-items: center;
+	color: var(--mol_theme_shade);
+}
+
+[bog_molefy_app_op] {
+	color: var(--mol_theme_shade);
+}
+
+[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {
+	display: flex;
+	flex-grow: 1;
+	align-items: center;
 }
 
 [bog_molefy_app] {
-	background: color-mix( in srgb, #3f9c7d 30%, var(--mol_theme_back) );
+	background: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );
 	height: 100%;
 }
 
@@ -65,8 +122,21 @@
 	animation-name: bog_molefy_drawer_right;
 }
 
+[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_body] {
+	background: var(--bog_molefy_green);
+	--mol_theme_text: white;
+	--mol_theme_shade: #ffffffcc;
+	color: white;
+}
+
 [bog_molefy_app_period_title] {
-	font-weight: bold;
+	color: #3daa6a;
+}
+
+[bog_molefy_app_prev],
+[bog_molefy_app_next] {
+	color: var(--bog_molefy_green);
+	opacity: .6;
 }
 
 @keyframes bog_molefy_drawer_left {

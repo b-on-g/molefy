@@ -356,9 +356,31 @@ namespace $.$$ {
 			return [ ... this.groups().keys() ].sort( ( a, b )=> size( b ) - size( a ) ).map( id => this.Group( id ) )
 		}
 
-		group_title( id: string ) {
-			if( id === 'transfer' ) return `Переводы (${ this.groups().get( id )?.length ?? 0 })`
-			return `${ this.Book().categories().get( id )?.name ?? 'Без категории' } ${ this.money( this.category_sums().get( id ) ?? 0 ) }`
+		group_icon( id: string ) {
+			if( id === 'transfer' ) return 'transfer'
+			return this.Book().categories().get( id )?.icon ?? 'tag'
+		}
+
+		group_color( id: string ) {
+			return $bog_molefy_icon_color( this.group_icon( id ) )
+		}
+
+		group_name( id: string ) {
+			if( id === 'transfer' ) return 'Переводы'
+			return this.Book().categories().get( id )?.name ?? 'Без категории'
+		}
+
+		group_count( id: string ) {
+			return String( this.groups().get( id )?.length ?? 0 )
+		}
+
+		group_sum( id: string ) {
+			if( id === 'transfer' ) return ''
+			return this.money( this.category_sums().get( id ) ?? 0 )
+		}
+
+		group_minus( id: string ) {
+			return ( this.category_sums().get( id ) ?? 0 ) < 0
 		}
 
 		group_ops( id: string ) {

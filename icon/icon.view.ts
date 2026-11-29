@@ -39,9 +39,16 @@ namespace $ {
 		return ( icons[ name as keyof typeof icons ] ?? icons.tag ).make({}).path()
 	}
 
+	const colors: Record< string, string > = {
+		food: '#ee7fab', home: '#5ba9dd', car: '#6f7f9c', cafe: '#6cc493', bus: '#ef7a74', hygiene: '#56789f', fun: '#eb9a3f', sport: '#5fbca2',
+		taxi: '#dc9c12', health: '#e14848', clothes: '#a865cf', phone: '#a984ad', gift: '#bf9a9a', pet: '#5fc792', cash: '#4f9a52', bill: '#d9a90f',
+	}
+
+	const palette = [ '#ee7fab', '#5ba9dd', '#6f7f9c', '#ef7a74', '#dc9c12', '#6cc493', '#a865cf', '#eb9a3f', '#56789f', '#e14848', '#5fbca2', '#a984ad' ]
+
 	export function $bog_molefy_icon_color( name: string ) {
 		const index = Math.max( 0, $bog_molefy_icon_names.indexOf( name ) )
-		return `hsl( ${ index * 137 % 360 } 55% 50% )`
+		return colors[ name ] ?? palette[ index % palette.length ]
 	}
 
 }

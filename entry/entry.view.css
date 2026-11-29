@@ -1,0 +1,17 @@
+[bog_molefy_entry_amount_row] {
+	background: #7bc995;
+	border-bottom: 3px solid color-mix( in srgb, #7bc995 70%, black );
+	--mol_theme_text: white;
+	--mol_theme_shade: #ffffffaa;
+}
+
+[bog_molefy_entry_key],
+[bog_molefy_entry_choose] {
+	background: transparent;
+	color: var(--mol_theme_text);
+}
+
+[bog_molefy_entry_key]:hover,
+[bog_molefy_entry_choose]:hover {
+	background: color-mix( in srgb, #7bc995 15%, transparent );
+}

@@ -1,9 +1,11 @@
 namespace $.$$ {
 
+	const { rem } = $mol_style_unit
+
 	$mol_style_define( $bog_molefy_ring, {
 		position: 'relative',
 		flex: { grow: 1 },
-		minHeight: '22rem',
+		minHeight: rem(22),
 		width: '100%',
 		alignSelf: 'center',
 		Chart: {
@@ -14,12 +16,12 @@ namespace $.$$ {
 		},
 		Arc: {
 			fill: 'none',
-			strokeWidth: '9px',
+			strokeWidth: '14px',
 		},
 		Line: {
 			fill: 'none',
-			strokeWidth: '.5px',
-			opacity: .6,
+			strokeWidth: '.4px',
+			opacity: .8,
 		},
 		Center: {
 			position: 'absolute',
@@ -31,11 +33,14 @@ namespace $.$$ {
 			pointerEvents: 'none',
 		},
 		Income: {
-			color: '#2f9e6e',
+			color: '#3daa6a',
+			font: { size: rem(1.3) },
+			padding: 0,
 		},
 		Expense: {
-			color: '#d9534f',
-			font: { weight: 'bold' },
+			color: '#c8605c',
+			font: { size: rem(1.3) },
+			padding: 0,
 		},
 		Spot: {
 			position: 'absolute',
@@ -44,18 +49,19 @@ namespace $.$$ {
 			align: { items: 'center' },
 			justify: { content: 'center' },
 			padding: 0,
-			minWidth: '2.75rem',
-			minHeight: '3rem',
+			minWidth: rem(3.5),
+			minHeight: rem(4),
 			gap: 0,
+			background: { color: 'transparent' },
 		},
 		Spot_icon: {
-			width: '1.75rem',
-			height: '1.75rem',
+			width: rem(2.6),
+			height: rem(2.6),
 		},
 		Spot_share: {
-			font: { size: '.75rem' },
-			minHeight: '1rem',
-			lineHeight: '1rem',
+			font: { size: rem(.95) },
+			minHeight: rem(1.25),
+			lineHeight: rem(1.25),
 		},
 	} )
 
