@@ -69,6 +69,8 @@ $mol_button_minor $mol_button_typed
 $bog_molefy_swipe $mol_plugin
 	to_left? null
 	to_right? null
+	to_up? null
+	to_down? null
 	drag? 0
 	attr *
 		^
@@ -84,6 +86,8 @@ $bog_molefy_swipe $mol_plugin
 		pointermove? <=> move? null
 		pointerup? <=> end? null
 		pointercancel? <=> cancel? null
+		touchstart? <=> touch_start? null
+		touchend? <=> touch_end? null
 
 $mol_button_major $mol_button_minor
 	theme \$mol_theme_base
@@ -750,7 +754,12 @@ $bog_molefy_ring $mol_view
 	parts /$bog_molefy_ring_part
 	income \
 	expense \
+	currency \
 	pick? \
+	selected? \
+	attr *
+		^
+		bog_molefy_ring_chosen <= chosen false
 	sub /
 		<= Chart $mol_svg_root
 			view_box <= view_box \
@@ -762,6 +771,12 @@ $bog_molefy_ring $mol_view
 						stroke <= part_color* \
 				<= Arc* $mol_svg_path
 					geometry <= arc_geometry* \
+					attr *
+						^
+						bog_molefy_ring_current <= part_current* false
+					event *
+						^
+						click? <=> arc_pick*? null
 					style *
 						^
 						stroke <= part_color* \
@@ -773,16 +788,28 @@ $bog_molefy_ring $mol_view
 				<= Hollow $mol_svg_path
 					geometry <= hollow_geometry \
 		<= Center $mol_view
-			sub /
+			sub <= center /
 				<= Income $bog_molefy_amount
 					value <= income
 				<= Expense $bog_molefy_amount
 					value <= expense
+				<= Choice $mol_button_minor
+					hint @ \Снять выбор
+					click? <=> unselect? null
+					sub /
+						<= Choice_name $mol_view
+							sub /
+								<= choice_name \
+						<= Choice_sum $bog_molefy_amount
+							value <= choice_sum \
 		<= Spots $mol_view
 			sub <= spots /
 				<= Spot* $mol_button_minor
 					hint <= part_name* \
 					click? <=> part_pick*? null
+					attr *
+						^
+						bog_molefy_ring_current <= part_current*
 					style *
 						^
 						left <= spot_left* \
@@ -1531,9 +1558,9 @@ $bog_molefy_app $mol_view
 					<= Menu_icon $mol_icon_filter
 			<= Account_title $mol_view
 				sub /
-					<= Logo $mol_view
-						sub /
-							<= title
+					<= Logo $mol_image
+						uri \bog/molefy/assets/wordmark.png
+						title <= title
 					<= Account_name_head $mol_view
 						sub /
 							<= account_title
@@ -1556,6 +1583,8 @@ $bog_molefy_app $mol_view
 			<= Main_swipe $bog_molefy_swipe
 				to_left? <=> next? null
 				to_right? <=> prev? null
+				to_up? <=> list_show? null
+				to_down? <=> list_hide? null
 		body <= main_body /
 			<= Seed $mol_button_major
 				title @ \Начать с готовыми счетами
@@ -1577,6 +1606,7 @@ $bog_molefy_app $mol_view
 				parts <= parts /$bog_molefy_ring_part
 				income <= income_text \
 				expense <= expense_text \
+				currency <= currency \
 				pick? <=> part_pick? \
 			<= Budget $mol_paragraph
 				title <= budget_text \

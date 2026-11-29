@@ -15897,11 +15897,27 @@ var $;
 			if(next !== undefined) return next;
 			return null;
 		}
+		touch_start(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		touch_end(next){
+			if(next !== undefined) return next;
+			return null;
+		}
 		to_left(next){
 			if(next !== undefined) return next;
 			return null;
 		}
 		to_right(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		to_up(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		to_down(next){
 			if(next !== undefined) return next;
 			return null;
 		}
@@ -15926,7 +15942,9 @@ var $;
 				"pointerdown": (next) => (this.start(next)), 
 				"pointermove": (next) => (this.move(next)), 
 				"pointerup": (next) => (this.end(next)), 
-				"pointercancel": (next) => (this.cancel(next))
+				"pointercancel": (next) => (this.cancel(next)), 
+				"touchstart": (next) => (this.touch_start(next)), 
+				"touchend": (next) => (this.touch_end(next))
 			};
 		}
 	};
@@ -15934,8 +15952,12 @@ var $;
 	($mol_mem(($.$bog_molefy_swipe.prototype), "move"));
 	($mol_mem(($.$bog_molefy_swipe.prototype), "end"));
 	($mol_mem(($.$bog_molefy_swipe.prototype), "cancel"));
+	($mol_mem(($.$bog_molefy_swipe.prototype), "touch_start"));
+	($mol_mem(($.$bog_molefy_swipe.prototype), "touch_end"));
 	($mol_mem(($.$bog_molefy_swipe.prototype), "to_left"));
 	($mol_mem(($.$bog_molefy_swipe.prototype), "to_right"));
+	($mol_mem(($.$bog_molefy_swipe.prototype), "to_up"));
+	($mol_mem(($.$bog_molefy_swipe.prototype), "to_down"));
 	($mol_mem(($.$bog_molefy_swipe.prototype), "drag"));
 
 
@@ -15987,12 +16009,35 @@ var $;
                 this.locked = false;
                 this.drag(0);
                 const x = event.clientX - from.x;
+                if (event.pointerType === 'mouse')
+                    this.vertical(x, event.clientY - from.y, event);
                 if (Math.abs(x) < 48 || Math.abs(x) < Math.abs(event.clientY - from.y) * 2)
                     return;
                 if (x < 0)
                     this.to_left(event);
                 else
                     this.to_right(event);
+            }
+            touch_from = null;
+            touch_start(event) {
+                const touch = event.touches[0];
+                this.touch_from = event.touches.length === 1 && touch ? { x: touch.clientX, y: touch.clientY } : null;
+            }
+            touch_end(event) {
+                const from = this.touch_from;
+                const touch = event.changedTouches[0];
+                this.touch_from = null;
+                if (!from || !touch)
+                    return;
+                this.vertical(touch.clientX - from.x, touch.clientY - from.y, event);
+            }
+            vertical(x, y, event) {
+                if (Math.abs(y) < 60 || Math.abs(y) < Math.abs(x) * 2)
+                    return;
+                if (y > 0)
+                    this.to_down(event);
+                else
+                    this.to_up(event);
             }
             cancel() {
                 this.from = null;
@@ -21830,6 +21875,9 @@ var $;
 
 ;
 	($.$bog_molefy_ring) = class $bog_molefy_ring extends ($.$mol_view) {
+		chosen(){
+			return false;
+		}
 		view_box(){
 			return "";
 		}
@@ -21848,9 +21896,18 @@ var $;
 		arc_geometry(id){
 			return "";
 		}
+		part_current(id){
+			return false;
+		}
+		arc_pick(id, next){
+			if(next !== undefined) return next;
+			return null;
+		}
 		Arc(id){
 			const obj = new this.$.$mol_svg_path();
 			(obj.geometry) = () => ((this.arc_geometry(id)));
+			(obj.attr) = () => ({...(this.$.$mol_svg_path.prototype.attr.call(obj)), "bog_molefy_ring_current": (this.part_current(id))});
+			(obj.event) = () => ({...(this.$.$mol_svg_path.prototype.event.call(obj)), "click": (next) => (this.arc_pick(id, next))});
 			(obj.style) = () => ({...(this.$.$mol_svg_path.prototype.style.call(obj)), "stroke": (this.part_color(id))});
 			return obj;
 		}
@@ -21898,9 +21955,43 @@ var $;
 			(obj.value) = () => ((this.expense()));
 			return obj;
 		}
+		unselect(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		choice_name(){
+			return "";
+		}
+		Choice_name(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.choice_name())]);
+			return obj;
+		}
+		choice_sum(){
+			return "";
+		}
+		Choice_sum(){
+			const obj = new this.$.$bog_molefy_amount();
+			(obj.value) = () => ((this.choice_sum()));
+			return obj;
+		}
+		Choice(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_ring_Choice_hint")));
+			(obj.click) = (next) => ((this.unselect(next)));
+			(obj.sub) = () => ([(this.Choice_name()), (this.Choice_sum())]);
+			return obj;
+		}
+		center(){
+			return [
+				(this.Income()), 
+				(this.Expense()), 
+				(this.Choice())
+			];
+		}
 		Center(){
 			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.Income()), (this.Expense())]);
+			(obj.sub) = () => ((this.center()));
 			return obj;
 		}
 		part_name(id){
@@ -21937,6 +22028,7 @@ var $;
 			const obj = new this.$.$mol_button_minor();
 			(obj.hint) = () => ((this.part_name(id)));
 			(obj.click) = (next) => ((this.part_pick(id, next)));
+			(obj.attr) = () => ({...(this.$.$mol_button_minor.prototype.attr.call(obj)), "bog_molefy_ring_current": (this.part_current(id))});
 			(obj.style) = () => ({
 				...(this.$.$mol_button_minor.prototype.style.call(obj)), 
 				"left": (this.spot_left(id)), 
@@ -21963,9 +22055,19 @@ var $;
 		expense(){
 			return "";
 		}
+		currency(){
+			return "";
+		}
 		pick(next){
 			if(next !== undefined) return next;
 			return "";
+		}
+		selected(next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		attr(){
+			return {...(super.attr()), "bog_molefy_ring_chosen": (this.chosen())};
 		}
 		sub(){
 			return [
@@ -21976,12 +22078,17 @@ var $;
 		}
 	};
 	($mol_mem_key(($.$bog_molefy_ring.prototype), "Line"));
+	($mol_mem_key(($.$bog_molefy_ring.prototype), "arc_pick"));
 	($mol_mem_key(($.$bog_molefy_ring.prototype), "Arc"));
 	($mol_mem_key(($.$bog_molefy_ring.prototype), "Edge"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "Hollow"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "Chart"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "Income"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "Expense"));
+	($mol_mem(($.$bog_molefy_ring.prototype), "unselect"));
+	($mol_mem(($.$bog_molefy_ring.prototype), "Choice_name"));
+	($mol_mem(($.$bog_molefy_ring.prototype), "Choice_sum"));
+	($mol_mem(($.$bog_molefy_ring.prototype), "Choice"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "Center"));
 	($mol_mem_key(($.$bog_molefy_ring.prototype), "part_pick"));
 	($mol_mem_key(($.$bog_molefy_ring.prototype), "Spot_icon"));
@@ -21989,6 +22096,7 @@ var $;
 	($mol_mem_key(($.$bog_molefy_ring.prototype), "Spot"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "Spots"));
 	($mol_mem(($.$bog_molefy_ring.prototype), "pick"));
+	($mol_mem(($.$bog_molefy_ring.prototype), "selected"));
 
 
 ;
@@ -22042,6 +22150,32 @@ var $;
             }
             part_pick(id) {
                 this.pick(id);
+            }
+            selected(next) {
+                const id = next ?? '';
+                return this.used().some(part => part.id === id) ? id : '';
+            }
+            chosen() {
+                return Boolean(this.selected());
+            }
+            part_current(id) {
+                return this.selected() === id;
+            }
+            arc_pick(id) {
+                this.selected(this.selected() === id ? '' : id);
+            }
+            unselect() {
+                this.selected('');
+            }
+            center() {
+                return this.chosen() ? [this.Choice()] : [this.Income(), this.Expense()];
+            }
+            choice_name() {
+                return this.part(this.selected())?.name ?? '';
+            }
+            choice_sum() {
+                const part = this.part(this.selected());
+                return part ? $bog_molefy_money(part.sum, this.currency()) : '';
             }
             arc_range(id) {
                 let from = 0;
@@ -22167,6 +22301,9 @@ var $;
             }
         }
         __decorate([
+            $mol_mem
+        ], $bog_molefy_ring.prototype, "selected", null);
+        __decorate([
             $mol_mem_key
         ], $bog_molefy_ring.prototype, "arc_range", null);
         __decorate([
@@ -22183,7 +22320,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/molefy/ring/ring.view.css", "[bog_molefy_ring_arc] {\n\tfilter: drop-shadow( 0 .4px .4px #00000030 );\n}\n\n[bog_molefy_ring_spot]:hover {\n\tbackground: transparent;\n}\n\n[bog_molefy_ring_spot] {\n\ttransition: transform .12s ease-out;\n}\n\n[bog_molefy_ring_spot]:active {\n\ttransform: translate( -50%, -50% ) scale( .9 );\n}\n\n[bog_molefy_ring_chart] {\n\tanimation: bog_molefy_ring_in .45s cubic-bezier( .2, .8, .2, 1 );\n}\n\n@keyframes bog_molefy_ring_in {\n\tfrom { transform: rotate( -25deg ) scale( .85 ); opacity: 0 }\n}\n");
+    $mol_style_attach("bog/molefy/ring/ring.view.css", "[bog_molefy_ring_arc] {\n\tfilter: drop-shadow( 0 .4px .4px #00000030 );\n}\n\n[bog_molefy_ring_spot]:hover {\n\tbackground: transparent;\n}\n\n[bog_molefy_ring_spot] {\n\ttransition: transform .12s ease-out;\n}\n\n[bog_molefy_ring_spot]:active {\n\ttransform: translate( -50%, -50% ) scale( .9 );\n}\n\n[bog_molefy_ring_arc] {\n\tcursor: pointer;\n\ttransition: opacity .2s, stroke-width .2s;\n}\n\n[bog_molefy_ring_chosen=\"true\"] [bog_molefy_ring_arc]:not([bog_molefy_ring_current=\"true\"]),\n[bog_molefy_ring_chosen=\"true\"] [bog_molefy_ring_edge] {\n\topacity: .5;\n}\n\n[bog_molefy_ring_chosen=\"true\"] [bog_molefy_ring_arc][bog_molefy_ring_current=\"true\"] {\n\tstroke-width: 15.5px;\n}\n\n[bog_molefy_ring_center] {\n\tpointer-events: none;\n}\n\n[bog_molefy_ring_choice] {\n\tpointer-events: auto;\n\tflex-direction: column;\n\talign-items: center;\n\tjustify-content: center;\n\tgap: .15rem;\n\twidth: 31%;\n\taspect-ratio: 1;\n\tborder-radius: 50%;\n\tbackground: #7bc995;\n\tbox-shadow: 0 0 0 .2rem #f0fcf4, 0 0 0 .3rem #7bc995;\n\tcolor: white;\n\tfont-size: 1.05rem;\n\tfont-weight: bold;\n\ttext-align: center;\n\tanimation: bog_molefy_ring_pop .22s cubic-bezier( .2, .8, .2, 1 );\n}\n\n[bog_molefy_ring_choice]:hover {\n\tbackground: #6cc08a;\n}\n\n[bog_molefy_ring_spot][bog_molefy_ring_current=\"true\"]::before {\n\tcontent: '';\n\tposition: absolute;\n\tz-index: -1;\n\ttop: -.1rem;\n\tleft: 50%;\n\twidth: 3.4rem;\n\theight: 3.4rem;\n\ttransform: translateX( -50% );\n\tborder-radius: 50%;\n\tbackground: color-mix( in srgb, currentColor 30%, transparent );\n\tanimation: bog_molefy_ring_pop .22s cubic-bezier( .2, .8, .2, 1 );\n}\n\n@keyframes bog_molefy_ring_pop {\n\tfrom { transform: scale( .6 ); opacity: 0 }\n}\n\n[bog_molefy_ring_spot][bog_molefy_ring_current=\"true\"]::before {\n\tanimation-name: bog_molefy_ring_glow;\n}\n\n@keyframes bog_molefy_ring_glow {\n\tfrom { opacity: 0 }\n}\n\n[bog_molefy_ring_chart] {\n\tanimation: bog_molefy_ring_in .45s cubic-bezier( .2, .8, .2, 1 );\n}\n\n@keyframes bog_molefy_ring_in {\n\tfrom { transform: rotate( -25deg ) scale( .85 ); opacity: 0 }\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -27193,8 +27330,9 @@ var $;
 			return obj;
 		}
 		Logo(){
-			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.title())]);
+			const obj = new this.$.$mol_image();
+			(obj.uri) = () => ("bog/molefy/assets/wordmark.png");
+			(obj.title) = () => ((this.title()));
 			return obj;
 		}
 		Account_name_head(){
@@ -27258,10 +27396,20 @@ var $;
 			if(next !== undefined) return next;
 			return null;
 		}
+		list_show(next){
+			if(next !== undefined) return next;
+			return null;
+		}
+		list_hide(next){
+			if(next !== undefined) return next;
+			return null;
+		}
 		Main_swipe(){
 			const obj = new this.$.$bog_molefy_swipe();
 			(obj.to_left) = (next) => ((this.next(next)));
 			(obj.to_right) = (next) => ((this.prev(next)));
+			(obj.to_up) = (next) => ((this.list_show(next)));
+			(obj.to_down) = (next) => ((this.list_hide(next)));
 			return obj;
 		}
 		seed(next){
@@ -27320,6 +27468,9 @@ var $;
 		expense_text(){
 			return "";
 		}
+		currency(){
+			return "";
+		}
 		part_pick(next){
 			if(next !== undefined) return next;
 			return "";
@@ -27329,6 +27480,7 @@ var $;
 			(obj.parts) = () => ((this.parts()));
 			(obj.income) = () => ((this.income_text()));
 			(obj.expense) = () => ((this.expense_text()));
+			(obj.currency) = () => ((this.currency()));
 			(obj.pick) = (next) => ((this.part_pick(next)));
 			return obj;
 		}
@@ -27875,6 +28027,8 @@ var $;
 	($mol_mem(($.$bog_molefy_app.prototype), "Settings_link"));
 	($mol_mem(($.$bog_molefy_app.prototype), "next"));
 	($mol_mem(($.$bog_molefy_app.prototype), "prev"));
+	($mol_mem(($.$bog_molefy_app.prototype), "list_show"));
+	($mol_mem(($.$bog_molefy_app.prototype), "list_hide"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Main_swipe"));
 	($mol_mem(($.$bog_molefy_app.prototype), "seed"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Seed"));
@@ -28710,6 +28864,18 @@ var $;
             view_arg() {
                 return { ...this.target(''), view: this.listed() ? null : 'list' };
             }
+            list_show() {
+                if (this.listed() || this.Book().empty())
+                    return;
+                this.$.$mol_state_arg.dict(this.view_arg());
+            }
+            list_hide() {
+                if (!this.listed())
+                    return;
+                if (this.Main().Body().scroll_top() > 0)
+                    return;
+                this.$.$mol_state_arg.dict(this.view_arg());
+            }
             list_hint() {
                 return this.listed() ? 'Диаграмма' : super.list_hint();
             }
@@ -29107,6 +29273,12 @@ var $;
         ], $bog_molefy_app.prototype, "leave", null);
         __decorate([
             $mol_action
+        ], $bog_molefy_app.prototype, "list_show", null);
+        __decorate([
+            $mol_action
+        ], $bog_molefy_app.prototype, "list_hide", null);
+        __decorate([
+            $mol_action
         ], $bog_molefy_app.prototype, "close", null);
         __decorate([
             $mol_mem
@@ -29173,7 +29345,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 145deg;\n\t--bog_molefy_green: #7bc995;\n\t--bog_molefy_light: #92dbaa;\n\t--bog_molefy_ink: #5fb882;\n\t--bog_molefy_mint: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\t--bog_molefy_top: env( safe-area-inset-top, 0px );\n\t--bog_molefy_bottom: env( safe-area-inset-bottom, 0px );\n\t--bog_molefy_head: calc( 4rem + var(--bog_molefy_top) );\n\t--bog_molefy_ease: cubic-bezier( .2, .8, .2, 1 );\n\tbackground: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );\n\theight: 100%;\n\t-webkit-tap-highlight-color: transparent;\n}\n\nhtml:has( [bog_molefy_app] ) {\n\tbackground: #7bc995;\n}\n\nbody:has( > [bog_molefy_app] ) {\n\tbackground: linear-gradient( #7bc995 0 50%, #f0fcf4 50% );\n}\n\n@media ( max-width: 48rem ) {\n\t[bog_molefy_app] {\n\t\tbackground: var(--bog_molefy_mint);\n\t}\n\t[bog_molefy_app_frame] {\n\t\tbox-shadow: none;\n\t}\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tbox-shadow: none;\n\tborder-radius: 0;\n\tpadding-top: calc( var(--mol_gap_block) + var(--bog_molefy_top) );\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app] [mol_page_head] *,\n[bog_molefy_settings] [mol_page_body] * {\n\ttext-shadow: none;\n\tfilter: none;\n}\n\n[bog_molefy_app] [mol_page_foot] {\n\tborder-radius: 0;\n}\n\n[bog_molefy_app_main] > [mol_page_head] {\n\theight: var(--bog_molefy_head);\n\tbox-sizing: border-box;\n\tposition: relative;\n\tz-index: 3;\n\tflex-wrap: nowrap;\n}\n\n[bog_molefy_app_main] > [mol_page_foot] {\n\tpadding-bottom: calc( 1rem + var(--bog_molefy_bottom) );\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon]:not([mol_icon_dots_vertical]) > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .9px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon] {\n\twidth: 1.6rem;\n\theight: 1.6rem;\n}\n\n[bog_molefy_app_logo] {\n\tfont-family: 'Snell Roundhand', 'Pacifico', 'Segoe Script', 'Brush Script MT', cursive;\n\tfont-weight: 900;\n\tletter-spacing: .02em;\n}\n\n[bog_molefy_app_frame] > [mol_page]:not([bog_molefy_app_settings]) > [mol_page_body],\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbackground: var(--bog_molefy_mint);\n\tbox-shadow: none;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page] {\n\tz-index: 4;\n\tanimation: bog_molefy_rise .26s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_shade] {\n\ttop: var(--bog_molefy_head);\n\tbackground: #00000059;\n\tz-index: 1;\n\tanimation: bog_molefy_fade .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\ttop: var(--bog_molefy_head);\n\tbottom: 0;\n\twidth: 55%;\n\tmin-width: 14rem;\n\ttransition: transform .2s var(--bog_molefy_ease);\n\tbox-shadow: 0 0 1rem #00000026;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu][bog_molefy_swipe_dragging=\"true\"],\n[bog_molefy_app_frame] > [bog_molefy_app_settings][bog_molefy_swipe_dragging=\"true\"] {\n\ttransition: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] > [mol_page_head],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n\tanimation: bog_molefy_drawer_left .24s var(--bog_molefy_ease);\n\ttransform: translateX( min( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\tanimation: bog_molefy_drawer_right .24s var(--bog_molefy_ease);\n\ttransform: translateX( max( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"menu\"] > [bog_molefy_app_menu] {\n\tanimation: bog_molefy_drawer_left_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"settings\"] > [bog_molefy_app_settings] {\n\tanimation: bog_molefy_drawer_right_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame]:not([bog_molefy_app_leaving=\"\"]) > [bog_molefy_app_shade] {\n\tanimation: bog_molefy_fade_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_main_body_content] {\n\ttransform: translateX( var(--bog_molefy_drag, 0px) );\n\ttransition: transform .22s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\ttransition: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\tanimation: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_listed=\"true\"] [bog_molefy_app_groups],\n[bog_molefy_app_main]:not([bog_molefy_app_listed=\"true\"]) [bog_molefy_app_ring] {\n\tanimation: bog_molefy_fade .25s ease-out;\n}\n\n[bog_molefy_app_account_pick] > [mol_check] {\n\twidth: 100%;\n\tjustify-content: flex-start;\n\tpadding: .5rem .75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_account_pick] [mol_pop_bubble] {\n\tborder-radius: .25rem;\n\tbox-shadow: 0 .25rem 1rem #00000030;\n\tbackground: var(--mol_theme_back);\n\tanimation: bog_molefy_drop .16s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_account]:hover,\n[bog_molefy_app_account][mol_link_current=\"true\"] {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_period] > [mol_check],\n[bog_molefy_app_date] {\n\tjustify-content: center;\n\tmin-height: 2.75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text);\n\tfont-size: 1.1rem;\n\ttransition: background .15s, color .15s;\n}\n\n[bog_molefy_app_date] {\n\talign-self: stretch;\n\t--mol_theme_control: var(--mol_theme_text);\n}\n\n[bog_molefy_app_period] > [mol_check][mol_check_checked=\"true\"] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 2px solid var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_menu_tools] {\n\topacity: .7;\n}\n\n[bog_molefy_app_period_title] {\n\tcolor: var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_prev],\n[bog_molefy_app_next] {\n\tcolor: var(--bog_molefy_ink);\n\tfont-size: 1.1rem;\n\tbackground: transparent;\n}\n\n[bog_molefy_app_list_left],\n[bog_molefy_app_list_right] {\n\tflex-direction: column;\n\tjustify-content: center;\n\talign-items: stretch;\n\tgap: .4rem;\n}\n\n[bog_molefy_app_list_left] > [mol_view],\n[bog_molefy_app_list_right] > [mol_view] {\n\tflex: none;\n\theight: 2px;\n\tborder-radius: 1px;\n\tbackground: var(--bog_molefy_green);\n}\n\n[bog_molefy_app_sort] {\n\tcolor: var(--bog_molefy_green);\n}\n\n[bog_molefy_app_sort] > [mol_icon] > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .9px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_balance] {\n\tbackground: var(--bog_molefy_green);\n\tborder-bottom: 3px solid var(--bog_molefy_ink);\n\tborder-right: 2px solid var(--bog_molefy_ink);\n\ttransition: background .2s;\n}\n\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f28682;\n\tborder-color: #d86a66;\n}\n\n[bog_molefy_app_minus],\n[bog_molefy_app_plus] {\n\tbackground: var(--mol_theme_back);\n\ttransition: transform .12s ease-out, background .15s;\n}\n\n[bog_molefy_app_minus]:active,\n[bog_molefy_app_plus]:active,\n[bog_molefy_app_balance]:active {\n\ttransform: scale( .94 );\n}\n\n[bog_molefy_app_minus]:hover,\n[bog_molefy_app_plus]:hover {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_group] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n\tcolor: var(--mol_theme_shade);\n\tpadding-top: .6rem;\n\tpadding-bottom: .6rem;\n}\n\n[bog_molefy_app_group] [mol_check_expand] [mol_icon_chevron] {\n\ttransition: transform .2s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_app_group_ops] {\n\tanimation: bog_molefy_drop .2s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_group_sum][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_op_sum][bog_molefy_app_negative=\"true\"] {\n\tcolor: #f07b76;\n}\n\n[bog_molefy_app_group_op_dot][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f07b76;\n}\n\n[bog_molefy_app_wait_logo] {\n\tanimation: bog_molefy_pulse 1.2s ease-in-out infinite alternate;\n}\n\n[bog_molefy_app_wait] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n\toverflow-x: hidden;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n\n@keyframes bog_molefy_pulse {\n\tfrom { opacity: .55; transform: scale( .94 ) }\n}\n\n@keyframes bog_molefy_fade {\n\tfrom { opacity: 0 }\n}\n\n@keyframes bog_molefy_fade_out {\n\tto { opacity: 0 }\n}\n\n@keyframes bog_molefy_rise {\n\tfrom { transform: translateY( 1.5rem ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drop {\n\tfrom { transform: scaleY( .9 ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_drawer_left_out {\n\tto { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right_out {\n\tto { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_from_right_0 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_right_1 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_0 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_1 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@media ( prefers-reduced-motion: reduce ) {\n\t[bog_molefy_app] * {\n\t\tanimation-duration: 1ms !important;\n\t\ttransition-duration: 1ms !important;\n\t}\n}\n");
+    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 145deg;\n\t--bog_molefy_green: #7bc995;\n\t--bog_molefy_light: #92dbaa;\n\t--bog_molefy_ink: #5fb882;\n\t--bog_molefy_mint: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\t--bog_molefy_top: env( safe-area-inset-top, 0px );\n\t--bog_molefy_bottom: env( safe-area-inset-bottom, 0px );\n\t--bog_molefy_head: calc( 4rem + var(--bog_molefy_top) );\n\t--bog_molefy_ease: cubic-bezier( .2, .8, .2, 1 );\n\tbackground: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );\n\theight: 100%;\n\t-webkit-tap-highlight-color: transparent;\n}\n\nhtml:has( [bog_molefy_app] ) {\n\tbackground: #7bc995;\n}\n\nbody:has( > [bog_molefy_app] ) {\n\tbackground: linear-gradient( #7bc995 0 50%, #f0fcf4 50% );\n}\n\n@media ( max-width: 48rem ) {\n\t[bog_molefy_app] {\n\t\tbackground: var(--bog_molefy_mint);\n\t}\n\t[bog_molefy_app_frame] {\n\t\tbox-shadow: none;\n\t}\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tbox-shadow: none;\n\tborder-radius: 0;\n\tpadding-top: calc( var(--mol_gap_block) + var(--bog_molefy_top) );\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app] [mol_page_head] *,\n[bog_molefy_settings] [mol_page_body] * {\n\ttext-shadow: none;\n\tfilter: none;\n}\n\n[bog_molefy_app] [mol_page_foot] {\n\tborder-radius: 0;\n}\n\n[bog_molefy_app_main] > [mol_page_head] {\n\theight: var(--bog_molefy_head);\n\tbox-sizing: border-box;\n\tposition: relative;\n\tz-index: 3;\n\tflex-wrap: nowrap;\n}\n\n[bog_molefy_app_main] > [mol_page_foot] {\n\tpadding-bottom: calc( 1rem + var(--bog_molefy_bottom) );\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon]:not([mol_icon_dots_vertical]) > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: 1.15px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_button]:hover,\n[bog_molefy_app_main] > [mol_page_head] [mol_link]:hover,\n[bog_molefy_app_main] > [mol_page_head] [mol_button]:focus-visible,\n[bog_molefy_app_main] > [mol_page_head] [mol_link]:focus-visible {\n\tbackground: transparent;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_button]:active,\n[bog_molefy_app_main] > [mol_page_head] [mol_link]:active {\n\tbackground: #ffffff2e;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon] {\n\twidth: 1.6rem;\n\theight: 1.6rem;\n}\n\n[bog_molefy_app_frame] > [mol_page]:not([bog_molefy_app_settings]) > [mol_page_body],\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbackground: var(--bog_molefy_mint);\n\tbox-shadow: none;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page] {\n\tz-index: 4;\n\tanimation: bog_molefy_rise .26s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_shade] {\n\ttop: var(--bog_molefy_head);\n\tbackground: #00000059;\n\tz-index: 1;\n\tanimation: bog_molefy_fade .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\ttop: var(--bog_molefy_head);\n\tbottom: 0;\n\twidth: 55%;\n\tmin-width: 14rem;\n\ttransition: transform .2s var(--bog_molefy_ease);\n\tbox-shadow: 0 0 1rem #00000026;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu][bog_molefy_swipe_dragging=\"true\"],\n[bog_molefy_app_frame] > [bog_molefy_app_settings][bog_molefy_swipe_dragging=\"true\"] {\n\ttransition: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] > [mol_page_head],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n\tanimation: bog_molefy_drawer_left .24s var(--bog_molefy_ease);\n\ttransform: translateX( min( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\tanimation: bog_molefy_drawer_right .24s var(--bog_molefy_ease);\n\ttransform: translateX( max( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"menu\"] > [bog_molefy_app_menu] {\n\tanimation: bog_molefy_drawer_left_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"settings\"] > [bog_molefy_app_settings] {\n\tanimation: bog_molefy_drawer_right_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame]:not([bog_molefy_app_leaving=\"\"]) > [bog_molefy_app_shade] {\n\tanimation: bog_molefy_fade_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_main_body_content] {\n\ttransform: translateX( var(--bog_molefy_drag, 0px) );\n\ttransition: transform .22s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\ttransition: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\tanimation: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_listed=\"true\"] [bog_molefy_app_groups],\n[bog_molefy_app_main]:not([bog_molefy_app_listed=\"true\"]) [bog_molefy_app_ring] {\n\tanimation: bog_molefy_fade .25s ease-out;\n}\n\n[bog_molefy_app_account_pick] > [mol_check] {\n\twidth: 100%;\n\tjustify-content: flex-start;\n\tpadding: .5rem .75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_account_pick] [mol_pop_bubble] {\n\tborder-radius: .25rem;\n\tbox-shadow: 0 .25rem 1rem #00000030;\n\tbackground: var(--mol_theme_back);\n\tanimation: bog_molefy_drop .16s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_account]:hover,\n[bog_molefy_app_account][mol_link_current=\"true\"] {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_period] > [mol_check],\n[bog_molefy_app_date] {\n\tjustify-content: center;\n\tmin-height: 2.75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text);\n\tfont-size: 1.1rem;\n\ttransition: background .15s, color .15s;\n}\n\n[bog_molefy_app_date] {\n\talign-self: stretch;\n\t--mol_theme_control: var(--mol_theme_text);\n}\n\n[bog_molefy_app_period] > [mol_check][mol_check_checked=\"true\"] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 2px solid var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_menu_tools] {\n\topacity: .7;\n}\n\n[bog_molefy_app_period_title] {\n\tcolor: var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_prev],\n[bog_molefy_app_next] {\n\tcolor: var(--bog_molefy_ink);\n\tfont-size: 1.1rem;\n\tbackground: transparent;\n}\n\n[bog_molefy_app_list_left],\n[bog_molefy_app_list_right] {\n\tflex-direction: column;\n\tjustify-content: center;\n\talign-items: stretch;\n\tgap: .4rem;\n}\n\n[bog_molefy_app_list_left] > [mol_view],\n[bog_molefy_app_list_right] > [mol_view] {\n\tflex: none;\n\theight: 2px;\n\tborder-radius: 1px;\n\tbackground: var(--bog_molefy_green);\n}\n\n[bog_molefy_app_sort] {\n\tcolor: var(--bog_molefy_green);\n}\n\n[bog_molefy_app_sort] > [mol_icon] > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .9px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_balance],\n[bog_molefy_app_balance]:hover,\n[bog_molefy_app_balance]:focus-visible {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 3px solid var(--bog_molefy_ink);\n\tborder-right: 2px solid var(--bog_molefy_ink);\n\ttransition: background .2s;\n}\n\n[bog_molefy_app_list_left]:hover,\n[bog_molefy_app_list_right]:hover,\n[bog_molefy_app_list_left]:focus-visible,\n[bog_molefy_app_list_right]:focus-visible,\n[bog_molefy_app_sort]:hover,\n[bog_molefy_app_sort]:focus-visible {\n\tbackground: transparent;\n}\n\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"]:hover,\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"]:focus-visible {\n\tbackground: #f28682;\n\tborder-color: #d86a66;\n}\n\n[bog_molefy_app_minus],\n[bog_molefy_app_plus] {\n\tbackground: var(--mol_theme_back);\n\ttransition: transform .12s ease-out, background .15s;\n}\n\n[bog_molefy_app_minus]:active,\n[bog_molefy_app_plus]:active,\n[bog_molefy_app_balance]:active {\n\ttransform: scale( .94 );\n}\n\n[bog_molefy_app_minus]:hover,\n[bog_molefy_app_plus]:hover,\n[bog_molefy_app_minus]:focus-visible,\n[bog_molefy_app_plus]:focus-visible {\n\tbackground: var(--mol_theme_back);\n}\n\n@media ( hover: hover ) {\n\t[bog_molefy_app_minus]:hover,\n\t[bog_molefy_app_plus]:hover {\n\t\tbackground: var(--bog_molefy_mint);\n\t}\n}\n\n[bog_molefy_app_group] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n\tcolor: var(--mol_theme_shade);\n\tpadding-top: .6rem;\n\tpadding-bottom: .6rem;\n}\n\n[bog_molefy_app_group] [mol_check_expand] [mol_icon_chevron] {\n\ttransition: transform .2s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_app_group_ops] {\n\tanimation: bog_molefy_drop .2s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_group_sum][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_op_sum][bog_molefy_app_negative=\"true\"] {\n\tcolor: #f07b76;\n}\n\n[bog_molefy_app_group_op_dot][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f07b76;\n}\n\n[bog_molefy_app_wait_logo] {\n\tanimation: bog_molefy_pulse 1.2s ease-in-out infinite alternate;\n}\n\n[bog_molefy_app_wait] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n\toverflow-x: hidden;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n\n@keyframes bog_molefy_pulse {\n\tfrom { opacity: .55; transform: scale( .94 ) }\n}\n\n@keyframes bog_molefy_fade {\n\tfrom { opacity: 0 }\n}\n\n@keyframes bog_molefy_fade_out {\n\tto { opacity: 0 }\n}\n\n@keyframes bog_molefy_rise {\n\tfrom { transform: translateY( 1.5rem ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drop {\n\tfrom { transform: scaleY( .9 ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_drawer_left_out {\n\tto { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right_out {\n\tto { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_from_right_0 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_right_1 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_0 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_1 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@media ( prefers-reduced-motion: reduce ) {\n\t[bog_molefy_app] * {\n\t\tanimation-duration: 1ms !important;\n\t\ttransition-duration: 1ms !important;\n\t}\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -29288,8 +29460,11 @@ var $;
                 overflow: { x: 'hidden' },
             },
             Logo: {
-                font: { size: rem(1.5), weight: 'bold' },
-                lineHeight: '1.1',
+                height: rem(2),
+                width: 'auto',
+                alignSelf: 'flex-start',
+                objectFit: 'contain',
+                margin: { left: rem(-.25) },
             },
             Account_name_head: {
                 font: { size: rem(.85) },

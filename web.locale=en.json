@@ -56,6 +56,7 @@
 	"$bog_molefy_login_Key_hint": "Вставьте ключ",
 	"$bog_molefy_login_Key_label_title": "Ключ с другого устройства:",
 	"$bog_molefy_login_id_title": "Привязать Гипер ID",
+	"$bog_molefy_ring_Choice_hint": "Снять выбор",
 	"$bog_molefy_settings_Account_add_hint": "Добавить счёт",
 	"$bog_molefy_settings_Account_cur_filter_hint": "Код или название",
 	"$bog_molefy_settings_Account_init_hint": "Начальный остаток",

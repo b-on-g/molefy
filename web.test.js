@@ -7492,6 +7492,19 @@ var $;
             drag(80, 70);
             $mol_assert_equal(log, ['left', 'right']);
         },
+        'long vertical touch is swipe up or down'($) {
+            const log = [];
+            const swipe = $bog_molefy_swipe.make({ $, to_up: () => log.push('up'), to_down: () => log.push('down') });
+            const touch = (x, y) => {
+                swipe.touch_start({ touches: [{ clientX: 100, clientY: 300 }] });
+                swipe.touch_end({ changedTouches: [{ clientX: 100 + x, clientY: 300 + y }] });
+            };
+            touch(5, 120);
+            touch(-5, -120);
+            touch(0, 30);
+            touch(90, 100);
+            $mol_assert_equal(log, ['down', 'up']);
+        },
         'content follows finger only along swipe and returns on release'($) {
             const swipe = $bog_molefy_swipe.make({ $, dom_node: () => $.$mol_dom_context.document.createElement('div') });
             const at = (x, y) => ({ isPrimary: true, button: 0, clientX: x, clientY: y, pointerId: 1 });
@@ -7657,6 +7670,21 @@ var $;
             }
             $mol_assert_equal(ring.part_share('6'), '<1%');
             $mol_assert_equal(ring.part_share('0'), '');
+        },
+        'tap on segment shows its name and sum in the middle'($) {
+            const ring = $bog_molefy_ring.make({ $ });
+            ring.parts = () => [{ id: 'food', name: 'Еда', icon: 'food', sum: 6600000 }, { id: 'pet', name: 'Питомцы', icon: 'pet', sum: 0 }];
+            ring.currency = () => 'RUB';
+            $mol_assert_equal(ring.center(), [ring.Income(), ring.Expense()]);
+            ring.arc_pick('food');
+            $mol_assert_equal(ring.center(), [ring.Choice()]);
+            $mol_assert_equal(ring.choice_name(), 'Еда');
+            $mol_assert_equal(ring.choice_sum(), $bog_molefy_money(6600000, 'RUB'));
+            $mol_assert_equal(ring.part_current('food'), true);
+            ring.unselect();
+            $mol_assert_equal(ring.chosen(), false);
+            ring.selected('pet');
+            $mol_assert_equal(ring.chosen(), false);
         },
         'many categories: at most 16 icons, every spent one beside its segment'($) {
             const ring = $bog_molefy_ring.make({ $ });
@@ -7880,6 +7908,15 @@ var $;
             $mol_assert_equal(app.group_count('2025-03-05'), '2');
             app.sort_toggle();
             $mol_assert_equal(app.by_day(), false);
+        },
+        'swipe up opens list, swipe down returns to ring'($) {
+            const app = app_make($);
+            app.Main_swipe().to_up(null);
+            $mol_assert_equal(app.listed(), true);
+            app.Main_swipe().to_up(null);
+            $mol_assert_equal(app.listed(), true);
+            app.Main_swipe().to_down(null);
+            $mol_assert_equal(app.listed(), false);
         },
         'balance lines switch ring to list and back'($) {
             const app = app_make($);
