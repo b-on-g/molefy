@@ -453,14 +453,8 @@ body:has( > [bog_molefy_app] ) {
 	}
 }
 
-body:has( > [bog_molefy_app] )::before {
-	content: '';
-	position: fixed;
-	z-index: 5;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: calc( var(--bog_molefy_top) + min( var(--bog_molefy_top), 1.5rem ) );
-	background: #7bc995;
-	pointer-events: none;
+@media ( display-mode: standalone ) {
+	[bog_molefy_app] {
+		--bog_molefy_edge: 1.25rem;
+	}
 }
