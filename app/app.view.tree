@@ -86,6 +86,10 @@ $bog_molefy_app $mol_view
 			<= Date $mol_date
 				hint @ \Выбор даты
 				value? <=> day? \
+				trigger_content /
+					<= Date_title $mol_view
+						sub /
+							<= date_title @ \Выбор даты
 			<= Range $mol_view
 				sub <= range_fields /
 					<= Range_from $mol_date
@@ -94,7 +98,6 @@ $bog_molefy_app $mol_view
 						value? <=> range_till? \
 			<= Menu_tools $mol_view
 				sub /
-					<= Status $giper_baza_status
 					<= Theme_toggle $bog_theme_toggle
 						theme_auto <= Theme
 	Main $mol_page
@@ -108,7 +111,7 @@ $bog_molefy_app $mol_view
 				hint @ \Период и счёт
 				click? <=> menu_toggle? null
 				sub /
-					<= Menu_icon $mol_icon_filter
+					<= Menu_icon $mol_icon_filter_outline
 			<= Account_title $mol_view
 				sub /
 					<= Logo $mol_image
@@ -195,8 +198,9 @@ $bog_molefy_app $mol_view
 						click? <=> sort_toggle? null
 						sub <= sort_sub /
 							<= Sort_day_icon $mol_icon_sort_calendar_descending
-							<= Sort_category_icon $mol_icon_tag
+							<= Sort_category_icon $mol_icon_tag_outline
 			<= Groups $mol_list
+				render_visible_only false
 				rows <= group_rows /
 					<= Group* $mol_expander
 						label <= group_label* /
@@ -221,6 +225,7 @@ $bog_molefy_app $mol_view
 								value <= group_sum* \
 						content /
 							<= Group_ops* $mol_list
+								render_visible_only false
 								rows <= group_ops* /
 				Empty <= Groups_empty $mol_paragraph
 					title @ \Операций нет
@@ -294,6 +299,7 @@ $bog_molefy_app $mol_view
 		category <= entry_category* \
 		account <= account \
 		close? <=> close?
+		flip? <=> entry_flip*? null
 	Settings $bog_molefy_settings
 		book <= Book
 		close? <=> close?

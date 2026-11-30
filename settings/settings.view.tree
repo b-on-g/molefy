@@ -21,14 +21,14 @@ $bog_molefy_settings $mol_page
 		<= Hub_categories $mol_button_minor
 			click? <=> open_categories? null
 			sub /
-				<= Hub_categories_icon $mol_icon_notebook
+				<= Hub_categories_icon $mol_icon_notebook_outline
 				<= Hub_categories_title $mol_view
 					sub /
 						<= categories_title @ \Категории
 		<= Hub_accounts $mol_button_minor
 			click? <=> open_accounts? null
 			sub /
-				<= Hub_accounts_icon $mol_icon_wallet
+				<= Hub_accounts_icon $mol_icon_wallet_outline
 				<= Hub_accounts_title $mol_view
 					sub /
 						<= accounts_title @ \Счета
@@ -42,7 +42,7 @@ $bog_molefy_settings $mol_page
 		<= Hub_settings $mol_button_minor
 			click? <=> open_settings? null
 			sub /
-				<= Hub_settings_icon $mol_icon_cog
+				<= Hub_settings_icon $mol_icon_cog_outline
 				<= Hub_settings_title $mol_view
 					sub /
 						<= settings_title @ \Настройки
@@ -57,6 +57,7 @@ $bog_molefy_settings $mol_page
 					sub /
 						<= Category_add_out_icon $mol_icon_plus
 		<= Out_list $mol_list
+			render_visible_only false
 			rows <= out_rows /
 		<= In_head $mol_view
 			sub /
@@ -69,6 +70,7 @@ $bog_molefy_settings $mol_page
 					sub /
 						<= Category_add_in_icon $mol_icon_plus
 		<= In_list $mol_list
+			render_visible_only false
 			rows <= in_rows /
 		<= Accounts_head $mol_view
 			sub /
@@ -81,6 +83,7 @@ $bog_molefy_settings $mol_page
 					sub /
 						<= Account_add_icon $mol_icon_plus
 		<= Account_list $mol_list
+			render_visible_only false
 			rows <= account_rows /
 		<= Money $mol_view
 			sub /

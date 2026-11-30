@@ -1,13 +1,13 @@
 namespace $ {
 
 	const icons = {
-		food: $mol_icon_basket, home: $mol_icon_home, car: $mol_icon_car, cafe: $mol_icon_silverware_fork_knife, bus: $mol_icon_train,
-		hygiene: $mol_icon_toothbrush, fun: $mol_icon_glass_cocktail, sport: $mol_icon_soccer, taxi: $mol_icon_taxi, health: $mol_icon_thermometer,
-		clothes: $mol_icon_tshirt_crew, phone: $mol_icon_phone, gift: $mol_icon_gift, pet: $mol_icon_cat, cash: $mol_icon_circle_multiple,
-		piggy: $mol_icon_piggy_bank, bank: $mol_icon_bank, bill: $mol_icon_file_document, gadget: $mol_icon_devices, family: $mol_icon_account_group,
-		promo: $mol_icon_bullhorn, work: $mol_icon_briefcase, study: $mol_icon_school, book: $mol_icon_book_open, pill: $mol_icon_pill,
-		hammer: $mol_icon_hammer_wrench, debt: $mol_icon_hand_coin, chart: $mol_icon_sack, plane: $mol_icon_airplane, baby: $mol_icon_baby_carriage,
-		cart: $mol_icon_cart, wallet: $mol_icon_wallet, card: $mol_icon_credit_card, safe: $mol_icon_safe, tag: $mol_icon_tag, transfer: $mol_icon_swap_horizontal,
+		food: $mol_icon_basket_outline, home: $mol_icon_home_outline, car: $mol_icon_car_outline, cafe: $mol_icon_silverware_fork_knife, bus: $mol_icon_train,
+		hygiene: $mol_icon_toothbrush, fun: $mol_icon_movie_open_outline, sport: $mol_icon_dumbbell, taxi: $mol_icon_taxi, health: $mol_icon_heart_pulse,
+		clothes: $mol_icon_tshirt_crew_outline, phone: $mol_icon_phone_outline, gift: $mol_icon_gift_outline, pet: $mol_icon_paw_outline, cash: $mol_icon_circle_multiple_outline,
+		piggy: $mol_icon_piggy_bank_outline, bank: $mol_icon_bank_outline, bill: $mol_icon_file_document_outline, gadget: $mol_icon_laptop, family: $mol_icon_account_group_outline,
+		promo: $mol_icon_bullhorn_outline, work: $mol_icon_briefcase_outline, study: $mol_icon_school_outline, book: $mol_icon_book_open_outline, pill: $mol_icon_pill,
+		hammer: $mol_icon_wrench_outline, debt: $mol_icon_hand_coin_outline, chart: $mol_icon_sack_outline, plane: $mol_icon_airplane, baby: $mol_icon_baby_face_outline,
+		cart: $mol_icon_cart_outline, wallet: $mol_icon_wallet_outline, card: $mol_icon_credit_card_outline, safe: $mol_icon_safe_square_outline, tag: $mol_icon_tag_outline, transfer: $mol_icon_swap_horizontal,
 	}
 
 	export const $bog_molefy_icon_names = Object.keys( icons ) as readonly string[]

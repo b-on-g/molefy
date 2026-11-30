@@ -45,13 +45,6 @@
 	border-bottom: none;
 }
 
-[bog_molefy_settings_body_content] > [mol_button] > [mol_icon] > path {
-	fill: none;
-	stroke: currentColor;
-	stroke-width: .8px;
-	stroke-linejoin: round;
-}
-
 [bog_molefy_settings] [mol_pop_bubble] {
 	--mol_theme_back: #ffffff;
 	--mol_theme_card: #ffffff;

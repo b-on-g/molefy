@@ -614,6 +614,13 @@ namespace $.$$ {
 			return [ ... this.op_index() ].filter( match ).map( ([ id ])=> this.Op( id ) )
 		}
 
+		entry_flip( key: string, next?: Event | null ) {
+			if( next === undefined ) return null
+			const kind = this.entry_kind( key ) === 'in' ? 'out' : 'in'
+			this.$.$mol_state_arg.dict( this.target( 'entry', kind ) )
+			return null
+		}
+
 		entry_kind( key: string ) {
 			return key.split( ':' )[0] || 'out'
 		}

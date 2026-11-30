@@ -1,6 +1,6 @@
 namespace $.$$ {
 
-	const marks = [ '7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '.', '0', '=', '+' ]
+	const marks = [ '1', '2', '3', '+', '4', '5', '6', '−', '7', '8', '9', '×', '.', '0', '=', '÷' ]
 
 	export class $bog_molefy_entry extends $.$bog_molefy_entry {
 
@@ -18,22 +18,62 @@ namespace $.$$ {
 		}
 
 		tools() {
-			return this.id() ? [ this.Drop(), this.Close() ] : [ this.Close() ]
+			if( this.id() ) return [ this.Drop() ]
+			return this.transfer() ? [] : [ this.Flip() ]
 		}
 
 		fields() {
 			if( this.choosing() ) return [ this.Amount_row(), this.Categories() ]
 			return [
 				this.Day(),
-				this.Accounts(),
+				... this.transfer() ? [ this.Accounts() ] : [],
 				this.Amount_row(),
 				... this.foreign() ? [ this.Got() ] : [],
-				this.Note(),
+				this.Note_row(),
 				... this.id() ? [] : [ this.Repeat() ],
 				this.Keys(),
-				... this.transfer() ? [] : [ this.Choose() ],
-				... this.transfer() || this.category_current() ? [ this.Save() ] : [],
+				this.transfer() || this.category_current() ? this.Save() : this.Choose(),
 			]
+		}
+
+		amount_row() {
+			return this.transfer() ? [ this.Amount(), this.Back() ] : [ this.From(), this.Amount(), this.Back() ]
+		}
+
+		from_content() {
+			if( this.transfer() ) return [ this.account_names()[ this.from() ] ?? '' ]
+			return [ this.From_icon(), this.From_cur() ]
+		}
+
+		from_row() {
+			return this.book().accounts().get( this.from() )
+		}
+
+		from_icon() {
+			return this.from_row()?.icon ?? 'wallet'
+		}
+
+		from_cur() {
+			return this.from_row()?.cur ?? ''
+		}
+
+		day_title() {
+			const text = new $mol_time_moment( this.day() ).toString( 'WeekDay, D Month', 'ru' )
+			return text[0].toUpperCase() + text.slice( 1 )
+		}
+
+		save_icon() {
+			return this.transfer() ? 'transfer' : this.category_icon( this.category_current() )
+		}
+
+		save_color() {
+			return $bog_molefy_icon_color( this.save_icon() )
+		}
+
+		save_title() {
+			if( this.id() ) return 'Сохранить'
+			if( this.transfer() ) return 'Перевести'
+			return `Добавить «${ this.category_name( this.category_current() ) }»`
 		}
 
 		filled() {

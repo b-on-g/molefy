@@ -6,37 +6,55 @@ $bog_molefy_entry $mol_page
 	choosing? false
 	account \
 	close? null
+	flip? null
 	title <= head_title \
 	title_out @ \Новый расход
 	title_in @ \Новый доход
 	title_transfer @ \Перевод
 	title_edit @ \Операция
+	head /
+		<= Cancel $mol_button_minor
+			click? <=> close?
+			title @ \Отменить
+		<= Title
+		<= Tools
 	tools /
 		<= Drop $mol_button_minor
 			hint @ \Удалить
 			click? <=> drop? null
 			sub /
 				<= Drop_icon $mol_icon_delete_outline
-		<= Close $mol_button_minor
-			hint @ \Закрыть
-			click? <=> close?
+		<= Flip $mol_button_minor
+			hint @ \Расход или доход
+			click? <=> flip?
 			sub /
-				<= Close_icon $mol_icon_close
+				<= Flip_icon $mol_icon_swap_vertical
 	body <= fields /
 		<= Day $mol_date
 			value? <=> day? \
+			trigger_content /
+				<= Day_icon $mol_icon_calendar
+				<= Day_title $mol_view
+					sub /
+						<= day_title \
 		<= Accounts $mol_view
 			sub <= account_fields /
 				<= From $mol_select
 					value? <=> from? \
 					dictionary <= account_names *
+					trigger_content <= from_content /
+						<= From_icon $bog_molefy_icon
+							name <= from_icon \
+						<= From_cur $mol_view
+							sub /
+								<= from_cur \
 				<= Arrow $bog_molefy_icon
 					name \transfer
 				<= To $mol_select
 					value? <=> to? \
 					dictionary <= account_names
 		<= Amount_row $mol_view
-			sub /
+			sub <= amount_row /
 				<= Amount $mol_string
 					hint \0
 					keyboard \decimal
@@ -46,19 +64,17 @@ $bog_molefy_entry $mol_page
 					hint @ \Стереть
 					click? <=> back? null
 					sub /
-						<= Back_icon $mol_icon_backspace_outline
+						<= Back_icon $mol_icon_backspace
 		<= Got $mol_string
 			hint @ \Зачислено в валюте счёта
 			keyboard \decimal
 			value? <=> got_text? \
-		<= Note $mol_string
-			hint @ \Заметка
-			value? <=> note? \
-		<= Keys $mol_view
-			sub <= keys /
-				<= Key* $mol_button_minor
-					title <= key_title* \
-					click? <=> press*? null
+		<= Note_row $mol_view
+			sub /
+				<= Note_icon $mol_icon_pencil_outline
+				<= Note $mol_string
+					hint @ \Добавить заметку
+					value? <=> note? \
 		<= Repeat $mol_select
 			Filter null
 			value? <=> every? \
@@ -68,7 +84,12 @@ $bog_molefy_entry $mol_page
 				week @ \Каждую неделю
 				month @ \Каждый месяц
 				year @ \Каждый год
-		<= Choose $mol_button_major
+		<= Keys $mol_view
+			sub <= keys /
+				<= Key* $mol_button_minor
+					title <= key_title* \
+					click? <=> press*? null
+		<= Choose $mol_button_minor
 			title @ \Выбрать категорию
 			enabled <= filled false
 			click? <=> choose? null
@@ -85,6 +106,15 @@ $bog_molefy_entry $mol_page
 						<= Category_name* $mol_view
 							sub /
 								<= category_name* \
-		<= Save $mol_button_major
-			title @ \Сохранить
+		<= Save $mol_button_minor
+			enabled <= filled
 			click? <=> submit?
+			sub <= save_content /
+				<= Save_icon $bog_molefy_icon
+					name <= save_icon \
+					style *
+						^
+						color <= save_color \
+				<= Save_title $mol_view
+					sub /
+						<= save_title \
