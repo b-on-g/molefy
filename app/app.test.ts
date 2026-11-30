@@ -220,6 +220,26 @@ namespace $ {
 			$mol_assert_equal( app.details(), [] )
 		},
 
+		'money from last visit is shown while the book loads'( $ ) {
+			const app = app_make( $ )
+			spend( app, 'out::', '300', 'food' )
+			app.glance_keep()
+			const saved = app.glance_saved()!
+			$mol_assert_equal( saved.balance, app.balance_sum() )
+
+			const loading = ()=> { throw new Promise( ()=> {} ) }
+			$mol_assert_equal( app.glance( 'balance', loading ), saved.balance )
+			$mol_assert_equal( app.glance( 'parts', loading ), saved.parts )
+
+			app.next()
+			let thrown: unknown = null
+			try { app.glance( 'balance', loading ) } catch( error ) { thrown = error }
+			$mol_assert_equal( $mol_promise_like( thrown ), true )
+			app.prev()
+			app.leave()
+			$mol_assert_equal( app.glance_saved(), null )
+		},
+
 		'cleanup'( $ ) {
 			$.$mol_state_arg.dict({})
 		},

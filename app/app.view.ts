@@ -1,8 +1,26 @@
+namespace $ {
+
+	export type $bog_molefy_app_glance = {
+		key: string
+		empty: boolean
+		title: string
+		currency: string
+		parts: $bog_molefy_ring_part[]
+		income: string
+		expense: string
+		balance: string
+		minus: boolean
+		budget: string
+	}
+
+}
+
 namespace $.$$ {
 
 	export class $bog_molefy_app extends $.$bog_molefy_app {
 
 		auto() {
+			this.glance_keep()
 			this.own_store()
 			this.store()
 			this.lands_keep()
@@ -63,7 +81,90 @@ namespace $.$$ {
 		}
 
 		ready() {
-			return Boolean( this.store() )
+			try {
+				return Boolean( this.store() )
+			} catch( error ) {
+				if( $mol_promise_like( error ) && this.glance_saved() ) return true
+				throw error
+			}
+		}
+
+		glance_key() {
+			return [ this.grant()?.pointer ?? '', this.account(), this.period(), ... this.range() ].join( ' ' )
+		}
+
+		@ $mol_mem
+		glance_saved( next?: $bog_molefy_app_glance | null ) {
+			return this.$.$mol_state_local.value( 'bog_molefy_glance', next ) as $bog_molefy_app_glance | null
+		}
+
+		glance< Field extends keyof $bog_molefy_app_glance >( field: Field, fresh: ()=> $bog_molefy_app_glance[ Field ] ) {
+			try {
+				return fresh()
+			} catch( error ) {
+				const saved = this.glance_saved()
+				if( !$mol_promise_like( error ) || saved?.key !== this.glance_key() ) throw error
+				return saved[ field ]
+			}
+		}
+
+		@ $mol_mem
+		glance_fresh(): $bog_molefy_app_glance {
+			return {
+				key: this.glance_key(),
+				empty: this.Book().empty(),
+				title: this.account_title_fresh(),
+				currency: this.currency_fresh(),
+				parts: this.parts_fresh(),
+				income: this.income_fresh(),
+				expense: this.expense_fresh(),
+				balance: this.balance_sum_fresh(),
+				minus: this.balance_minus_fresh(),
+				budget: this.budget_fresh(),
+			}
+		}
+
+		@ $mol_mem
+		glance_keep() {
+			try {
+				const fresh = this.glance_fresh()
+				if( !$mol_compare_deep( fresh, this.glance_saved() ) ) this.glance_saved( fresh )
+			} catch( error ) {
+				if( !$mol_promise_like( error ) ) $mol_fail_log( error )
+			}
+			return null
+		}
+
+		account_title() {
+			return this.glance( 'title', ()=> this.account_title_fresh() )
+		}
+
+		currency() {
+			return this.glance( 'currency', ()=> this.currency_fresh() )
+		}
+
+		parts() {
+			return this.glance( 'parts', ()=> this.parts_fresh() )
+		}
+
+		income_text() {
+			return this.glance( 'income', ()=> this.income_fresh() )
+		}
+
+		expense_text() {
+			return this.glance( 'expense', ()=> this.expense_fresh() )
+		}
+
+		balance_sum() {
+			return this.glance( 'balance', ()=> this.balance_sum_fresh() )
+		}
+
+		balance_minus() {
+			return this.glance( 'minus', ()=> this.balance_minus_fresh() )
+		}
+
+		budget_text() {
+			return this.glance( 'budget', ()=> this.budget_fresh() )
 		}
 
 		own_enter( key?: string ) {
@@ -85,6 +186,7 @@ namespace $.$$ {
 
 		own_switch( key: string ) {
 			this.mode( 'own' )
+			this.glance_saved( null )
 			this.$.$giper_baza_auth.current( $giper_baza_auth.from( key ) )
 			this.$.$mol_dom_context.location.reload()
 		}
@@ -93,6 +195,7 @@ namespace $.$$ {
 		leave() {
 			this.grant( null )
 			this.mode( null )
+			this.glance_saved( null )
 			this.close()
 		}
 
@@ -137,7 +240,7 @@ namespace $.$$ {
 		}
 
 		main_body() {
-			if( this.Book().empty() ) return [ this.Seed() ]
+			if( this.glance( 'empty', ()=> this.Book().empty() ) ) return [ this.Seed() ]
 			if( this.listed() ) return [ this.Period_bar(), this.Balance_row(), this.Groups() ]
 			return [ this.Period_bar(), this.Ring(), ... this.budget_text() ? [ this.Budget() ] : [], this.Balance_row() ]
 		}
@@ -227,7 +330,7 @@ namespace $.$$ {
 			}
 		}
 
-		account_title() {
+		account_title_fresh() {
 			return this.account_name( this.account() )
 		}
 
@@ -264,7 +367,7 @@ namespace $.$$ {
 			return this.arg( 'account' )
 		}
 
-		currency() {
+		currency_fresh() {
 			return this.Book().accounts().get( this.account() )?.cur ?? this.Book().currency()
 		}
 
@@ -371,7 +474,7 @@ namespace $.$$ {
 		}
 
 		@ $mol_mem
-		parts() {
+		parts_fresh() {
 			const sums = this.category_sums()
 			return [ ... this.Book().categories() ]
 				.filter( ([ id, row ])=> row.kind === 'out' && ( !row.off || sums.has( id ) ) )
@@ -386,11 +489,11 @@ namespace $.$$ {
 			return sum
 		}
 
-		income_text() {
+		income_fresh() {
 			return this.money( this.kind_sum( 'in' ) )
 		}
 
-		expense_text() {
+		expense_fresh() {
 			return this.money( - this.kind_sum( 'out' ) )
 		}
 
@@ -406,16 +509,16 @@ namespace $.$$ {
 			return book.ops_between([ from, till ]).reduce( ( sum, [ , op ] )=> sum + book.op_effect( op, this.account() ), 0 )
 		}
 
-		balance_minus() {
+		balance_minus_fresh() {
 			return this.period_balance() < 0
 		}
 
-		balance_sum() {
+		balance_sum_fresh() {
 			return this.money( this.period_balance() )
 		}
 
 		@ $mol_mem
-		budget_text() {
+		budget_fresh() {
 			const budget = $bog_molefy_cents( this.Book().setting( 'budget' ) )
 			if( !budget || this.period() !== 'month' || this.account() ) return ''
 			const rest = budget + this.kind_sum( 'out' )
