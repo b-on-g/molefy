@@ -2,8 +2,12 @@
 	filter: drop-shadow( 0 .4px .4px #00000030 );
 }
 
-[bog_molefy_ring_spot]:hover {
+[bog_molefy_ring_spot]:hover,
+[bog_molefy_ring_spot]:focus,
+[bog_molefy_ring_spot]:focus-visible,
+[bog_molefy_ring_spot]:active {
 	background: transparent;
+	box-shadow: none;
 }
 
 [bog_molefy_ring_spot] {
@@ -86,4 +90,18 @@
 
 @keyframes bog_molefy_ring_in {
 	from { transform: rotate( -25deg ) scale( .85 ); opacity: 0 }
+}
+
+[bog_molefy_ring_hit] {
+	fill: none;
+	stroke: transparent;
+	stroke-width: 30px;
+	pointer-events: stroke;
+	cursor: pointer;
+}
+
+[bog_molefy_ring_spot] {
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	user-select: none;
 }

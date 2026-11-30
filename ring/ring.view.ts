@@ -22,6 +22,7 @@ namespace $.$$ {
 				... used.filter( part => this.layout().has( part.id ) && this.line_near( part.id ) && this.line_clear( part.id ) ).map( part => this.Line( part.id ) ),
 				... used.map( part => this.Arc( part.id ) ),
 				... used.map( part => this.Edge( part.id ) ),
+				... used.map( part => this.Hit( part.id ) ),
 				... used.length ? [ this.Hollow() ] : [],
 			]
 		}
@@ -54,14 +55,36 @@ namespace $.$$ {
 			return share ? share + '%' : '<1%'
 		}
 
+		hold_timer = null as $mol_after_timeout | null
+		held = false
+
 		part_pick( id: string ) {
+			if( this.held ) return void( this.held = false )
 			this.pick( id )
+		}
+
+		spot_down( id: string ) {
+			this.spot_up( id )
+			this.held = false
+			this.hold_timer = new this.$.$mol_after_timeout( 400, ()=> {
+				this.held = true
+				this.selected( id )
+			} )
+		}
+
+		spot_up( id: string ) {
+			this.hold_timer?.destructor()
+			this.hold_timer = null
+		}
+
+		spot_menu( id: string, event?: Event ) {
+			event?.preventDefault()
 		}
 
 		@ $mol_mem
 		selected( next?: string ) {
 			const id = next ?? ''
-			return this.used().some( part => part.id === id ) ? id : ''
+			return this.parts().some( part => part.id === id ) ? id : ''
 		}
 
 		chosen() {
