@@ -49461,107 +49461,130 @@ declare namespace $ {
 		ReturnType< $mol_svg_path['style'] >
 	>
 	type $mol_svg_path__geometry_bog_molefy_ring_7 = $mol_type_enforce<
+		ReturnType< $bog_molefy_ring['arc_geometry'] >
+		,
+		ReturnType< $mol_svg_path['geometry'] >
+	>
+	type $mol_svg_path__event_bog_molefy_ring_8 = $mol_type_enforce<
+		({ 
+			click( next?: ReturnType< $bog_molefy_ring['arc_pick'] > ): ReturnType< $bog_molefy_ring['arc_pick'] >,
+		})  & ReturnType< $mol_svg_path['event'] >
+		,
+		ReturnType< $mol_svg_path['event'] >
+	>
+	type $mol_svg_path__geometry_bog_molefy_ring_9 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['edge_geometry'] >
 		,
 		ReturnType< $mol_svg_path['geometry'] >
 	>
-	type $mol_svg_path__style_bog_molefy_ring_8 = $mol_type_enforce<
+	type $mol_svg_path__style_bog_molefy_ring_10 = $mol_type_enforce<
 		({ 
 			'stroke': ReturnType< $bog_molefy_ring['part_ink'] >,
 		})  & ReturnType< $mol_svg_path['style'] >
 		,
 		ReturnType< $mol_svg_path['style'] >
 	>
-	type $mol_svg_path__geometry_bog_molefy_ring_9 = $mol_type_enforce<
+	type $mol_svg_path__geometry_bog_molefy_ring_11 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['hollow_geometry'] >
 		,
 		ReturnType< $mol_svg_path['geometry'] >
 	>
-	type $mol_svg_root__view_box_bog_molefy_ring_10 = $mol_type_enforce<
+	type $mol_svg_root__view_box_bog_molefy_ring_12 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['view_box'] >
 		,
 		ReturnType< $mol_svg_root['view_box'] >
 	>
-	type $mol_svg_root__sub_bog_molefy_ring_11 = $mol_type_enforce<
+	type $mol_svg_root__sub_bog_molefy_ring_13 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['arcs'] >
 		,
 		ReturnType< $mol_svg_root['sub'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_ring_12 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_ring_14 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['income'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_ring_13 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_ring_15 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['expense'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_view__sub_bog_molefy_ring_14 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_ring_16 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_ring_15 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_ring_17 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['choice_sum'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_ring_16 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_ring_18 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_ring_17 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_ring_19 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['unselect'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_ring_18 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_ring_20 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_ring_19 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_ring_21 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['center'] >
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_ring_20 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_ring_22 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['part_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__style_bog_molefy_ring_21 = $mol_type_enforce<
+	type $mol_view__style_bog_molefy_ring_23 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_ring['part_ink'] >,
 		})  & ReturnType< $mol_view['style'] >
 		,
 		ReturnType< $mol_view['style'] >
 	>
-	type $mol_view__sub_bog_molefy_ring_22 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_ring_24 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_ring_23 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_ring_25 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['part_name'] >
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_ring_24 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_ring_26 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['part_pick'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__attr_bog_molefy_ring_25 = $mol_type_enforce<
+	type $mol_button_minor__event_bog_molefy_ring_27 = $mol_type_enforce<
+		({ 
+			pointerdown( next?: ReturnType< $bog_molefy_ring['spot_down'] > ): ReturnType< $bog_molefy_ring['spot_down'] >,
+			pointerup( next?: ReturnType< $bog_molefy_ring['spot_up'] > ): ReturnType< $bog_molefy_ring['spot_up'] >,
+			pointercancel( next?: ReturnType< $bog_molefy_ring['spot_up'] > ): ReturnType< $bog_molefy_ring['spot_up'] >,
+			pointerleave( next?: ReturnType< $bog_molefy_ring['spot_up'] > ): ReturnType< $bog_molefy_ring['spot_up'] >,
+			contextmenu( next?: ReturnType< $bog_molefy_ring['spot_menu'] > ): ReturnType< $bog_molefy_ring['spot_menu'] >,
+		})  & ReturnType< $mol_button_minor['event'] >
+		,
+		ReturnType< $mol_button_minor['event'] >
+	>
+	type $mol_button_minor__attr_bog_molefy_ring_28 = $mol_type_enforce<
 		({ 
 			'bog_molefy_ring_current': ReturnType< $bog_molefy_ring['part_current'] >,
 		})  & ReturnType< $mol_button_minor['attr'] >
 		,
 		ReturnType< $mol_button_minor['attr'] >
 	>
-	type $mol_button_minor__style_bog_molefy_ring_26 = $mol_type_enforce<
+	type $mol_button_minor__style_bog_molefy_ring_29 = $mol_type_enforce<
 		({ 
 			'left': ReturnType< $bog_molefy_ring['spot_left'] >,
 			'top': ReturnType< $bog_molefy_ring['spot_top'] >,
@@ -49570,12 +49593,12 @@ declare namespace $ {
 		,
 		ReturnType< $mol_button_minor['style'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_ring_27 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_ring_30 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_ring_28 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_ring_31 = $mol_type_enforce<
 		ReturnType< $bog_molefy_ring['spots'] >
 		,
 		ReturnType< $mol_view['sub'] >
@@ -49590,6 +49613,7 @@ declare namespace $ {
 		part_current( id: any): boolean
 		arc_pick( id: any, next?: any ): any
 		Arc( id: any): $mol_svg_path
+		Hit( id: any): $mol_svg_path
 		edge_geometry( id: any): string
 		part_ink( id: any): string
 		Edge( id: any): $mol_svg_path
@@ -49609,6 +49633,9 @@ declare namespace $ {
 		Center( ): $mol_view
 		part_name( id: any): string
 		part_pick( id: any, next?: any ): any
+		spot_down( id: any, next?: any ): any
+		spot_up( id: any, next?: any ): any
+		spot_menu( id: any, next?: any ): any
 		spot_left( id: any): string
 		spot_top( id: any): string
 		part_icon( id: any): string
@@ -49652,7 +49679,12 @@ declare namespace $.$$ {
         part_icon(id: string): string;
         part_color(id: string): string;
         part_share(id: string): string;
-        part_pick(id: string): void;
+        hold_timer: $mol_after_timeout | null;
+        held: boolean;
+        part_pick(id: string): undefined;
+        spot_down(id: string): void;
+        spot_up(id: string): void;
+        spot_menu(id: string, event?: Event): void;
         selected(next?: string): string;
         chosen(): boolean;
         part_current(id: string): boolean;

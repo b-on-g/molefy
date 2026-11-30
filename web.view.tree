@@ -2474,6 +2474,11 @@ $bog_molefy_ring $mol_view
 					style *
 						^
 						stroke <= part_color* \
+				<= Hit* $mol_svg_path
+					geometry <= arc_geometry* \
+					event *
+						^
+						click? <=> arc_pick*? null
 				<= Edge* $mol_svg_path
 					geometry <= edge_geometry* \
 					style *
@@ -2501,6 +2506,13 @@ $bog_molefy_ring $mol_view
 				<= Spot* $mol_button_minor
 					hint <= part_name* \
 					click? <=> part_pick*? null
+					event *
+						^
+						pointerdown? <=> spot_down*? null
+						pointerup? <=> spot_up*? null
+						pointercancel? <=> spot_up*? null
+						pointerleave? <=> spot_up*? null
+						contextmenu? <=> spot_menu*? null
 					attr *
 						^
 						bog_molefy_ring_current <= part_current*

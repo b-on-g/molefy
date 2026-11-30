@@ -7683,8 +7683,25 @@ var $;
             $mol_assert_equal(ring.part_current('food'), true);
             ring.unselect();
             $mol_assert_equal(ring.chosen(), false);
-            ring.selected('pet');
+            ring.selected('nope');
             $mol_assert_equal(ring.chosen(), false);
+        },
+        'hold on icon shows its sum in center and does not open entry'($) {
+            const ring = $bog_molefy_ring.make({ $ });
+            ring.parts = () => [{ id: 'food', name: 'Еда', icon: 'food', sum: 6600000 }, { id: 'pet', name: 'Питомцы', icon: 'pet', sum: 0 }];
+            ring.currency = () => 'RUB';
+            let picked = '';
+            ring.pick = (id) => picked = id ?? '';
+            ring.spot_down('pet');
+            $mol_after_mock_warp();
+            ring.part_pick('pet');
+            $mol_assert_equal(ring.choice_name(), 'Питомцы');
+            $mol_assert_equal(ring.choice_sum(), $bog_molefy_money(0, 'RUB'));
+            $mol_assert_equal(picked, '');
+            ring.spot_down('food');
+            ring.spot_up('food');
+            ring.part_pick('food');
+            $mol_assert_equal(picked, 'food');
         },
         'many categories: at most 16 icons, every spent one beside its segment'($) {
             const ring = $bog_molefy_ring.make({ $ });
