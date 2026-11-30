@@ -31463,6 +31463,18 @@ var $;
 
 
 ;
+	($.$mol_icon_basket_outline) = class $mol_icon_basket_outline extends ($.$mol_icon) {
+		path(){
+			return "M22 9H17.21L12.83 2.44C12.64 2.16 12.32 2 12 2S11.36 2.16 11.17 2.45L6.79 9H2C1.45 9 1 9.45 1 10C1 10.09 1 10.18 1.04 10.27L3.58 19.54C3.81 20.38 4.58 21 5.5 21H18.5C19.42 21 20.19 20.38 20.43 19.54L22.97 10.27L23 10C23 9.45 22.55 9 22 9M12 4.8L14.8 9H9.2L12 4.8M18.5 19L5.5 19L3.31 11H20.7L18.5 19M12 13C10.9 13 10 13.9 10 15S10.9 17 12 17 14 16.1 14 15 13.1 13 12 13Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_home) = class $mol_icon_home extends ($.$mol_icon) {
 		path(){
 			return "M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z";
@@ -31475,9 +31487,33 @@ var $;
 
 
 ;
+	($.$mol_icon_home_outline) = class $mol_icon_home_outline extends ($.$mol_icon) {
+		path(){
+			return "M12 5.69L17 10.19V18H15V12H9V18H7V10.19L12 5.69M12 3L2 12H5V20H11V14H13V20H19V12H22";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_car) = class $mol_icon_car extends ($.$mol_icon) {
 		path(){
 			return "M5,11L6.5,6.5H17.5L19,11M17.5,16A1.5,1.5 0 0,1 16,14.5A1.5,1.5 0 0,1 17.5,13A1.5,1.5 0 0,1 19,14.5A1.5,1.5 0 0,1 17.5,16M6.5,16A1.5,1.5 0 0,1 5,14.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 8,14.5A1.5,1.5 0 0,1 6.5,16M18.92,6C18.72,5.42 18.16,5 17.5,5H6.5C5.84,5 5.28,5.42 5.08,6L3,12V20A1,1 0 0,0 4,21H5A1,1 0 0,0 6,20V19H18V20A1,1 0 0,0 19,21H20A1,1 0 0,0 21,20V12L18.92,6Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_car_outline) = class $mol_icon_car_outline extends ($.$mol_icon) {
+		path(){
+			return "M18.9 6C18.7 5.4 18.1 5 17.5 5H6.5C5.8 5 5.3 5.4 5.1 6L3 12V20C3 20.5 3.5 21 4 21H5C5.6 21 6 20.5 6 20V19H18V20C18 20.5 18.5 21 19 21H20C20.5 21 21 20.5 21 20V12L18.9 6M6.8 7H17.1L18.2 10H5.8L6.8 7M19 17H5V12H19V17M7.5 13C8.3 13 9 13.7 9 14.5S8.3 16 7.5 16 6 15.3 6 14.5 6.7 13 7.5 13M16.5 13C17.3 13 18 13.7 18 14.5S17.3 16 16.5 16C15.7 16 15 15.3 15 14.5S15.7 13 16.5 13Z";
 		}
 	};
 
@@ -31547,9 +31583,9 @@ var $;
 
 
 ;
-	($.$mol_icon_glass_cocktail) = class $mol_icon_glass_cocktail extends ($.$mol_icon) {
+	($.$mol_icon_movie) = class $mol_icon_movie extends ($.$mol_icon) {
 		path(){
-			return "M7.5,7L5.5,5H18.5L16.5,7M11,13V19H6V21H18V19H13V13L21,5V3H3V5L11,13Z";
+			return "M18,4L20,8H17L15,4H13L15,8H12L10,4H8L10,8H7L5,4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V4H18Z";
 		}
 	};
 
@@ -31559,9 +31595,33 @@ var $;
 
 
 ;
-	($.$mol_icon_soccer) = class $mol_icon_soccer extends ($.$mol_icon) {
+	($.$mol_icon_movie_open) = class $mol_icon_movie_open extends ($.$mol_icon) {
 		path(){
-			return "M16.93 17.12L16.13 15.76L17.59 11.39L19 10.92L20 11.67C20 11.7 20 11.75 20 11.81C20 11.88 20.03 11.94 20.03 12C20.03 13.97 19.37 15.71 18.06 17.21L16.93 17.12M9.75 15L8.38 10.97L12 8.43L15.62 10.97L14.25 15H9.75M12 20.03C11.12 20.03 10.29 19.89 9.5 19.61L8.81 18.1L9.47 17H14.58L15.19 18.1L14.5 19.61C13.71 19.89 12.88 20.03 12 20.03M5.94 17.21C5.41 16.59 4.95 15.76 4.56 14.75C4.17 13.73 3.97 12.81 3.97 12C3.97 11.94 4 11.88 4 11.81C4 11.75 4 11.7 4 11.67L5 10.92L6.41 11.39L7.87 15.76L7.07 17.12L5.94 17.21M11 5.29V6.69L7 9.46L5.66 9.04L5.24 7.68C5.68 7 6.33 6.32 7.19 5.66S8.87 4.57 9.65 4.35L11 5.29M14.35 4.35C15.13 4.57 15.95 5 16.81 5.66C17.67 6.32 18.32 7 18.76 7.68L18.34 9.04L17 9.47L13 6.7V5.29L14.35 4.35M4.93 4.93C3 6.89 2 9.25 2 12S3 17.11 4.93 19.07 9.25 22 12 22 17.11 21 19.07 19.07 22 14.75 22 12 21 6.89 19.07 4.93 14.75 2 12 2 6.89 3 4.93 4.93Z";
+			return "M20.84 2.18L16.91 2.96L19.65 6.5L21.62 6.1L20.84 2.18M13.97 3.54L12 3.93L14.75 7.46L16.71 7.07L13.97 3.54M9.07 4.5L7.1 4.91L9.85 8.44L11.81 8.05L9.07 4.5M4.16 5.5L3.18 5.69A2 2 0 0 0 1.61 8.04L2 10L6.9 9.03L4.16 5.5M2 10V20C2 21.11 2.9 22 4 22H20C21.11 22 22 21.11 22 20V10H2Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_movie_open_outline) = class $mol_icon_movie_open_outline extends ($.$mol_icon) {
+		path(){
+			return "M20.84 2.18L16.91 2.96L19.65 6.5L21.62 6.1L20.84 2.18M13.97 3.54L12 3.93L14.75 7.46L16.71 7.07L13.97 3.54M9.07 4.5L7.1 4.91L9.85 8.44L11.81 8.05L9.07 4.5M4.16 5.5L3.18 5.69C2.1 5.9 1.39 6.96 1.61 8.04L2 10L6.9 9.03L4.16 5.5M20 12V20H4V12H20M22 10H2V20C2 21.11 2.9 22 4 22H20C21.11 22 22 21.11 22 20V10Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_dumbbell) = class $mol_icon_dumbbell extends ($.$mol_icon) {
+		path(){
+			return "M20.57,14.86L22,13.43L20.57,12L17,15.57L8.43,7L12,3.43L10.57,2L9.14,3.43L7.71,2L5.57,4.14L4.14,2.71L2.71,4.14L4.14,5.57L2,7.71L3.43,9.14L2,10.57L3.43,12L7,8.43L15.57,17L12,20.57L13.43,22L14.86,20.57L16.29,22L18.43,19.86L19.86,21.29L21.29,19.86L19.86,18.43L22,16.29L20.57,14.86Z";
 		}
 	};
 
@@ -31583,9 +31643,21 @@ var $;
 
 
 ;
-	($.$mol_icon_thermometer) = class $mol_icon_thermometer extends ($.$mol_icon) {
+	($.$mol_icon_heart) = class $mol_icon_heart extends ($.$mol_icon) {
 		path(){
-			return "M15 13V5A3 3 0 0 0 9 5V13A5 5 0 1 0 15 13M12 4A1 1 0 0 1 13 5V8H11V5A1 1 0 0 1 12 4Z";
+			return "M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_heart_pulse) = class $mol_icon_heart_pulse extends ($.$mol_icon) {
+		path(){
+			return "M7.5,4A5.5,5.5 0 0,0 2,9.5C2,10 2.09,10.5 2.22,11H6.3L7.57,7.63C7.87,6.83 9.05,6.75 9.43,7.63L11.5,13L12.09,11.58C12.22,11.25 12.57,11 13,11H21.78C21.91,10.5 22,10 22,9.5A5.5,5.5 0 0,0 16.5,4C14.64,4 13,4.93 12,6.34C11,4.93 9.36,4 7.5,4V4M3,12.5A1,1 0 0,0 2,13.5A1,1 0 0,0 3,14.5H5.44L11,20C12,20.9 12,20.9 13,20L18.56,14.5H21A1,1 0 0,0 22,13.5A1,1 0 0,0 21,12.5H13.4L12.47,14.8C12.07,15.81 10.92,15.67 10.55,14.83L8.5,9.5L7.54,11.83C7.39,12.21 7.05,12.5 6.6,12.5H3Z";
 		}
 	};
 
@@ -31607,9 +31679,33 @@ var $;
 
 
 ;
+	($.$mol_icon_tshirt_crew_outline) = class $mol_icon_tshirt_crew_outline extends ($.$mol_icon) {
+		path(){
+			return "M16,21H8A1,1 0 0,1 7,20V12.07L5.7,13.12C5.31,13.5 4.68,13.5 4.29,13.12L1.46,10.29C1.07,9.9 1.07,9.27 1.46,8.88L7.34,3H9C9,4.1 10.34,5 12,5C13.66,5 15,4.1 15,3H16.66L22.54,8.88C22.93,9.27 22.93,9.9 22.54,10.29L19.71,13.12C19.32,13.5 18.69,13.5 18.3,13.12L17,12.07V20A1,1 0 0,1 16,21M20.42,9.58L16.11,5.28C15.8,5.63 15.43,5.94 15,6.2C14.16,6.7 13.13,7 12,7C10.3,7 8.79,6.32 7.89,5.28L3.58,9.58L5,11L8,9H9V19H15V9H16L19,11L20.42,9.58Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_phone) = class $mol_icon_phone extends ($.$mol_icon) {
 		path(){
 			return "M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_phone_outline) = class $mol_icon_phone_outline extends ($.$mol_icon) {
+		path(){
+			return "M20,15.5C18.8,15.5 17.5,15.3 16.4,14.9C16.3,14.9 16.2,14.9 16.1,14.9C15.8,14.9 15.6,15 15.4,15.2L13.2,17.4C10.4,15.9 8,13.6 6.6,10.8L8.8,8.6C9.1,8.3 9.2,7.9 9,7.6C8.7,6.5 8.5,5.2 8.5,4C8.5,3.5 8,3 7.5,3H4C3.5,3 3,3.5 3,4C3,13.4 10.6,21 20,21C20.5,21 21,20.5 21,20V16.5C21,16 20.5,15.5 20,15.5M5,5H6.5C6.6,5.9 6.8,6.8 7,7.6L5.8,8.8C5.4,7.6 5.1,6.3 5,5M19,19C17.7,18.9 16.4,18.6 15.2,18.2L16.4,17C17.2,17.2 18.1,17.4 19,17.4V19Z";
 		}
 	};
 
@@ -31631,9 +31727,33 @@ var $;
 
 
 ;
-	($.$mol_icon_cat) = class $mol_icon_cat extends ($.$mol_icon) {
+	($.$mol_icon_gift_outline) = class $mol_icon_gift_outline extends ($.$mol_icon) {
 		path(){
-			return "M12,8L10.67,8.09C9.81,7.07 7.4,4.5 5,4.5C5,4.5 3.03,7.46 4.96,11.41C4.41,12.24 4.07,12.67 4,13.66L2.07,13.95L2.28,14.93L4.04,14.67L4.18,15.38L2.61,16.32L3.08,17.21L4.53,16.32C5.68,18.76 8.59,20 12,20C15.41,20 18.32,18.76 19.47,16.32L20.92,17.21L21.39,16.32L19.82,15.38L19.96,14.67L21.72,14.93L21.93,13.95L20,13.66C19.93,12.67 19.59,12.24 19.04,11.41C20.97,7.46 19,4.5 19,4.5C16.6,4.5 14.19,7.07 13.33,8.09L12,8M9,11A1,1 0 0,1 10,12A1,1 0 0,1 9,13A1,1 0 0,1 8,12A1,1 0 0,1 9,11M15,11A1,1 0 0,1 16,12A1,1 0 0,1 15,13A1,1 0 0,1 14,12A1,1 0 0,1 15,11M11,14H13L12.3,15.39C12.5,16.03 13.06,16.5 13.75,16.5A1.5,1.5 0 0,0 15.25,15H15.75A2,2 0 0,1 13.75,17C13,17 12.35,16.59 12,16V16H12C11.65,16.59 11,17 10.25,17A2,2 0 0,1 8.25,15H8.75A1.5,1.5 0 0,0 10.25,16.5C10.94,16.5 11.5,16.03 11.7,15.39L11,14Z";
+			return "M22,12V20A2,2 0 0,1 20,22H4A2,2 0 0,1 2,20V12A1,1 0 0,1 1,11V8A2,2 0 0,1 3,6H6.17C6.06,5.69 6,5.35 6,5A3,3 0 0,1 9,2C10,2 10.88,2.5 11.43,3.24V3.23L12,4L12.57,3.23V3.24C13.12,2.5 14,2 15,2A3,3 0 0,1 18,5C18,5.35 17.94,5.69 17.83,6H21A2,2 0 0,1 23,8V11A1,1 0 0,1 22,12M4,20H11V12H4V20M20,20V12H13V20H20M9,4A1,1 0 0,0 8,5A1,1 0 0,0 9,6A1,1 0 0,0 10,5A1,1 0 0,0 9,4M15,4A1,1 0 0,0 14,5A1,1 0 0,0 15,6A1,1 0 0,0 16,5A1,1 0 0,0 15,4M3,8V10H11V8H3M13,8V10H21V8H13Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_paw) = class $mol_icon_paw extends ($.$mol_icon) {
+		path(){
+			return "M8.35,3C9.53,2.83 10.78,4.12 11.14,5.9C11.5,7.67 10.85,9.25 9.67,9.43C8.5,9.61 7.24,8.32 6.87,6.54C6.5,4.77 7.17,3.19 8.35,3M15.5,3C16.69,3.19 17.35,4.77 17,6.54C16.62,8.32 15.37,9.61 14.19,9.43C13,9.25 12.35,7.67 12.72,5.9C13.08,4.12 14.33,2.83 15.5,3M3,7.6C4.14,7.11 5.69,8 6.5,9.55C7.26,11.13 7,12.79 5.87,13.28C4.74,13.77 3.2,12.89 2.41,11.32C1.62,9.75 1.9,8.08 3,7.6M21,7.6C22.1,8.08 22.38,9.75 21.59,11.32C20.8,12.89 19.26,13.77 18.13,13.28C17,12.79 16.74,11.13 17.5,9.55C18.31,8 19.86,7.11 21,7.6M19.33,18.38C19.37,19.32 18.65,20.36 17.79,20.75C16,21.57 13.88,19.87 11.89,19.87C9.9,19.87 7.76,21.64 6,20.75C5,20.26 4.31,18.96 4.44,17.88C4.62,16.39 6.41,15.59 7.47,14.5C8.88,13.09 9.88,10.44 11.89,10.44C13.89,10.44 14.95,13.05 16.3,14.5C17.41,15.72 19.26,16.75 19.33,18.38Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_paw_outline) = class $mol_icon_paw_outline extends ($.$mol_icon) {
+		path(){
+			return "M22.83 8.25C22.56 7.5 22.05 6.96 21.4 6.68C20.23 6.18 18.81 6.6 17.7 7.66C17.81 7.37 17.91 7.06 18 6.73C18.25 5.38 18.03 4.03 17.38 3.12C16.95 2.5 16.33 2.11 15.64 2C14.1 1.78 12.57 3.08 11.93 5C11.29 3.05 9.74 1.76 8.19 2C7.5 2.12 6.88 2.53 6.45 3.16C5.81 4.09 5.61 5.39 5.89 6.74C5.94 7 6 7.24 6.09 7.47C5 6.56 3.7 6.2 2.6 6.68C1.94 6.97 1.44 7.53 1.17 8.27C.794 9.31 .92 10.58 1.5 11.77C2.34 13.4 3.82 14.41 5.21 14.41C5.57 14.41 5.93 14.34 6.27 14.2C6.93 13.91 7.44 13.35 7.71 12.63C8.03 11.79 8 10.77 7.64 9.76C8.19 10.19 8.81 10.45 9.45 10.45C9.57 10.45 9.7 10.44 9.82 10.42C10.5 10.32 11.12 9.92 11.55 9.3C11.7 9.08 11.83 8.84 11.93 8.58C12.03 8.84 12.15 9.08 12.3 9.29C12.73 9.91 13.35 10.31 14.04 10.42C14.16 10.44 14.29 10.45 14.41 10.45C15.13 10.45 15.83 10.12 16.43 9.57C16 10.64 15.96 11.73 16.29 12.63C16.56 13.36 17.07 13.91 17.73 14.2C18.07 14.34 18.43 14.41 18.8 14.41C20.18 14.41 21.66 13.4 22.5 11.77C23.08 10.58 23.21 9.3 22.83 8.25M5.84 11.93C5.72 12.26 5.53 12.34 5.47 12.36C4.92 12.6 3.88 12 3.3 10.87C2.9 10.06 2.91 9.35 3.05 8.94C3.13 8.73 3.25 8.58 3.4 8.5C3.5 8.5 3.58 8.46 3.68 8.46C4.26 8.46 5.1 9.03 5.6 10C5.93 10.68 6.03 11.43 5.84 11.93M9.91 8.16C9.79 8.32 9.66 8.42 9.5 8.44C9 8.5 8.14 7.73 7.85 6.34C7.65 5.38 7.85 4.66 8.1 4.29C8.22 4.12 8.36 4 8.5 4C9 3.91 9.88 4.69 10.16 6.1C10.36 7.07 10.16 7.8 9.91 8.16M16 6.33C15.72 7.73 14.83 8.5 14.34 8.44C14.28 8.43 14.12 8.41 13.94 8.15C13.69 7.79 13.5 7.07 13.7 6.1C13.97 4.76 14.8 4 15.29 4C15.32 4 15.34 4 15.36 4C15.5 4 15.63 4.11 15.75 4.27C16.07 4.73 16.18 5.54 16 6.33M20.7 10.87C20.12 12 19.08 12.6 18.53 12.36C18.47 12.34 18.28 12.26 18.16 11.93C18 11.43 18.07 10.68 18.39 10C18.9 9.04 19.75 8.47 20.33 8.47C20.43 8.47 20.5 8.5 20.6 8.5H20.61C20.76 8.58 20.87 8.72 20.95 8.94C21.1 9.34 21.11 10.06 20.7 10.87M16.3 14.5C14.95 13.05 13.89 10.44 11.89 10.44C9.88 10.44 8.88 13.09 7.47 14.5C6.41 15.59 4.62 16.39 4.44 17.88C4.31 18.96 5 20.26 6 20.75C6.35 20.93 6.72 21 7.1 21C8.61 21 10.3 19.87 11.89 19.87C13.5 19.87 15.18 20.97 16.71 20.97C17.08 20.97 17.44 20.91 17.79 20.75C18.65 20.36 19.37 19.32 19.33 18.38C19.26 16.75 17.41 15.72 16.3 14.5M16.96 18.93C16.92 18.95 16.85 18.97 16.71 18.97C16.29 18.97 15.63 18.75 15 18.54C14.08 18.23 13.03 17.87 11.89 17.87C10.75 17.87 9.7 18.24 8.78 18.56C8.15 18.77 7.5 19 7.1 19C6.97 19 6.92 19 6.88 18.95C6.66 18.84 6.4 18.37 6.43 18.12C6.5 17.89 7.23 17.31 7.59 17C8.03 16.68 8.5 16.33 8.89 15.91C9.44 15.36 9.89 14.73 10.33 14.12C10.78 13.5 11.53 12.44 11.89 12.44C12.29 12.44 13.08 13.56 13.56 14.22C13.95 14.78 14.36 15.35 14.82 15.85C15.21 16.27 15.62 16.64 16 17C16.54 17.45 17.32 18.14 17.33 18.44C17.32 18.58 17.12 18.86 16.96 18.93Z";
 		}
 	};
 
@@ -31655,6 +31775,18 @@ var $;
 
 
 ;
+	($.$mol_icon_circle_multiple_outline) = class $mol_icon_circle_multiple_outline extends ($.$mol_icon) {
+		path(){
+			return "M15,4A8,8 0 0,1 23,12A8,8 0 0,1 15,20A8,8 0 0,1 7,12A8,8 0 0,1 15,4M15,18A6,6 0 0,0 21,12A6,6 0 0,0 15,6A6,6 0 0,0 9,12A6,6 0 0,0 15,18M3,12C3,14.61 4.67,16.83 7,17.65V19.74C3.55,18.85 1,15.73 1,12C1,8.27 3.55,5.15 7,4.26V6.35C4.67,7.17 3,9.39 3,12Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_piggy_bank) = class $mol_icon_piggy_bank extends ($.$mol_icon) {
 		path(){
 			return "M19.83 7.5L17.56 5.23C17.63 4.81 17.74 4.42 17.88 4.08C17.96 3.9 18 3.71 18 3.5C18 2.67 17.33 2 16.5 2C14.86 2 13.41 2.79 12.5 4H7.5C4.46 4 2 6.46 2 9.5S4.5 21 4.5 21H10V19H12V21H17.5L19.18 15.41L22 14.47V7.5H19.83M13 9H8V7H13V9M16 11C15.45 11 15 10.55 15 10S15.45 9 16 9C16.55 9 17 9.45 17 10S16.55 11 16 11Z";
@@ -31667,9 +31799,33 @@ var $;
 
 
 ;
+	($.$mol_icon_piggy_bank_outline) = class $mol_icon_piggy_bank_outline extends ($.$mol_icon) {
+		path(){
+			return "M15 10C15 9.45 15.45 9 16 9C16.55 9 17 9.45 17 10S16.55 11 16 11 15 10.55 15 10M8 9H13V7H8V9M22 7.5V14.47L19.18 15.41L17.5 21H12V19H10V21H4.5C4.5 21 2 12.54 2 9.5S4.46 4 7.5 4H12.5C13.41 2.79 14.86 2 16.5 2C17.33 2 18 2.67 18 3.5C18 3.71 17.96 3.9 17.88 4.08C17.74 4.42 17.62 4.81 17.56 5.23L19.83 7.5H22M20 9.5H19L15.5 6C15.5 5.35 15.59 4.71 15.76 4.09C14.79 4.34 14 5.06 13.67 6H7.5C5.57 6 4 7.57 4 9.5C4 11.38 5.22 16.15 6 19H8V17H14V19H16L17.56 13.85L20 13.03V9.5Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_bank) = class $mol_icon_bank extends ($.$mol_icon) {
 		path(){
 			return "M11.5,1L2,6V8H21V6M16,10V17H19V10M2,22H21V19H2M10,10V17H13V10M4,10V17H7V10H4Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_bank_outline) = class $mol_icon_bank_outline extends ($.$mol_icon) {
+		path(){
+			return "M6.5,10H4.5V17H6.5V10M12.5,10H10.5V17H12.5V10M21,19H2V21H21V19M18.5,10H16.5V17H18.5V10M11.5,3.26L16.71,6H6.29L11.5,3.26M11.5,1L2,6V8H21V6L11.5,1Z";
 		}
 	};
 
@@ -31703,9 +31859,21 @@ var $;
 
 
 ;
-	($.$mol_icon_devices) = class $mol_icon_devices extends ($.$mol_icon) {
+	($.$mol_icon_file_document_outline) = class $mol_icon_file_document_outline extends ($.$mol_icon) {
 		path(){
-			return "M3 6H21V4H3C1.9 4 1 4.9 1 6V18C1 19.1 1.9 20 3 20H7V18H3V6M13 12H9V13.78C8.39 14.33 8 15.11 8 16C8 16.89 8.39 17.67 9 18.22V20H13V18.22C13.61 17.67 14 16.88 14 16S13.61 14.33 13 13.78V12M11 17.5C10.17 17.5 9.5 16.83 9.5 16S10.17 14.5 11 14.5 12.5 15.17 12.5 16 11.83 17.5 11 17.5M22 8H16C15.5 8 15 8.5 15 9V19C15 19.5 15.5 20 16 20H22C22.5 20 23 19.5 23 19V9C23 8.5 22.5 8 22 8M21 18H17V10H21V18Z";
+			return "M6,2A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2H6M6,4H13V9H18V20H6V4M8,12V14H16V12H8M8,16V18H13V16H8Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_laptop) = class $mol_icon_laptop extends ($.$mol_icon) {
+		path(){
+			return "M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H0V20H24V18H20Z";
 		}
 	};
 
@@ -31727,9 +31895,33 @@ var $;
 
 
 ;
+	($.$mol_icon_account_group_outline) = class $mol_icon_account_group_outline extends ($.$mol_icon) {
+		path(){
+			return "M12,5A3.5,3.5 0 0,0 8.5,8.5A3.5,3.5 0 0,0 12,12A3.5,3.5 0 0,0 15.5,8.5A3.5,3.5 0 0,0 12,5M12,7A1.5,1.5 0 0,1 13.5,8.5A1.5,1.5 0 0,1 12,10A1.5,1.5 0 0,1 10.5,8.5A1.5,1.5 0 0,1 12,7M5.5,8A2.5,2.5 0 0,0 3,10.5C3,11.44 3.53,12.25 4.29,12.68C4.65,12.88 5.06,13 5.5,13C5.94,13 6.35,12.88 6.71,12.68C7.08,12.47 7.39,12.17 7.62,11.81C6.89,10.86 6.5,9.7 6.5,8.5C6.5,8.41 6.5,8.31 6.5,8.22C6.2,8.08 5.86,8 5.5,8M18.5,8C18.14,8 17.8,8.08 17.5,8.22C17.5,8.31 17.5,8.41 17.5,8.5C17.5,9.7 17.11,10.86 16.38,11.81C16.5,12 16.63,12.15 16.78,12.3C16.94,12.45 17.1,12.58 17.29,12.68C17.65,12.88 18.06,13 18.5,13C18.94,13 19.35,12.88 19.71,12.68C20.47,12.25 21,11.44 21,10.5A2.5,2.5 0 0,0 18.5,8M12,14C9.66,14 5,15.17 5,17.5V19H19V17.5C19,15.17 14.34,14 12,14M4.71,14.55C2.78,14.78 0,15.76 0,17.5V19H3V17.07C3,16.06 3.69,15.22 4.71,14.55M19.29,14.55C20.31,15.22 21,16.06 21,17.07V19H24V17.5C24,15.76 21.22,14.78 19.29,14.55M12,16C13.53,16 15.24,16.5 16.23,17H7.77C8.76,16.5 10.47,16 12,16Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_bullhorn) = class $mol_icon_bullhorn extends ($.$mol_icon) {
 		path(){
 			return "M12,8H4A2,2 0 0,0 2,10V14A2,2 0 0,0 4,16H5V20A1,1 0 0,0 6,21H8A1,1 0 0,0 9,20V16H12L17,20V4L12,8M21.5,12C21.5,13.71 20.54,15.26 19,16V8C20.53,8.75 21.5,10.3 21.5,12Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_bullhorn_outline) = class $mol_icon_bullhorn_outline extends ($.$mol_icon) {
+		path(){
+			return "M12,8H4A2,2 0 0,0 2,10V14A2,2 0 0,0 4,16H5V20A1,1 0 0,0 6,21H8A1,1 0 0,0 9,20V16H12L17,20V4L12,8M15,15.6L13,14H4V10H13L15,8.4V15.6M21.5,12C21.5,13.71 20.54,15.26 19,16V8C20.53,8.75 21.5,10.3 21.5,12Z";
 		}
 	};
 
@@ -31751,9 +31943,33 @@ var $;
 
 
 ;
+	($.$mol_icon_briefcase_outline) = class $mol_icon_briefcase_outline extends ($.$mol_icon) {
+		path(){
+			return "M20,6C20.58,6 21.05,6.2 21.42,6.59C21.8,7 22,7.45 22,8V19C22,19.55 21.8,20 21.42,20.41C21.05,20.8 20.58,21 20,21H4C3.42,21 2.95,20.8 2.58,20.41C2.2,20 2,19.55 2,19V8C2,7.45 2.2,7 2.58,6.59C2.95,6.2 3.42,6 4,6H8V4C8,3.42 8.2,2.95 8.58,2.58C8.95,2.2 9.42,2 10,2H14C14.58,2 15.05,2.2 15.42,2.58C15.8,2.95 16,3.42 16,4V6H20M4,8V19H20V8H4M14,6V4H10V6H14Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_school) = class $mol_icon_school extends ($.$mol_icon) {
 		path(){
 			return "M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_school_outline) = class $mol_icon_school_outline extends ($.$mol_icon) {
+		path(){
+			return "M12 3L1 9L5 11.18V17.18L12 21L19 17.18V11.18L21 10.09V17H23V9L12 3M18.82 9L12 12.72L5.18 9L12 5.28L18.82 9M17 16L12 18.72L7 16V12.27L12 15L17 12.27V16Z";
 		}
 	};
 
@@ -31787,6 +32003,18 @@ var $;
 
 
 ;
+	($.$mol_icon_book_open_outline) = class $mol_icon_book_open_outline extends ($.$mol_icon) {
+		path(){
+			return "M21,4H3A2,2 0 0,0 1,6V19A2,2 0 0,0 3,21H21A2,2 0 0,0 23,19V6A2,2 0 0,0 21,4M3,19V6H11V19H3M21,19H13V6H21V19M14,9.5H20V11H14V9.5M14,12H20V13.5H14V12M14,14.5H20V16H14V14.5Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_pill) = class $mol_icon_pill extends ($.$mol_icon) {
 		path(){
 			return "M4.22,11.29L11.29,4.22C13.64,1.88 17.43,1.88 19.78,4.22C22.12,6.56 22.12,10.36 19.78,12.71L12.71,19.78C10.36,22.12 6.56,22.12 4.22,19.78C1.88,17.43 1.88,13.64 4.22,11.29M5.64,12.71C4.59,13.75 4.24,15.24 4.6,16.57L10.59,10.59L14.83,14.83L18.36,11.29C19.93,9.73 19.93,7.2 18.36,5.64C16.8,4.07 14.27,4.07 12.71,5.64L5.64,12.71Z";
@@ -31799,9 +32027,9 @@ var $;
 
 
 ;
-	($.$mol_icon_hammer) = class $mol_icon_hammer extends ($.$mol_icon) {
+	($.$mol_icon_wrench) = class $mol_icon_wrench extends ($.$mol_icon) {
 		path(){
-			return "M2 19.63L13.43 8.2L12.72 7.5L14.14 6.07L12 3.89C13.2 2.7 15.09 2.7 16.27 3.89L19.87 7.5L18.45 8.91H21.29L22 9.62L18.45 13.21L17.74 12.5V9.62L16.27 11.04L15.56 10.33L4.13 21.76L2 19.63Z";
+			return "M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z";
 		}
 	};
 
@@ -31811,9 +32039,9 @@ var $;
 
 
 ;
-	($.$mol_icon_hammer_wrench) = class $mol_icon_hammer_wrench extends ($.$mol_icon) {
+	($.$mol_icon_wrench_outline) = class $mol_icon_wrench_outline extends ($.$mol_icon) {
 		path(){
-			return "M13.78 15.3L19.78 21.3L21.89 19.14L15.89 13.14L13.78 15.3M17.5 10.1C17.11 10.1 16.69 10.05 16.36 9.91L4.97 21.25L2.86 19.14L10.27 11.74L8.5 9.96L7.78 10.66L6.33 9.25V12.11L5.63 12.81L2.11 9.25L2.81 8.55H5.62L4.22 7.14L7.78 3.58C8.95 2.41 10.83 2.41 12 3.58L9.89 5.74L11.3 7.14L10.59 7.85L12.38 9.63L14.2 7.75C14.06 7.42 14 7 14 6.63C14 4.66 15.56 3.11 17.5 3.11C18.09 3.11 18.61 3.25 19.08 3.53L16.41 6.2L17.91 7.7L20.58 5.03C20.86 5.5 21 6 21 6.63C21 8.55 19.45 10.1 17.5 10.1Z";
+			return "M22.61,19L13.53,9.91C14.46,7.57 14,4.81 12.09,2.91C9.79,0.61 6.21,0.4 3.66,2.26L7.5,6.11L6.08,7.5L2.25,3.69C0.39,6.23 0.6,9.82 2.9,12.11C4.76,13.97 7.47,14.46 9.79,13.59L18.9,22.7C19.29,23.09 19.92,23.09 20.31,22.7L22.61,20.4C23,20 23,19.39 22.61,19M19.61,20.59L10.15,11.13C9.54,11.58 8.86,11.85 8.15,11.95C6.79,12.15 5.36,11.74 4.32,10.7C3.37,9.76 2.93,8.5 3,7.26L6.09,10.35L10.33,6.11L7.24,3C8.5,2.95 9.73,3.39 10.68,4.33C11.76,5.41 12.17,6.9 11.92,8.29C11.8,9 11.5,9.66 11.04,10.25L20.5,19.7L19.61,20.59Z";
 		}
 	};
 
@@ -31847,9 +32075,33 @@ var $;
 
 
 ;
+	($.$mol_icon_hand_coin_outline) = class $mol_icon_hand_coin_outline extends ($.$mol_icon) {
+		path(){
+			return "M16 2C13.24 2 11 4.24 11 7S13.24 12 16 12 21 9.76 21 7 18.76 2 16 2M16 10C14.34 10 13 8.66 13 7S14.34 4 16 4 19 5.34 19 7 17.66 10 16 10M19 16H17C17 14.8 16.25 13.72 15.13 13.3L8.97 11H1V22H7V20.56L14 22.5L22 20V19C22 17.34 20.66 16 19 16M5 20H3V13H5V20M13.97 20.41L7 18.5V13H8.61L14.43 15.17C14.77 15.3 15 15.63 15 16C15 16 13 15.95 12.7 15.85L10.32 15.06L9.69 16.96L12.07 17.75C12.58 17.92 13.11 18 13.65 18H19C19.39 18 19.74 18.24 19.9 18.57L13.97 20.41Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_sack) = class $mol_icon_sack extends ($.$mol_icon) {
 		path(){
 			return "M16,9C20,11 21,18 21,18C21,18 22,22 16,22C10,22 8,22 8,22C2,22 3,18 3,18C3,18 4,11 8,9M14,4L12,2L10,4L6,2L8,7H16L18,2L14,4Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_sack_outline) = class $mol_icon_sack_outline extends ($.$mol_icon) {
+		path(){
+			return "M19 18.28V18.05C18.95 17.88 18.9 17.63 18.83 17.32C18.69 16.69 18.46 15.85 18.13 14.95C17.5 13.23 16.58 11.74 15.47 11H8.53C7.42 11.74 6.5 13.23 5.87 14.95C5.54 15.85 5.31 16.69 5.17 17.32C5.1 17.63 5.05 17.88 5 18.05V18.29L4.97 18.39L4.95 18.45C4.94 18.5 4.94 18.55 4.94 18.63C4.94 18.79 4.97 18.96 5.04 19.11C5.09 19.21 5.5 20 8 20H16C18.5 20 18.91 19.21 18.96 19.11C19.03 18.96 19.06 18.79 19.06 18.63C19.06 18.55 19.06 18.5 19.05 18.45L19.03 18.39L19 18.29V18.28M3 18C3 18 4 11 8 9H16C20 11 21 18 21 18C21 18 22 22 16 22H8C2 22 3 18 3 18M10 4L12 2L14 4L18 2L16 7H8L6 2L10 4Z";
 		}
 	};
 
@@ -31883,9 +32135,21 @@ var $;
 
 
 ;
-	($.$mol_icon_baby_carriage) = class $mol_icon_baby_carriage extends ($.$mol_icon) {
+	($.$mol_icon_baby_face) = class $mol_icon_baby_face extends ($.$mol_icon) {
 		path(){
-			return "M13,2V10H21A8,8 0 0,0 13,2M19.32,15.89C20.37,14.54 21,12.84 21,11H6.44L5.5,9H2V11H4.22C4.22,11 6.11,15.07 6.34,15.42C5.24,16 4.5,17.17 4.5,18.5A3.5,3.5 0 0,0 8,22C9.76,22 11.22,20.7 11.46,19H13.54C13.78,20.7 15.24,22 17,22A3.5,3.5 0 0,0 20.5,18.5C20.5,17.46 20.04,16.53 19.32,15.89M8,20A1.5,1.5 0 0,1 6.5,18.5A1.5,1.5 0 0,1 8,17A1.5,1.5 0 0,1 9.5,18.5A1.5,1.5 0 0,1 8,20M17,20A1.5,1.5 0 0,1 15.5,18.5A1.5,1.5 0 0,1 17,17A1.5,1.5 0 0,1 18.5,18.5A1.5,1.5 0 0,1 17,20Z";
+			return "M1,12C1,10.19 2.2,8.66 3.86,8.17C5.29,5.11 8.4,3 12,3C15.6,3 18.71,5.11 20.15,8.17C21.8,8.66 23,10.19 23,12C23,13.81 21.8,15.34 20.15,15.83C18.71,18.89 15.6,21 12,21C8.4,21 5.29,18.89 3.86,15.83C2.2,15.34 1,13.81 1,12M14.5,9.25A1.25,1.25 0 0,0 13.25,10.5A1.25,1.25 0 0,0 14.5,11.75A1.25,1.25 0 0,0 15.75,10.5A1.25,1.25 0 0,0 14.5,9.25M9.5,9.25A1.25,1.25 0 0,0 8.25,10.5A1.25,1.25 0 0,0 9.5,11.75A1.25,1.25 0 0,0 10.75,10.5A1.25,1.25 0 0,0 9.5,9.25M7.5,14C8.26,15.77 10,17 12,17C14,17 15.74,15.77 16.5,14H7.5M3,12C3,12.82 3.5,13.53 4.21,13.84C4.07,13.25 4,12.63 4,12C4,11.37 4.07,10.75 4.21,10.16C3.5,10.47 3,11.18 3,12M21,12C21,11.18 20.5,10.47 19.79,10.16C19.93,10.75 20,11.37 20,12C20,12.63 19.93,13.25 19.79,13.84C20.5,13.53 21,12.82 21,12Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_baby_face_outline) = class $mol_icon_baby_face_outline extends ($.$mol_icon) {
+		path(){
+			return "M14.5,9.25A1.25,1.25 0 0,1 15.75,10.5A1.25,1.25 0 0,1 14.5,11.75A1.25,1.25 0 0,1 13.25,10.5A1.25,1.25 0 0,1 14.5,9.25M9.5,9.25A1.25,1.25 0 0,1 10.75,10.5A1.25,1.25 0 0,1 9.5,11.75A1.25,1.25 0 0,1 8.25,10.5A1.25,1.25 0 0,1 9.5,9.25M7.5,14H16.5C15.74,15.77 14,17 12,17C10,17 8.26,15.77 7.5,14M1,12C1,10.19 2.2,8.66 3.86,8.17C5.29,5.11 8.4,3 12,3C15.6,3 18.71,5.11 20.15,8.17C21.8,8.66 23,10.19 23,12C23,13.81 21.8,15.34 20.15,15.83C18.71,18.89 15.6,21 12,21C8.4,21 5.29,18.89 3.86,15.83C2.2,15.34 1,13.81 1,12M12,5C8.82,5 6.14,7.12 5.28,10H5A2,2 0 0,0 3,12A2,2 0 0,0 5,14H5.28C6.14,16.88 8.82,19 12,19C15.18,19 17.86,16.88 18.72,14H19A2,2 0 0,0 21,12A2,2 0 0,0 19,10H18.72C17.86,7.12 15.18,5 12,5Z";
 		}
 	};
 
@@ -31907,9 +32171,33 @@ var $;
 
 
 ;
+	($.$mol_icon_cart_outline) = class $mol_icon_cart_outline extends ($.$mol_icon) {
+		path(){
+			return "M17,18A2,2 0 0,1 19,20A2,2 0 0,1 17,22C15.89,22 15,21.1 15,20C15,18.89 15.89,18 17,18M1,2H4.27L5.21,4H20A1,1 0 0,1 21,5C21,5.17 20.95,5.34 20.88,5.5L17.3,11.97C16.96,12.58 16.3,13 15.55,13H8.1L7.2,14.63L7.17,14.75A0.25,0.25 0 0,0 7.42,15H19V17H7C5.89,17 5,16.1 5,15C5,14.65 5.09,14.32 5.24,14.04L6.6,11.59L3,4H1V2M7,18A2,2 0 0,1 9,20A2,2 0 0,1 7,22C5.89,22 5,21.1 5,20C5,18.89 5.89,18 7,18M16,11L18.78,6H6.14L8.5,11H16Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_wallet) = class $mol_icon_wallet extends ($.$mol_icon) {
 		path(){
 			return "M21,18V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5A2,2 0 0,1 5,3H19A2,2 0 0,1 21,5V6H12C10.89,6 10,6.9 10,8V16A2,2 0 0,0 12,18M12,16H22V8H12M16,13.5A1.5,1.5 0 0,1 14.5,12A1.5,1.5 0 0,1 16,10.5A1.5,1.5 0 0,1 17.5,12A1.5,1.5 0 0,1 16,13.5Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_wallet_outline) = class $mol_icon_wallet_outline extends ($.$mol_icon) {
+		path(){
+			return "M5,3C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V16.72C21.59,16.37 22,15.74 22,15V9C22,8.26 21.59,7.63 21,7.28V5A2,2 0 0,0 19,3H5M5,5H19V7H13A2,2 0 0,0 11,9V15A2,2 0 0,0 13,17H19V19H5V5M13,9H20V15H13V9M16,10.5A1.5,1.5 0 0,0 14.5,12A1.5,1.5 0 0,0 16,13.5A1.5,1.5 0 0,0 17.5,12A1.5,1.5 0 0,0 16,10.5Z";
 		}
 	};
 
@@ -31931,6 +32219,18 @@ var $;
 
 
 ;
+	($.$mol_icon_credit_card_outline) = class $mol_icon_credit_card_outline extends ($.$mol_icon) {
+		path(){
+			return "M20,8H4V6H20M20,18H4V12H20M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_safe) = class $mol_icon_safe extends ($.$mol_icon) {
 		path(){
 			return "M4,4A2,2 0 0,0 2,6V17A2,2 0 0,0 4,19V20H6V19H17V20H19V19A2,2 0 0,0 21,17V16H22V14H21V9H22V7H21V6A2,2 0 0,0 19,4H4M4,6H19V17H4V6M13.5,7.5A4,4 0 0,0 9.5,11.5A4,4 0 0,0 13.5,15.5A4,4 0 0,0 17.5,11.5A4,4 0 0,0 13.5,7.5M5,9V14H7V9H5M13.5,9.5A2,2 0 0,1 15.5,11.5A2,2 0 0,1 13.5,13.5A2,2 0 0,1 11.5,11.5A2,2 0 0,1 13.5,9.5Z";
@@ -31943,9 +32243,45 @@ var $;
 
 
 ;
+	($.$mol_icon_safe_square) = class $mol_icon_safe_square extends ($.$mol_icon) {
+		path(){
+			return "M20 2C21.1 2 22 2.9 22 4V20C22 21.1 21.1 22 20 22H19V23H15V22H9V23H5V22H4C2.9 22 2 21.1 2 20V4C2 2.9 2.9 2 4 2H20M17 12C17 11 16.7 10 16.2 9.2L17.7 7.7L16.3 6.3L14.8 7.8C14 7.3 13 7 12 7C11 7 10 7.3 9.2 7.8L7.8 6.3L6.3 7.8L7.8 9.3C7.3 10 7 11 7 12C7 13 7.3 14 7.8 14.8L6.3 16.3L7.8 17.7L9.3 16.2C10 16.7 11 17 12 17C13 17 14 16.7 14.8 16.2L16.3 17.7L17.7 16.3L16.2 14.8C16.7 14 17 13 17 12M12 9C13.7 9 15 10.3 15 12C15 13.7 13.7 15 12 15C10.3 15 9 13.7 9 12C9 10.3 10.3 9 12 9M12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_safe_square_outline) = class $mol_icon_safe_square_outline extends ($.$mol_icon) {
+		path(){
+			return "M10 12C10 10.9 10.9 10 12 10C13.1 10 14 10.9 14 12C14 13.1 13.1 14 12 14C10.9 14 10 13.1 10 12M7.8 17.7L6.3 16.3L7.8 14.8C7.3 14 7 13 7 12C7 11 7.3 10 7.8 9.3L6.3 7.8L7.8 6.3L9.2 7.8C10 7.3 11 7 12 7C13 7 14 7.3 14.8 7.8L16.3 6.3L17.7 7.7L16.2 9.2C16.7 10 17 11 17 12C17 13 16.7 14 16.2 14.8L17.7 16.3L16.3 17.7L14.8 16.2C14 16.7 13 17 12 17C11 17 10 16.7 9.3 16.2L7.8 17.7M12 9C10.3 9 9 10.3 9 12C9 13.7 10.3 15 12 15C13.7 15 15 13.7 15 12C15 10.3 13.7 9 12 9M20 2C21.1 2 22 2.9 22 4V20C22 21.1 21.1 22 20 22H19V23H15V22H9V23H5V22H4C2.9 22 2 21.1 2 20V4C2 2.9 2.9 2 4 2H20M20 20V4H4V20H20Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_tag) = class $mol_icon_tag extends ($.$mol_icon) {
 		path(){
 			return "M5.5,7A1.5,1.5 0 0,1 4,5.5A1.5,1.5 0 0,1 5.5,4A1.5,1.5 0 0,1 7,5.5A1.5,1.5 0 0,1 5.5,7M21.41,11.58L12.41,2.58C12.05,2.22 11.55,2 11,2H4C2.89,2 2,2.89 2,4V11C2,11.55 2.22,12.05 2.59,12.41L11.58,21.41C11.95,21.77 12.45,22 13,22C13.55,22 14.05,21.77 14.41,21.41L21.41,14.41C21.78,14.05 22,13.55 22,13C22,12.44 21.77,11.94 21.41,11.58Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_tag_outline) = class $mol_icon_tag_outline extends ($.$mol_icon) {
+		path(){
+			return "M21.41 11.58L12.41 2.58A2 2 0 0 0 11 2H4A2 2 0 0 0 2 4V11A2 2 0 0 0 2.59 12.42L11.59 21.42A2 2 0 0 0 13 22A2 2 0 0 0 14.41 21.41L21.41 14.41A2 2 0 0 0 22 13A2 2 0 0 0 21.41 11.58M13 20L4 11V4H11L20 13M6.5 5A1.5 1.5 0 1 1 5 6.5A1.5 1.5 0 0 1 6.5 5Z";
 		}
 	};
 
@@ -31975,13 +32311,13 @@ var $;
 var $;
 (function ($) {
     const icons = {
-        food: $mol_icon_basket, home: $mol_icon_home, car: $mol_icon_car, cafe: $mol_icon_silverware_fork_knife, bus: $mol_icon_train,
-        hygiene: $mol_icon_toothbrush, fun: $mol_icon_glass_cocktail, sport: $mol_icon_soccer, taxi: $mol_icon_taxi, health: $mol_icon_thermometer,
-        clothes: $mol_icon_tshirt_crew, phone: $mol_icon_phone, gift: $mol_icon_gift, pet: $mol_icon_cat, cash: $mol_icon_circle_multiple,
-        piggy: $mol_icon_piggy_bank, bank: $mol_icon_bank, bill: $mol_icon_file_document, gadget: $mol_icon_devices, family: $mol_icon_account_group,
-        promo: $mol_icon_bullhorn, work: $mol_icon_briefcase, study: $mol_icon_school, book: $mol_icon_book_open, pill: $mol_icon_pill,
-        hammer: $mol_icon_hammer_wrench, debt: $mol_icon_hand_coin, chart: $mol_icon_sack, plane: $mol_icon_airplane, baby: $mol_icon_baby_carriage,
-        cart: $mol_icon_cart, wallet: $mol_icon_wallet, card: $mol_icon_credit_card, safe: $mol_icon_safe, tag: $mol_icon_tag, transfer: $mol_icon_swap_horizontal,
+        food: $mol_icon_basket_outline, home: $mol_icon_home_outline, car: $mol_icon_car_outline, cafe: $mol_icon_silverware_fork_knife, bus: $mol_icon_train,
+        hygiene: $mol_icon_toothbrush, fun: $mol_icon_movie_open_outline, sport: $mol_icon_dumbbell, taxi: $mol_icon_taxi, health: $mol_icon_heart_pulse,
+        clothes: $mol_icon_tshirt_crew_outline, phone: $mol_icon_phone_outline, gift: $mol_icon_gift_outline, pet: $mol_icon_paw_outline, cash: $mol_icon_circle_multiple_outline,
+        piggy: $mol_icon_piggy_bank_outline, bank: $mol_icon_bank_outline, bill: $mol_icon_file_document_outline, gadget: $mol_icon_laptop, family: $mol_icon_account_group_outline,
+        promo: $mol_icon_bullhorn_outline, work: $mol_icon_briefcase_outline, study: $mol_icon_school_outline, book: $mol_icon_book_open_outline, pill: $mol_icon_pill,
+        hammer: $mol_icon_wrench_outline, debt: $mol_icon_hand_coin_outline, chart: $mol_icon_sack_outline, plane: $mol_icon_airplane, baby: $mol_icon_baby_face_outline,
+        cart: $mol_icon_cart_outline, wallet: $mol_icon_wallet_outline, card: $mol_icon_credit_card_outline, safe: $mol_icon_safe_square_outline, tag: $mol_icon_tag_outline, transfer: $mol_icon_swap_horizontal,
     };
     $.$bog_molefy_icon_names = Object.keys(icons);
     const legacy = {
@@ -32038,13 +32374,6 @@ var $;
         ], $bog_molefy_icon.prototype, "path", null);
         $$.$bog_molefy_icon = $bog_molefy_icon;
     })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("bog/molefy/icon/icon.view.css", "[bog_molefy_icon] > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .85px;\n\tstroke-linejoin: round;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -32906,6 +33235,18 @@ var $;
 
 
 ;
+	($.$mol_icon_filter_outline) = class $mol_icon_filter_outline extends ($.$mol_icon) {
+		path(){
+			return "M15,19.88C15.04,20.18 14.94,20.5 14.71,20.71C14.32,21.1 13.69,21.1 13.3,20.71L9.29,16.7C9.06,16.47 8.96,16.16 9,15.87V10.75L4.21,4.62C3.87,4.19 3.95,3.56 4.38,3.22C4.57,3.08 4.78,3 5,3V3H19V3C19.22,3 19.43,3.08 19.62,3.22C20.05,3.56 20.13,4.19 19.79,4.62L15,10.75V19.88M7.04,5L11,10.06V15.58L13,17.58V10.05L16.96,5H7.04Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_magnify) = class $mol_icon_magnify extends ($.$mol_icon) {
 		path(){
 			return "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z";
@@ -33712,6 +34053,18 @@ var $;
 
 
 ;
+	($.$mol_icon_swap_vertical) = class $mol_icon_swap_vertical extends ($.$mol_icon) {
+		path(){
+			return "M9,3L5,7H8V14H10V7H13M16,17V10H14V17H11L15,21L19,17H16Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_backspace) = class $mol_icon_backspace extends ($.$mol_icon) {
 		path(){
 			return "M22,3H7C6.31,3 5.77,3.35 5.41,3.88L0,12L5.41,20.11C5.77,20.64 6.31,21 7,21H22A2,2 0 0,0 24,19V5A2,2 0 0,0 22,3M19,15.59L17.59,17L14,13.41L10.41,17L9,15.59L12.59,12L9,8.41L10.41,7L14,10.59L17.59,7L19,8.41L15.41,12";
@@ -33724,9 +34077,21 @@ var $;
 
 
 ;
-	($.$mol_icon_backspace_outline) = class $mol_icon_backspace_outline extends ($.$mol_icon) {
+	($.$mol_icon_pencil) = class $mol_icon_pencil extends ($.$mol_icon) {
 		path(){
-			return "M19,15.59L17.59,17L14,13.41L10.41,17L9,15.59L12.59,12L9,8.41L10.41,7L14,10.59L17.59,7L19,8.41L15.41,12L19,15.59M22,3A2,2 0 0,1 24,5V19A2,2 0 0,1 22,21H7C6.31,21 5.77,20.64 5.41,20.11L0,12L5.41,3.88C5.77,3.35 6.31,3 7,3H22M22,5H7L2.28,12L7,19H22V5Z";
+			return "M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_pencil_outline) = class $mol_icon_pencil_outline extends ($.$mol_icon) {
+		path(){
+			return "M14.06,9L15,9.94L5.92,19H5V18.08L14.06,9M17.66,3C17.41,3 17.15,3.1 16.96,3.29L15.13,5.12L18.88,8.87L20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18.17,3.09 17.92,3 17.66,3M14.06,6.19L3,17.25V21H6.75L17.81,9.94L14.06,6.19Z";
 		}
 	};
 
@@ -33739,6 +34104,12 @@ var $;
 	($.$bog_molefy_entry) = class $bog_molefy_entry extends ($.$mol_page) {
 		head_title(){
 			return "";
+		}
+		Cancel(){
+			const obj = new this.$.$mol_button_minor();
+			(obj.click) = (next) => ((this.close(next)));
+			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_entry_Cancel_title")));
+			return obj;
 		}
 		drop(next){
 			if(next !== undefined) return next;
@@ -33755,24 +34126,37 @@ var $;
 			(obj.sub) = () => ([(this.Drop_icon())]);
 			return obj;
 		}
-		Close_icon(){
-			const obj = new this.$.$mol_icon_close();
+		Flip_icon(){
+			const obj = new this.$.$mol_icon_swap_vertical();
 			return obj;
 		}
-		Close(){
+		Flip(){
 			const obj = new this.$.$mol_button_minor();
-			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_entry_Close_hint")));
-			(obj.click) = (next) => ((this.close(next)));
-			(obj.sub) = () => ([(this.Close_icon())]);
+			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_entry_Flip_hint")));
+			(obj.click) = (next) => ((this.flip(next)));
+			(obj.sub) = () => ([(this.Flip_icon())]);
 			return obj;
 		}
 		day(next){
 			if(next !== undefined) return next;
 			return "";
 		}
+		Day_icon(){
+			const obj = new this.$.$mol_icon_calendar();
+			return obj;
+		}
+		day_title(){
+			return "";
+		}
+		Day_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.day_title())]);
+			return obj;
+		}
 		Day(){
 			const obj = new this.$.$mol_date();
 			(obj.value) = (next) => ((this.day(next)));
+			(obj.trigger_content) = () => ([(this.Day_icon()), (this.Day_title())]);
 			return obj;
 		}
 		from(next){
@@ -33782,10 +34166,30 @@ var $;
 		account_names(){
 			return {};
 		}
+		from_icon(){
+			return "";
+		}
+		From_icon(){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.from_icon()));
+			return obj;
+		}
+		from_cur(){
+			return "";
+		}
+		From_cur(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.from_cur())]);
+			return obj;
+		}
+		from_content(){
+			return [(this.From_icon()), (this.From_cur())];
+		}
 		From(){
 			const obj = new this.$.$mol_select();
 			(obj.value) = (next) => ((this.from(next)));
 			(obj.dictionary) = () => ((this.account_names()));
+			(obj.trigger_content) = () => ((this.from_content()));
 			return obj;
 		}
 		Arrow(){
@@ -33836,7 +34240,7 @@ var $;
 			return null;
 		}
 		Back_icon(){
-			const obj = new this.$.$mol_icon_backspace_outline();
+			const obj = new this.$.$mol_icon_backspace();
 			return obj;
 		}
 		Back(){
@@ -33846,9 +34250,12 @@ var $;
 			(obj.sub) = () => ([(this.Back_icon())]);
 			return obj;
 		}
+		amount_row(){
+			return [(this.Amount()), (this.Back())];
+		}
 		Amount_row(){
 			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.Amount()), (this.Back())]);
+			(obj.sub) = () => ((this.amount_row()));
 			return obj;
 		}
 		got_text(next){
@@ -33862,6 +34269,10 @@ var $;
 			(obj.value) = (next) => ((this.got_text(next)));
 			return obj;
 		}
+		Note_icon(){
+			const obj = new this.$.$mol_icon_pencil_outline();
+			return obj;
+		}
 		note(next){
 			if(next !== undefined) return next;
 			return "";
@@ -33870,6 +34281,28 @@ var $;
 			const obj = new this.$.$mol_string();
 			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_entry_Note_hint")));
 			(obj.value) = (next) => ((this.note(next)));
+			return obj;
+		}
+		Note_row(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.Note_icon()), (this.Note())]);
+			return obj;
+		}
+		every(next){
+			if(next !== undefined) return next;
+			return "";
+		}
+		Repeat(){
+			const obj = new this.$.$mol_select();
+			(obj.Filter) = () => (null);
+			(obj.value) = (next) => ((this.every(next)));
+			(obj.dictionary) = () => ({
+				"none": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_none")), 
+				"day": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_day")), 
+				"week": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_week")), 
+				"month": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_month")), 
+				"year": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_year"))
+			});
 			return obj;
 		}
 		key_title(id){
@@ -33893,23 +34326,6 @@ var $;
 			(obj.sub) = () => ((this.keys()));
 			return obj;
 		}
-		every(next){
-			if(next !== undefined) return next;
-			return "";
-		}
-		Repeat(){
-			const obj = new this.$.$mol_select();
-			(obj.Filter) = () => (null);
-			(obj.value) = (next) => ((this.every(next)));
-			(obj.dictionary) = () => ({
-				"none": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_none")), 
-				"day": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_day")), 
-				"week": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_week")), 
-				"month": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_month")), 
-				"year": (this.$.$mol_locale.text("$bog_molefy_entry_Repeat_dictionary_year"))
-			});
-			return obj;
-		}
 		filled(){
 			return false;
 		}
@@ -33918,7 +34334,7 @@ var $;
 			return null;
 		}
 		Choose(){
-			const obj = new this.$.$mol_button_major();
+			const obj = new this.$.$mol_button_minor();
 			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_entry_Choose_title")));
 			(obj.enabled) = () => ((this.filled()));
 			(obj.click) = (next) => ((this.choose(next)));
@@ -33962,10 +34378,34 @@ var $;
 			(obj.sub) = () => ((this.category_buttons()));
 			return obj;
 		}
+		save_icon(){
+			return "";
+		}
+		save_color(){
+			return "";
+		}
+		Save_icon(){
+			const obj = new this.$.$bog_molefy_icon();
+			(obj.name) = () => ((this.save_icon()));
+			(obj.style) = () => ({...(this.$.$bog_molefy_icon.prototype.style.call(obj)), "color": (this.save_color())});
+			return obj;
+		}
+		save_title(){
+			return "";
+		}
+		Save_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.save_title())]);
+			return obj;
+		}
+		save_content(){
+			return [(this.Save_icon()), (this.Save_title())];
+		}
 		Save(){
-			const obj = new this.$.$mol_button_major();
-			(obj.title) = () => ((this.$.$mol_locale.text("$bog_molefy_entry_Save_title")));
+			const obj = new this.$.$mol_button_minor();
+			(obj.enabled) = () => ((this.filled()));
 			(obj.click) = (next) => ((this.submit(next)));
+			(obj.sub) = () => ((this.save_content()));
 			return obj;
 		}
 		fields(){
@@ -33974,9 +34414,9 @@ var $;
 				(this.Accounts()), 
 				(this.Amount_row()), 
 				(this.Got()), 
-				(this.Note()), 
-				(this.Keys()), 
+				(this.Note_row()), 
 				(this.Repeat()), 
+				(this.Keys()), 
 				(this.Choose()), 
 				(this.Categories()), 
 				(this.Save())
@@ -34006,6 +34446,10 @@ var $;
 			if(next !== undefined) return next;
 			return null;
 		}
+		flip(next){
+			if(next !== undefined) return next;
+			return null;
+		}
 		title(){
 			return (this.head_title());
 		}
@@ -34021,21 +34465,33 @@ var $;
 		title_edit(){
 			return (this.$.$mol_locale.text("$bog_molefy_entry_title_edit"));
 		}
+		head(){
+			return [
+				(this.Cancel()), 
+				(this.Title()), 
+				(this.Tools())
+			];
+		}
 		tools(){
-			return [(this.Drop()), (this.Close())];
+			return [(this.Drop()), (this.Flip())];
 		}
 		body(){
 			return (this.fields());
 		}
 	};
+	($mol_mem(($.$bog_molefy_entry.prototype), "Cancel"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "drop"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Drop_icon"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Drop"));
-	($mol_mem(($.$bog_molefy_entry.prototype), "Close_icon"));
-	($mol_mem(($.$bog_molefy_entry.prototype), "Close"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "Flip_icon"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "Flip"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "day"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "Day_icon"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "Day_title"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Day"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "from"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "From_icon"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "From_cur"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "From"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Arrow"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "to"));
@@ -34050,13 +34506,15 @@ var $;
 	($mol_mem(($.$bog_molefy_entry.prototype), "Amount_row"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "got_text"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Got"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "Note_icon"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "note"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Note"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "Note_row"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "every"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "Repeat"));
 	($mol_mem_key(($.$bog_molefy_entry.prototype), "press"));
 	($mol_mem_key(($.$bog_molefy_entry.prototype), "Key"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Keys"));
-	($mol_mem(($.$bog_molefy_entry.prototype), "every"));
-	($mol_mem(($.$bog_molefy_entry.prototype), "Repeat"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "choose"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Choose"));
 	($mol_mem_key(($.$bog_molefy_entry.prototype), "category_pick"));
@@ -34064,10 +34522,13 @@ var $;
 	($mol_mem_key(($.$bog_molefy_entry.prototype), "Category_name"));
 	($mol_mem_key(($.$bog_molefy_entry.prototype), "Category"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Categories"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "Save_icon"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "Save_title"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "Save"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "book"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "choosing"));
 	($mol_mem(($.$bog_molefy_entry.prototype), "close"));
+	($mol_mem(($.$bog_molefy_entry.prototype), "flip"));
 
 
 ;
@@ -34128,7 +34589,7 @@ var $;
 (function ($) {
     var $$;
     (function ($$) {
-        const marks = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '.', '0', '=', '+'];
+        const marks = ['1', '2', '3', '+', '4', '5', '6', '−', '7', '8', '9', '×', '.', '0', '=', '÷'];
         class $bog_molefy_entry extends $.$bog_molefy_entry {
             op() {
                 return this.id() ? this.book().op_find(this.id()) : null;
@@ -34142,22 +34603,57 @@ var $;
                 return this.transfer() ? this.title_transfer() : this.kind() === 'in' ? this.title_in() : this.title_out();
             }
             tools() {
-                return this.id() ? [this.Drop(), this.Close()] : [this.Close()];
+                if (this.id())
+                    return [this.Drop()];
+                return this.transfer() ? [] : [this.Flip()];
             }
             fields() {
                 if (this.choosing())
                     return [this.Amount_row(), this.Categories()];
                 return [
                     this.Day(),
-                    this.Accounts(),
+                    ...this.transfer() ? [this.Accounts()] : [],
                     this.Amount_row(),
                     ...this.foreign() ? [this.Got()] : [],
-                    this.Note(),
+                    this.Note_row(),
                     ...this.id() ? [] : [this.Repeat()],
                     this.Keys(),
-                    ...this.transfer() ? [] : [this.Choose()],
-                    ...this.transfer() || this.category_current() ? [this.Save()] : [],
+                    this.transfer() || this.category_current() ? this.Save() : this.Choose(),
                 ];
+            }
+            amount_row() {
+                return this.transfer() ? [this.Amount(), this.Back()] : [this.From(), this.Amount(), this.Back()];
+            }
+            from_content() {
+                if (this.transfer())
+                    return [this.account_names()[this.from()] ?? ''];
+                return [this.From_icon(), this.From_cur()];
+            }
+            from_row() {
+                return this.book().accounts().get(this.from());
+            }
+            from_icon() {
+                return this.from_row()?.icon ?? 'wallet';
+            }
+            from_cur() {
+                return this.from_row()?.cur ?? '';
+            }
+            day_title() {
+                const text = new $mol_time_moment(this.day()).toString('WeekDay, D Month', 'ru');
+                return text[0].toUpperCase() + text.slice(1);
+            }
+            save_icon() {
+                return this.transfer() ? 'transfer' : this.category_icon(this.category_current());
+            }
+            save_color() {
+                return $bog_molefy_icon_color(this.save_icon());
+            }
+            save_title() {
+                if (this.id())
+                    return 'Сохранить';
+                if (this.transfer())
+                    return 'Перевести';
+                return `Добавить «${this.category_name(this.category_current())}»`;
             }
             filled() {
                 return $bog_molefy_calc(this.text()) !== 0;
@@ -34340,7 +34836,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/molefy/entry/entry.view.css", "[bog_molefy_entry_amount_row] {\n\tbackground: #7bc995;\n\tborder-bottom: 3px solid color-mix( in srgb, #7bc995 70%, black );\n\t--mol_theme_text: white;\n\t--mol_theme_shade: #ffffffaa;\n}\n\n[bog_molefy_entry_key],\n[bog_molefy_entry_choose] {\n\tbackground: transparent;\n\tcolor: var(--mol_theme_text);\n}\n\n[bog_molefy_entry_key]:hover,\n[bog_molefy_entry_choose]:hover {\n\tbackground: color-mix( in srgb, #7bc995 15%, transparent );\n}\n");
+    $mol_style_attach("bog/molefy/entry/entry.view.css", "[bog_molefy_entry_amount_row] {\n\tbackground: #7bc995;\n\tborder-bottom: 3px solid #5fb882;\n\tborder-right: 2px solid #5fb882;\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_shade: #ffffffaa;\n}\n\n[bog_molefy_entry_from] {\n\tborder-right: 1px solid #ffffffcc;\n\tborder-radius: 0;\n\tcolor: white;\n}\n\n[bog_molefy_entry_from] [mol_icon_dots_vertical] {\n\tdisplay: none;\n}\n\n[bog_molefy_entry_from] > [mol_check] {\n\tflex-direction: column;\n\talign-items: center;\n\tgap: .1rem;\n\tpadding: .25rem .5rem;\n\tcolor: white;\n}\n\n[bog_molefy_entry_flip_icon] {\n\twidth: 1.75rem;\n\theight: 1.75rem;\n}\n\n[bog_molefy_entry_amount]::placeholder {\n\tcolor: white;\n\topacity: 1;\n}\n\n[bog_molefy_entry_day] {\n\t--mol_theme_control: var(--mol_theme_text);\n\tcolor: var(--mol_theme_text);\n}\n\n[bog_molefy_entry_day] [bog_molefy_entry_day_icon] {\n\tcolor: #8a8f8c;\n}\n\n[bog_molefy_entry_note_row] {\n\tborder-bottom: 1px solid #b9c4bd;\n\tcolor: #7bc995;\n}\n\n[bog_molefy_entry_cancel] {\n\tfont-weight: bold;\n}\n\n[bog_molefy_entry_key],\n[bog_molefy_entry_choose],\n[bog_molefy_entry_save],\n[bog_molefy_entry_key]:hover,\n[bog_molefy_entry_choose]:hover,\n[bog_molefy_entry_save]:hover {\n\tbackground: transparent;\n\tcolor: var(--mol_theme_text);\n}\n\n[bog_molefy_entry_key]:active,\n[bog_molefy_entry_choose]:active,\n[bog_molefy_entry_save]:active {\n\tbackground: color-mix( in srgb, #7bc995 25%, transparent );\n\ttransform: scale( .97 );\n}\n\n[bog_molefy_entry_key] {\n\ttransition: transform .08s ease-out, background .08s;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -34351,20 +34847,64 @@ var $;
     (function ($$) {
         const { rem } = $mol_style_unit;
         $mol_style_define($bog_molefy_entry, {
+            Head: {
+                flexWrap: 'nowrap',
+                align: { items: 'center' },
+            },
+            Cancel: {
+                font: { size: rem(1.15) },
+            },
+            Title: {
+                flex: { grow: 1 },
+                font: { size: rem(1.2), weight: 'bold' },
+            },
+            Body_content: {
+                gap: rem(.75),
+                padding: rem(.75),
+                minHeight: '100%',
+            },
             Day: {
                 alignSelf: 'center',
+                align: { items: 'center' },
+                gap: rem(.35),
+                font: { size: rem(1.1) },
+                margin: { top: rem(.5), bottom: rem(1.5) },
+            },
+            Day_icon: {
+                width: rem(1.5),
+                height: rem(1.5),
+            },
+            Accounts: {
+                align: { items: 'center' },
+                justify: { content: 'center' },
             },
             Amount_row: {
                 align: { items: 'center' },
-                minHeight: rem(4.5),
-                padding: { left: rem(.5), right: rem(.5) },
-                border: { radius: rem(.25) },
+                minHeight: rem(5),
+                padding: { left: rem(.25), right: rem(.5) },
+                border: { radius: rem(.2) },
                 color: '#ffffff',
+            },
+            From: {
+                flex: { direction: 'column', shrink: 0 },
+                align: { items: 'center' },
+                justify: { content: 'center' },
+                padding: { left: rem(.5), right: rem(.75) },
+                minHeight: rem(4),
+                gap: 0,
+            },
+            From_icon: {
+                width: rem(2),
+                height: rem(2),
+            },
+            From_cur: {
+                font: { size: rem(.85) },
+                opacity: .8,
             },
             Amount: {
                 flex: { grow: 1 },
-                font: { size: rem(2.5) },
-                textAlign: 'center',
+                font: { size: rem(3) },
+                textAlign: 'right',
                 background: { color: 'transparent' },
                 color: '#ffffff',
                 boxShadow: 'none',
@@ -34376,31 +34916,60 @@ var $;
                 width: rem(2),
                 height: rem(2),
             },
-            Accounts: {
+            Note_row: {
                 align: { items: 'center' },
+                gap: rem(.5),
+                margin: { top: rem(1) },
+                padding: { left: rem(.25) },
             },
-            Body_content: {
-                gap: $mol_gap.block,
-                padding: $mol_gap.block,
+            Note_icon: {
+                width: rem(1.5),
+                height: rem(1.5),
+                flex: { shrink: 0 },
+            },
+            Note: {
+                flex: { grow: 1 },
+                background: { color: 'transparent' },
+                boxShadow: 'none',
+                border: { radius: 0 },
+            },
+            Repeat: {
+                alignSelf: 'flex-start',
+                font: { size: rem(.9) },
             },
             Keys: {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(4,1fr)',
-                gap: rem(.25),
+                gap: rem(.3),
+                margin: { top: 'auto' },
             },
             Key: {
                 justify: { content: 'center' },
                 align: { items: 'center' },
-                font: { size: rem(1.75) },
-                minHeight: rem(4),
+                font: { size: rem(2) },
+                minHeight: rem(4.25),
                 border: { radius: rem(.2), width: '1px', style: 'solid', color: '#7bc995' },
             },
             Choose: {
                 justify: { content: 'center' },
-                minHeight: rem(3.5),
+                minHeight: rem(4),
                 align: { items: 'center' },
                 border: { radius: rem(.2), width: '1px', style: 'solid', color: '#7bc995' },
                 textTransform: 'uppercase',
+                font: { size: rem(1.05) },
+            },
+            Save: {
+                justify: { content: 'center' },
+                minHeight: rem(4),
+                align: { items: 'center' },
+                gap: rem(.5),
+                border: { radius: rem(.2), width: '1px', style: 'solid', color: '#7bc995' },
+                textTransform: 'uppercase',
+                font: { size: rem(1.05) },
+            },
+            Save_icon: {
+                width: rem(2.25),
+                height: rem(2.25),
             },
             Categories: {
                 display: 'grid',
@@ -34439,6 +35008,18 @@ var $;
 
 
 ;
+	($.$mol_icon_notebook_outline) = class $mol_icon_notebook_outline extends ($.$mol_icon) {
+		path(){
+			return "M17,4V10L15,8L13,10V4H9V20H19V4H17M3,7V5H5V4C5,2.89 5.9,2 7,2H19C20.05,2 21,2.95 21,4V20C21,21.05 20.05,22 19,22H7C5.95,22 5,21.05 5,20V19H3V17H5V13H3V11H5V7H3M5,5V7H7V5H5M5,19H7V17H5V19M5,13H7V11H5V13Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
 	($.$mol_icon_currency_usd) = class $mol_icon_currency_usd extends ($.$mol_icon) {
 		path(){
 			return "M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z";
@@ -34454,6 +35035,18 @@ var $;
 	($.$mol_icon_cog) = class $mol_icon_cog extends ($.$mol_icon) {
 		path(){
 			return "M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z";
+		}
+	};
+
+
+;
+"use strict";
+
+
+;
+	($.$mol_icon_cog_outline) = class $mol_icon_cog_outline extends ($.$mol_icon) {
+		path(){
+			return "M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10M10,22C9.75,22 9.54,21.82 9.5,21.58L9.13,18.93C8.5,18.68 7.96,18.34 7.44,17.94L4.95,18.95C4.73,19.03 4.46,18.95 4.34,18.73L2.34,15.27C2.21,15.05 2.27,14.78 2.46,14.63L4.57,12.97L4.5,12L4.57,11L2.46,9.37C2.27,9.22 2.21,8.95 2.34,8.73L4.34,5.27C4.46,5.05 4.73,4.96 4.95,5.05L7.44,6.05C7.96,5.66 8.5,5.32 9.13,5.07L9.5,2.42C9.54,2.18 9.75,2 10,2H14C14.25,2 14.46,2.18 14.5,2.42L14.87,5.07C15.5,5.32 16.04,5.66 16.56,6.05L19.05,5.05C19.27,4.96 19.54,5.05 19.66,5.27L21.66,8.73C21.79,8.95 21.73,9.22 21.54,9.37L19.43,11L19.5,12L19.43,13L21.54,14.63C21.73,14.78 21.79,15.05 21.66,15.27L19.66,18.73C19.54,18.95 19.27,19.04 19.05,18.95L16.56,17.95C16.04,18.34 15.5,18.68 14.87,18.93L14.5,21.58C14.46,21.82 14.25,22 14,22H10M11.25,4L10.88,6.61C9.68,6.86 8.62,7.5 7.85,8.39L5.44,7.35L4.69,8.65L6.8,10.2C6.4,11.37 6.4,12.64 6.8,13.8L4.68,15.36L5.43,16.66L7.86,15.62C8.63,16.5 9.68,17.14 10.87,17.38L11.24,20H12.76L13.13,17.39C14.32,17.14 15.37,16.5 16.14,15.62L18.57,16.66L19.32,15.36L17.2,13.81C17.6,12.64 17.6,11.37 17.2,10.2L19.31,8.65L18.56,7.35L16.15,8.39C15.38,7.5 14.32,6.86 13.12,6.62L12.75,4H11.25Z";
 		}
 	};
 
@@ -45882,7 +46475,7 @@ var $;
 			return null;
 		}
 		Hub_categories_icon(){
-			const obj = new this.$.$mol_icon_notebook();
+			const obj = new this.$.$mol_icon_notebook_outline();
 			return obj;
 		}
 		categories_title(){
@@ -45904,7 +46497,7 @@ var $;
 			return null;
 		}
 		Hub_accounts_icon(){
-			const obj = new this.$.$mol_icon_wallet();
+			const obj = new this.$.$mol_icon_wallet_outline();
 			return obj;
 		}
 		accounts_title(){
@@ -45948,7 +46541,7 @@ var $;
 			return null;
 		}
 		Hub_settings_icon(){
-			const obj = new this.$.$mol_icon_cog();
+			const obj = new this.$.$mol_icon_cog_outline();
 			return obj;
 		}
 		settings_title(){
@@ -45998,6 +46591,7 @@ var $;
 		}
 		Out_list(){
 			const obj = new this.$.$mol_list();
+			(obj.render_visible_only) = () => (false);
 			(obj.rows) = () => ((this.out_rows()));
 			return obj;
 		}
@@ -46034,6 +46628,7 @@ var $;
 		}
 		In_list(){
 			const obj = new this.$.$mol_list();
+			(obj.render_visible_only) = () => (false);
 			(obj.rows) = () => ((this.in_rows()));
 			return obj;
 		}
@@ -46070,6 +46665,7 @@ var $;
 		}
 		Account_list(){
 			const obj = new this.$.$mol_list();
+			(obj.render_visible_only) = () => (false);
 			(obj.rows) = () => ((this.account_rows()));
 			return obj;
 		}
@@ -47167,7 +47763,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/molefy/settings/settings.view.css", "[bog_molefy_settings] > [mol_page_body] {\n\tbackground: #7bc995;\n\tcolor: white;\n\t--mol_theme_text: white;\n\t--mol_theme_shade: #ffffffcc;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_hover: #ffffff1f;\n\t--mol_theme_line: #ffffff66;\n\t--mol_theme_field: #ffffff26;\n}\n\n[bog_molefy_settings_hub_categories],\n[bog_molefy_settings_hub_accounts],\n[bog_molefy_settings_hub_currencies],\n[bog_molefy_settings_hub_settings] {\n\tbackground: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\tcolor: color-mix( in srgb, #7bc995 10%, #444 );\n\tborder-radius: 0;\n}\n\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_categories]:first-child:not(:last-child),\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_accounts]:first-child:not(:last-child),\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_currencies]:first-child:not(:last-child),\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_settings]:first-child:not(:last-child) {\n\tborder-bottom: 3px solid #5fb882;\n}\n\n[bog_molefy_settings_body_content]:has( > [bog_molefy_settings_hub_settings]:last-child:nth-child(4) ) {\n\tbackground: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\tmin-height: 100%;\n}\n\n[bog_molefy_settings_out_head],\n[bog_molefy_settings_in_head],\n[bog_molefy_settings_accounts_head],\n[bog_molefy_settings_rates_head],\n[bog_molefy_settings_repeats_head],\n[bog_molefy_settings_backup_head],\n[bog_molefy_settings_key_head] {\n\tbackground: #92dbaa;\n}\n\n[bog_molefy_settings_body_content]:has( > [bog_molefy_settings_hub_settings]:last-child:nth-child(4) ) > * {\n\tborder-bottom: none;\n}\n\n[bog_molefy_settings_body_content] > [mol_button] > [mol_icon] > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .8px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_settings] [mol_pop_bubble] {\n\t--mol_theme_back: #ffffff;\n\t--mol_theme_card: #ffffff;\n\t--mol_theme_field: #ffffff;\n\t--mol_theme_text: #333333;\n\t--mol_theme_shade: #888888;\n\t--mol_theme_control: #3daa6a;\n\t--mol_theme_current: #3daa6a;\n\t--mol_theme_hover: #7bc99526;\n\t--mol_theme_line: #7bc99566;\n\tbackground: #ffffff;\n\tcolor: #333333;\n}\n\n[bog_molefy_settings_out_head],\n[bog_molefy_settings_in_head],\n[bog_molefy_settings_accounts_head],\n[bog_molefy_settings_rates_head],\n[bog_molefy_settings_repeats_head],\n[bog_molefy_settings_backup_head],\n[bog_molefy_settings_key_head] {\n\twhite-space: nowrap;\n\toverflow: hidden;\n\ttext-overflow: ellipsis;\n}\n\n[bog_molefy_settings_repeat_list] > [mol_paragraph],\n[bog_molefy_settings_key_list] > [mol_paragraph] {\n\tpadding-left: 1rem;\n\tpadding-right: 1rem;\n}\n\n[bog_molefy_settings] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_settings] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_settings] [mol_check_expand] [mol_icon_chevron] {\n\tdisplay: none;\n}\n\n[bog_molefy_settings] [mol_expander_content] {\n\tpadding: 0 .5rem .75rem;\n\tgap: .5rem;\n}\n");
+    $mol_style_attach("bog/molefy/settings/settings.view.css", "[bog_molefy_settings] > [mol_page_body] {\n\tbackground: #7bc995;\n\tcolor: white;\n\t--mol_theme_text: white;\n\t--mol_theme_shade: #ffffffcc;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_hover: #ffffff1f;\n\t--mol_theme_line: #ffffff66;\n\t--mol_theme_field: #ffffff26;\n}\n\n[bog_molefy_settings_hub_categories],\n[bog_molefy_settings_hub_accounts],\n[bog_molefy_settings_hub_currencies],\n[bog_molefy_settings_hub_settings] {\n\tbackground: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\tcolor: color-mix( in srgb, #7bc995 10%, #444 );\n\tborder-radius: 0;\n}\n\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_categories]:first-child:not(:last-child),\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_accounts]:first-child:not(:last-child),\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_currencies]:first-child:not(:last-child),\n[bog_molefy_settings_body_content] > [bog_molefy_settings_hub_settings]:first-child:not(:last-child) {\n\tborder-bottom: 3px solid #5fb882;\n}\n\n[bog_molefy_settings_body_content]:has( > [bog_molefy_settings_hub_settings]:last-child:nth-child(4) ) {\n\tbackground: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\tmin-height: 100%;\n}\n\n[bog_molefy_settings_out_head],\n[bog_molefy_settings_in_head],\n[bog_molefy_settings_accounts_head],\n[bog_molefy_settings_rates_head],\n[bog_molefy_settings_repeats_head],\n[bog_molefy_settings_backup_head],\n[bog_molefy_settings_key_head] {\n\tbackground: #92dbaa;\n}\n\n[bog_molefy_settings_body_content]:has( > [bog_molefy_settings_hub_settings]:last-child:nth-child(4) ) > * {\n\tborder-bottom: none;\n}\n\n[bog_molefy_settings] [mol_pop_bubble] {\n\t--mol_theme_back: #ffffff;\n\t--mol_theme_card: #ffffff;\n\t--mol_theme_field: #ffffff;\n\t--mol_theme_text: #333333;\n\t--mol_theme_shade: #888888;\n\t--mol_theme_control: #3daa6a;\n\t--mol_theme_current: #3daa6a;\n\t--mol_theme_hover: #7bc99526;\n\t--mol_theme_line: #7bc99566;\n\tbackground: #ffffff;\n\tcolor: #333333;\n}\n\n[bog_molefy_settings_out_head],\n[bog_molefy_settings_in_head],\n[bog_molefy_settings_accounts_head],\n[bog_molefy_settings_rates_head],\n[bog_molefy_settings_repeats_head],\n[bog_molefy_settings_backup_head],\n[bog_molefy_settings_key_head] {\n\twhite-space: nowrap;\n\toverflow: hidden;\n\ttext-overflow: ellipsis;\n}\n\n[bog_molefy_settings_repeat_list] > [mol_paragraph],\n[bog_molefy_settings_key_list] > [mol_paragraph] {\n\tpadding-left: 1rem;\n\tpadding-right: 1rem;\n}\n\n[bog_molefy_settings] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_settings] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_settings] [mol_check_expand] [mol_icon_chevron] {\n\tdisplay: none;\n}\n\n[bog_molefy_settings] [mol_expander_content] {\n\tpadding: 0 .5rem .75rem;\n\tgap: .5rem;\n}\n");
 })($ || ($ = {}));
 
 ;
@@ -47735,10 +48331,19 @@ var $;
 			if(next !== undefined) return next;
 			return "";
 		}
+		date_title(){
+			return (this.$.$mol_locale.text("$bog_molefy_app_date_title"));
+		}
+		Date_title(){
+			const obj = new this.$.$mol_view();
+			(obj.sub) = () => ([(this.date_title())]);
+			return obj;
+		}
 		Date(){
 			const obj = new this.$.$mol_date();
 			(obj.hint) = () => ((this.$.$mol_locale.text("$bog_molefy_app_Date_hint")));
 			(obj.value) = (next) => ((this.day(next)));
+			(obj.trigger_content) = () => ([(this.Date_title())]);
 			return obj;
 		}
 		range_from(next){
@@ -47767,10 +48372,6 @@ var $;
 			(obj.sub) = () => ((this.range_fields()));
 			return obj;
 		}
-		Status(){
-			const obj = new this.$.$giper_baza_status();
-			return obj;
-		}
 		Theme_toggle(){
 			const obj = new this.$.$bog_theme_toggle();
 			(obj.theme_auto) = () => ((this.Theme()));
@@ -47778,7 +48379,7 @@ var $;
 		}
 		Menu_tools(){
 			const obj = new this.$.$mol_view();
-			(obj.sub) = () => ([(this.Status()), (this.Theme_toggle())]);
+			(obj.sub) = () => ([(this.Theme_toggle())]);
 			return obj;
 		}
 		account_title(){
@@ -47796,7 +48397,7 @@ var $;
 			return null;
 		}
 		Menu_icon(){
-			const obj = new this.$.$mol_icon_filter();
+			const obj = new this.$.$mol_icon_filter_outline();
 			return obj;
 		}
 		Menu_link(){
@@ -48059,7 +48660,7 @@ var $;
 			return obj;
 		}
 		Sort_category_icon(){
-			const obj = new this.$.$mol_icon_tag();
+			const obj = new this.$.$mol_icon_tag_outline();
 			return obj;
 		}
 		sort_sub(){
@@ -48142,6 +48743,7 @@ var $;
 		}
 		Group_ops(id){
 			const obj = new this.$.$mol_list();
+			(obj.render_visible_only) = () => (false);
 			(obj.rows) = () => ((this.group_ops(id)));
 			return obj;
 		}
@@ -48161,6 +48763,7 @@ var $;
 		}
 		Groups(){
 			const obj = new this.$.$mol_list();
+			(obj.render_visible_only) = () => (false);
 			(obj.rows) = () => ((this.group_rows()));
 			(obj.Empty) = () => ((this.Groups_empty()));
 			return obj;
@@ -48325,6 +48928,10 @@ var $;
 		account(){
 			return "";
 		}
+		entry_flip(id, next){
+			if(next !== undefined) return next;
+			return null;
+		}
 		grant(next){
 			if(next !== undefined) return next;
 			return null;
@@ -48434,6 +49041,7 @@ var $;
 			(obj.category) = () => ((this.entry_category(id)));
 			(obj.account) = () => ((this.account()));
 			(obj.close) = (next) => ((this.close(next)));
+			(obj.flip) = (next) => ((this.entry_flip(id, next)));
 			return obj;
 		}
 		Settings(){
@@ -48479,13 +49087,13 @@ var $;
 	($mol_mem(($.$bog_molefy_app.prototype), "period"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Period"));
 	($mol_mem(($.$bog_molefy_app.prototype), "day"));
+	($mol_mem(($.$bog_molefy_app.prototype), "Date_title"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Date"));
 	($mol_mem(($.$bog_molefy_app.prototype), "range_from"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Range_from"));
 	($mol_mem(($.$bog_molefy_app.prototype), "range_till"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Range_till"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Range"));
-	($mol_mem(($.$bog_molefy_app.prototype), "Status"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Theme_toggle"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Menu_tools"));
 	($mol_mem(($.$bog_molefy_app.prototype), "slide"));
@@ -48558,6 +49166,7 @@ var $;
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Op_icon"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Op_title"));
 	($mol_mem_key(($.$bog_molefy_app.prototype), "Op_sum"));
+	($mol_mem_key(($.$bog_molefy_app.prototype), "entry_flip"));
 	($mol_mem(($.$bog_molefy_app.prototype), "grant"));
 	($mol_mem(($.$bog_molefy_app.prototype), "own_enter"));
 	($mol_mem(($.$bog_molefy_app.prototype), "Shade"));
@@ -49548,6 +50157,13 @@ var $;
                 const match = $mol_match_text(query, ([, op]) => [op.note, this.op_name(op), String(Math.abs(op.sum) / 100)]);
                 return [...this.op_index()].filter(match).map(([id]) => this.Op(id));
             }
+            entry_flip(key, next) {
+                if (next === undefined)
+                    return null;
+                const kind = this.entry_kind(key) === 'in' ? 'out' : 'in';
+                this.$.$mol_state_arg.dict(this.target('entry', kind));
+                return null;
+            }
             entry_kind(key) {
                 return key.split(':')[0] || 'out';
             }
@@ -49644,7 +50260,7 @@ var $;
 "use strict";
 var $;
 (function ($) {
-    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 145deg;\n\t--bog_molefy_green: #7bc995;\n\t--bog_molefy_light: #92dbaa;\n\t--bog_molefy_ink: #5fb882;\n\t--bog_molefy_mint: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\t--bog_molefy_top: env( safe-area-inset-top, 0px );\n\t--bog_molefy_bottom: env( safe-area-inset-bottom, 0px );\n\t--bog_molefy_edge: min( var(--bog_molefy_top), 1.1rem );\n\t--bog_molefy_head: calc( 4rem + var(--bog_molefy_top) + var(--bog_molefy_edge) );\n\t--bog_molefy_ease: cubic-bezier( .2, .8, .2, 1 );\n\tbackground: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );\n\theight: 100%;\n\t-webkit-tap-highlight-color: transparent;\n}\n\nhtml:has( [bog_molefy_app] ) {\n\tbackground: #7bc995;\n}\n\nbody:has( > [bog_molefy_app] ) {\n\tbackground: linear-gradient( #7bc995 0 50%, #f0fcf4 50% );\n}\n\n@media ( max-width: 48rem ) {\n\t[bog_molefy_app] {\n\t\tbackground: var(--bog_molefy_mint);\n\t}\n\t[bog_molefy_app_frame] {\n\t\tbox-shadow: none;\n\t}\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tbox-shadow: none;\n\tborder-radius: 0;\n\tpadding-top: calc( var(--mol_gap_block) + var(--bog_molefy_top) + var(--bog_molefy_edge) );\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app] [mol_page_head] *,\n[bog_molefy_settings] [mol_page_body] * {\n\ttext-shadow: none;\n\tfilter: none;\n}\n\n[bog_molefy_app] [mol_page_foot] {\n\tborder-radius: 0;\n}\n\n[bog_molefy_app_main] > [mol_page_head] {\n\theight: var(--bog_molefy_head);\n\tbox-sizing: border-box;\n\tposition: relative;\n\tz-index: 3;\n\tflex-wrap: nowrap;\n}\n\n[bog_molefy_app_main] > [mol_page_foot] {\n\tpadding-bottom: calc( 1rem + var(--bog_molefy_bottom) );\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon]:not([mol_icon_dots_vertical]) > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: 1.15px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_button]:hover,\n[bog_molefy_app_main] > [mol_page_head] [mol_link]:hover,\n[bog_molefy_app_main] > [mol_page_head] [mol_button]:focus-visible,\n[bog_molefy_app_main] > [mol_page_head] [mol_link]:focus-visible {\n\tbackground: transparent;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_button]:active,\n[bog_molefy_app_main] > [mol_page_head] [mol_link]:active {\n\tbackground: #ffffff2e;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon] {\n\twidth: 1.6rem;\n\theight: 1.6rem;\n}\n\n[bog_molefy_app_frame] > [mol_page]:not([bog_molefy_app_settings]) > [mol_page_body],\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbackground: var(--bog_molefy_mint);\n\tbox-shadow: none;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page] {\n\tz-index: 4;\n\tanimation: bog_molefy_rise .26s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_shade] {\n\ttop: var(--bog_molefy_head);\n\tbackground: #00000059;\n\tz-index: 1;\n\tanimation: bog_molefy_fade .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\ttop: var(--bog_molefy_head);\n\tbottom: 0;\n\twidth: 55%;\n\tmin-width: 14rem;\n\ttransition: transform .2s var(--bog_molefy_ease);\n\tbox-shadow: 0 0 1rem #00000026;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu][bog_molefy_swipe_dragging=\"true\"],\n[bog_molefy_app_frame] > [bog_molefy_app_settings][bog_molefy_swipe_dragging=\"true\"] {\n\ttransition: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] > [mol_page_head],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n\tanimation: bog_molefy_drawer_left .24s var(--bog_molefy_ease);\n\ttransform: translateX( min( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\tanimation: bog_molefy_drawer_right .24s var(--bog_molefy_ease);\n\ttransform: translateX( max( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"menu\"] > [bog_molefy_app_menu] {\n\tanimation: bog_molefy_drawer_left_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"settings\"] > [bog_molefy_app_settings] {\n\tanimation: bog_molefy_drawer_right_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame]:not([bog_molefy_app_leaving=\"\"]) > [bog_molefy_app_shade] {\n\tanimation: bog_molefy_fade_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_main_body_content] {\n\ttransform: translateX( var(--bog_molefy_drag, 0px) );\n\ttransition: transform .22s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\ttransition: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\tanimation: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_listed=\"true\"] [bog_molefy_app_groups],\n[bog_molefy_app_main]:not([bog_molefy_app_listed=\"true\"]) [bog_molefy_app_ring] {\n\tanimation: bog_molefy_fade .25s ease-out;\n}\n\n[bog_molefy_app_account_pick] > [mol_check] {\n\twidth: 100%;\n\tjustify-content: flex-start;\n\tpadding: .5rem .75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_account_pick] [mol_pop_bubble] {\n\tborder-radius: .25rem;\n\tbox-shadow: 0 .25rem 1rem #00000030;\n\tbackground: var(--mol_theme_back);\n\tanimation: bog_molefy_drop .16s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_account]:hover,\n[bog_molefy_app_account][mol_link_current=\"true\"] {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_period] > [mol_check],\n[bog_molefy_app_date] {\n\tjustify-content: center;\n\tmin-height: 2.75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text);\n\tfont-size: 1.1rem;\n\ttransition: background .15s, color .15s;\n}\n\n[bog_molefy_app_date] {\n\talign-self: stretch;\n\t--mol_theme_control: var(--mol_theme_text);\n}\n\n[bog_molefy_app_period] > [mol_check][mol_check_checked=\"true\"] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 2px solid var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_menu_tools] {\n\topacity: .7;\n}\n\n[bog_molefy_app_period_title] {\n\tcolor: var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_prev],\n[bog_molefy_app_next] {\n\tcolor: var(--bog_molefy_ink);\n\tfont-size: 1.1rem;\n\tbackground: transparent;\n}\n\n[bog_molefy_app_list_left],\n[bog_molefy_app_list_right] {\n\tflex-direction: column;\n\tjustify-content: center;\n\talign-items: stretch;\n\tgap: .4rem;\n}\n\n[bog_molefy_app_list_left] > [mol_view],\n[bog_molefy_app_list_right] > [mol_view] {\n\tflex: none;\n\theight: 2px;\n\tborder-radius: 1px;\n\tbackground: var(--bog_molefy_green);\n}\n\n[bog_molefy_app_sort] {\n\tcolor: var(--bog_molefy_green);\n}\n\n[bog_molefy_app_sort] > [mol_icon] > path {\n\tfill: none;\n\tstroke: currentColor;\n\tstroke-width: .9px;\n\tstroke-linejoin: round;\n}\n\n[bog_molefy_app_balance],\n[bog_molefy_app_balance]:hover,\n[bog_molefy_app_balance]:focus-visible {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 3px solid var(--bog_molefy_ink);\n\tborder-right: 2px solid var(--bog_molefy_ink);\n\ttransition: background .2s;\n}\n\n[bog_molefy_app_list_left]:hover,\n[bog_molefy_app_list_right]:hover,\n[bog_molefy_app_list_left]:focus-visible,\n[bog_molefy_app_list_right]:focus-visible,\n[bog_molefy_app_sort]:hover,\n[bog_molefy_app_sort]:focus-visible {\n\tbackground: transparent;\n}\n\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"]:hover,\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"]:focus-visible {\n\tbackground: #f28682;\n\tborder-color: #d86a66;\n}\n\n[bog_molefy_app_minus],\n[bog_molefy_app_plus] {\n\tbackground: var(--mol_theme_back);\n\ttransition: transform .12s ease-out, background .15s;\n}\n\n[bog_molefy_app_minus]:active,\n[bog_molefy_app_plus]:active,\n[bog_molefy_app_balance]:active {\n\ttransform: scale( .94 );\n}\n\n[bog_molefy_app_minus]:hover,\n[bog_molefy_app_plus]:hover,\n[bog_molefy_app_minus]:focus-visible,\n[bog_molefy_app_plus]:focus-visible {\n\tbackground: var(--mol_theme_back);\n}\n\n@media ( hover: hover ) {\n\t[bog_molefy_app_minus]:hover,\n\t[bog_molefy_app_plus]:hover {\n\t\tbackground: var(--bog_molefy_mint);\n\t}\n}\n\n[bog_molefy_app_group] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n\tcolor: var(--mol_theme_shade);\n\tpadding-top: .6rem;\n\tpadding-bottom: .6rem;\n}\n\n[bog_molefy_app_group] [mol_check_expand] [mol_icon_chevron] {\n\ttransition: transform .2s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_app_group_ops] {\n\tanimation: bog_molefy_drop .2s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_group_sum][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_op_sum][bog_molefy_app_negative=\"true\"] {\n\tcolor: #f07b76;\n}\n\n[bog_molefy_app_group_op_dot][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f07b76;\n}\n\n[bog_molefy_app_wait_logo] {\n\tanimation: bog_molefy_pulse 1.2s ease-in-out infinite alternate;\n}\n\n[bog_molefy_app_wait] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n\toverflow-x: hidden;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n\n@keyframes bog_molefy_pulse {\n\tfrom { opacity: .55; transform: scale( .94 ) }\n}\n\n@keyframes bog_molefy_fade {\n\tfrom { opacity: 0 }\n}\n\n@keyframes bog_molefy_fade_out {\n\tto { opacity: 0 }\n}\n\n@keyframes bog_molefy_rise {\n\tfrom { transform: translateY( 1.5rem ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drop {\n\tfrom { transform: scaleY( .9 ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_drawer_left_out {\n\tto { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right_out {\n\tto { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_from_right_0 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_right_1 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_0 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_1 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@media ( prefers-reduced-motion: reduce ) {\n\t[bog_molefy_app] * {\n\t\tanimation-duration: 1ms !important;\n\t\ttransition-duration: 1ms !important;\n\t}\n}\n");
+    $mol_style_attach("bog/molefy/app/app.view.css", "[bog_molefy_app] {\n\t--mol_theme_hue: 145deg;\n\t--bog_molefy_green: #7bc995;\n\t--bog_molefy_light: #92dbaa;\n\t--bog_molefy_ink: #5fb882;\n\t--bog_molefy_mint: color-mix( in srgb, #7bc995 10%, var(--mol_theme_back) );\n\t--bog_molefy_top: env( safe-area-inset-top, 0px );\n\t--bog_molefy_bottom: env( safe-area-inset-bottom, 0px );\n\t--bog_molefy_edge: min( var(--bog_molefy_top), 1.1rem );\n\t--bog_molefy_head: calc( 4rem + var(--bog_molefy_top) + var(--bog_molefy_edge) );\n\t--bog_molefy_ease: cubic-bezier( .2, .8, .2, 1 );\n\tbackground: color-mix( in srgb, #2c6e55 50%, var(--mol_theme_back) );\n\theight: 100%;\n\t-webkit-tap-highlight-color: transparent;\n}\n\nhtml:has( [bog_molefy_app] ) {\n\tbackground: #7bc995;\n}\n\nbody:has( > [bog_molefy_app] ) {\n\tbackground: linear-gradient( #7bc995 0 50%, #f0fcf4 50% );\n}\n\n@media ( max-width: 48rem ) {\n\t[bog_molefy_app] {\n\t\tbackground: var(--bog_molefy_mint);\n\t}\n\t[bog_molefy_app_frame] {\n\t\tbox-shadow: none;\n\t}\n}\n\n[bog_molefy_app] [mol_page_head] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tbox-shadow: none;\n\tborder-radius: 0;\n\tpadding-top: calc( var(--mol_gap_block) + var(--bog_molefy_top) + var(--bog_molefy_edge) );\n\t--mol_theme_text: white;\n\t--mol_theme_control: white;\n\t--mol_theme_current: white;\n\t--mol_theme_shade: white;\n}\n\n[bog_molefy_app] [mol_page_head] *,\n[bog_molefy_settings] [mol_page_body] * {\n\ttext-shadow: none;\n\tfilter: none;\n}\n\n[bog_molefy_app] [mol_page_foot] {\n\tborder-radius: 0;\n}\n\n[bog_molefy_app_main] > [mol_page_head] {\n\theight: var(--bog_molefy_head);\n\tbox-sizing: border-box;\n\tposition: relative;\n\tz-index: 3;\n\tflex-wrap: nowrap;\n}\n\n[bog_molefy_app_main] > [mol_page_foot] {\n\tpadding-bottom: calc( 1rem + var(--bog_molefy_bottom) );\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_button]:hover,\n[bog_molefy_app_main] > [mol_page_head] [mol_link]:hover,\n[bog_molefy_app_main] > [mol_page_head] [mol_button]:focus-visible,\n[bog_molefy_app_main] > [mol_page_head] [mol_link]:focus-visible {\n\tbackground: transparent;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_button]:active,\n[bog_molefy_app_main] > [mol_page_head] [mol_link]:active {\n\tbackground: #ffffff2e;\n}\n\n[bog_molefy_app_main] > [mol_page_head] [mol_icon] {\n\twidth: 1.6rem;\n\theight: 1.6rem;\n}\n\n[bog_molefy_app_frame] > [mol_page]:not([bog_molefy_app_settings]) > [mol_page_body],\n[bog_molefy_app_main] > [mol_page_foot] {\n\tbackground: var(--bog_molefy_mint);\n\tbox-shadow: none;\n}\n\n[bog_molefy_app_frame] {\n\tbackground: var(--mol_theme_back);\n\tbox-shadow: 0 0 2rem #00000040;\n}\n\n[bog_molefy_app_frame] > [mol_page] {\n\tbackground: var(--mol_theme_back);\n\tmin-width: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page],\n[bog_molefy_app_shade] {\n\tposition: absolute;\n\tinset: 0;\n}\n\n[bog_molefy_app_frame] > [mol_page] + [mol_page] {\n\tz-index: 4;\n\tanimation: bog_molefy_rise .26s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_shade] {\n\ttop: var(--bog_molefy_head);\n\tbackground: #00000059;\n\tz-index: 1;\n\tanimation: bog_molefy_fade .2s ease-out;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tposition: absolute;\n\tz-index: 2;\n\ttop: var(--bog_molefy_head);\n\tbottom: 0;\n\twidth: 55%;\n\tmin-width: 14rem;\n\ttransition: transform .2s var(--bog_molefy_ease);\n\tbox-shadow: 0 0 1rem #00000026;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu][bog_molefy_swipe_dragging=\"true\"],\n[bog_molefy_app_frame] > [bog_molefy_app_settings][bog_molefy_swipe_dragging=\"true\"] {\n\ttransition: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] > [mol_page_head],\n[bog_molefy_app_frame] > [bog_molefy_app_settings] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_menu] {\n\tleft: 0;\n\tanimation: bog_molefy_drawer_left .24s var(--bog_molefy_ease);\n\ttransform: translateX( min( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame] > [bog_molefy_app_settings] {\n\tright: 0;\n\tanimation: bog_molefy_drawer_right .24s var(--bog_molefy_ease);\n\ttransform: translateX( max( 0px, var(--bog_molefy_drag, 0px) ) );\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"menu\"] > [bog_molefy_app_menu] {\n\tanimation: bog_molefy_drawer_left_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame][bog_molefy_app_leaving=\"settings\"] > [bog_molefy_app_settings] {\n\tanimation: bog_molefy_drawer_right_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_frame]:not([bog_molefy_app_leaving=\"\"]) > [bog_molefy_app_shade] {\n\tanimation: bog_molefy_fade_out .18s ease-in forwards;\n}\n\n[bog_molefy_app_main_body_content] {\n\ttransform: translateX( var(--bog_molefy_drag, 0px) );\n\ttransition: transform .22s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\ttransition: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"next1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_right_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev0\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_0 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_app_slide=\"prev1\"] [bog_molefy_app_main_body_content] {\n\tanimation: bog_molefy_from_left_1 .3s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_main][bog_molefy_swipe_dragging=\"true\"] [bog_molefy_app_main_body_content] {\n\tanimation: none;\n}\n\n[bog_molefy_app_main][bog_molefy_app_listed=\"true\"] [bog_molefy_app_groups],\n[bog_molefy_app_main]:not([bog_molefy_app_listed=\"true\"]) [bog_molefy_app_ring] {\n\tanimation: bog_molefy_fade .25s ease-out;\n}\n\n[bog_molefy_app_account_pick] > [mol_check] {\n\twidth: 100%;\n\tjustify-content: flex-start;\n\tpadding: .5rem .75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n}\n\n[bog_molefy_app_account_pick] [mol_pop_bubble] {\n\tborder-radius: .25rem;\n\tbox-shadow: 0 .25rem 1rem #00000030;\n\tbackground: var(--mol_theme_back);\n\tanimation: bog_molefy_drop .16s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_account]:hover,\n[bog_molefy_app_account][mol_link_current=\"true\"] {\n\tbackground: var(--bog_molefy_mint);\n}\n\n[bog_molefy_app_period] > [mol_check],\n[bog_molefy_app_date] {\n\tjustify-content: center;\n\tmin-height: 2.75rem;\n\tborder: 1px solid var(--bog_molefy_green);\n\tborder-radius: .25rem;\n\tbackground: var(--mol_theme_back);\n\tcolor: var(--mol_theme_text);\n\tfont-size: 1.1rem;\n\ttransition: background .15s, color .15s;\n}\n\n[bog_molefy_app_date] {\n\talign-self: stretch;\n\t--mol_theme_control: var(--mol_theme_text);\n}\n\n[bog_molefy_app_period] > [mol_check][mol_check_checked=\"true\"] {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 2px solid var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_menu_tools] {\n\topacity: .7;\n}\n\n[bog_molefy_app_period_title] {\n\tcolor: var(--bog_molefy_ink);\n}\n\n[bog_molefy_app_prev],\n[bog_molefy_app_next] {\n\tcolor: var(--bog_molefy_ink);\n\tfont-size: 1.1rem;\n\tbackground: transparent;\n}\n\n[bog_molefy_app_list_left],\n[bog_molefy_app_list_right] {\n\tflex-direction: column;\n\tjustify-content: center;\n\talign-items: stretch;\n\tgap: .4rem;\n}\n\n[bog_molefy_app_list_left] > [mol_view],\n[bog_molefy_app_list_right] > [mol_view] {\n\tflex: none;\n\theight: 2px;\n\tborder-radius: 1px;\n\tbackground: var(--bog_molefy_green);\n}\n\n[bog_molefy_app_sort] {\n\tcolor: var(--bog_molefy_green);\n}\n\n\n[bog_molefy_app_balance],\n[bog_molefy_app_balance]:hover,\n[bog_molefy_app_balance]:focus-visible {\n\tbackground: var(--bog_molefy_green);\n\tcolor: white;\n\tborder-bottom: 3px solid var(--bog_molefy_ink);\n\tborder-right: 2px solid var(--bog_molefy_ink);\n\ttransition: background .2s;\n}\n\n[bog_molefy_app_list_left]:hover,\n[bog_molefy_app_list_right]:hover,\n[bog_molefy_app_list_left]:focus-visible,\n[bog_molefy_app_list_right]:focus-visible,\n[bog_molefy_app_sort]:hover,\n[bog_molefy_app_sort]:focus-visible {\n\tbackground: transparent;\n}\n\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"]:hover,\n[bog_molefy_app_balance][bog_molefy_app_negative=\"true\"]:focus-visible {\n\tbackground: #f28682;\n\tborder-color: #d86a66;\n}\n\n[bog_molefy_app_minus],\n[bog_molefy_app_plus] {\n\tbackground: var(--mol_theme_back);\n\ttransition: transform .12s ease-out, background .15s;\n}\n\n[bog_molefy_app_minus]:active,\n[bog_molefy_app_plus]:active,\n[bog_molefy_app_balance]:active {\n\ttransform: scale( .94 );\n}\n\n[bog_molefy_app_minus]:hover,\n[bog_molefy_app_plus]:hover,\n[bog_molefy_app_minus]:focus-visible,\n[bog_molefy_app_plus]:focus-visible {\n\tbackground: var(--mol_theme_back);\n}\n\n@media ( hover: hover ) {\n\t[bog_molefy_app_minus]:hover,\n\t[bog_molefy_app_plus]:hover {\n\t\tbackground: var(--bog_molefy_mint);\n\t}\n}\n\n[bog_molefy_app_group] [mol_check_expand] {\n\tflex-grow: 1;\n\talign-items: center;\n\tcolor: var(--mol_theme_shade);\n\tpadding-top: .6rem;\n\tpadding-bottom: .6rem;\n}\n\n[bog_molefy_app_group] [mol_check_expand] [mol_icon_chevron] {\n\ttransition: transform .2s var(--bog_molefy_ease);\n}\n\n[bog_molefy_app_group] [mol_check_expand] > [mol_check_title] {\n\tdisplay: flex;\n\tflex-grow: 1;\n\talign-items: center;\n}\n\n[bog_molefy_app_group_ops] {\n\tanimation: bog_molefy_drop .2s ease-out;\n\ttransform-origin: top;\n}\n\n[bog_molefy_app_group_sum][bog_molefy_app_negative=\"true\"],\n[bog_molefy_app_op_sum][bog_molefy_app_negative=\"true\"] {\n\tcolor: #f07b76;\n}\n\n[bog_molefy_app_group_op_dot][bog_molefy_app_negative=\"true\"] {\n\tbackground: #f07b76;\n}\n\n[bog_molefy_app_wait_logo] {\n\tanimation: bog_molefy_pulse 1.2s ease-in-out infinite alternate;\n}\n\n[bog_molefy_app_wait] > [mol_page_head] {\n\tdisplay: none;\n}\n\n[bog_molefy_app_main] *,\n[bog_molefy_app_menu] *,\n[bog_molefy_app_settings] * {\n\ttouch-action: pan-y;\n}\n\n[bog_molefy_app_main_body] {\n\tdisplay: flex;\n\tflex-direction: column;\n\toverflow-x: hidden;\n}\n\n[bog_molefy_app_main_body_content] {\n\tflex: 1 0 auto;\n\talign-self: stretch;\n\twidth: 100%;\n\tmax-width: none;\n\tbox-sizing: border-box;\n\talign-items: stretch;\n}\n\n[bog_molefy_app_ring] {\n\tflex: 1 0 auto;\n}\n\n@keyframes bog_molefy_pulse {\n\tfrom { opacity: .55; transform: scale( .94 ) }\n}\n\n@keyframes bog_molefy_fade {\n\tfrom { opacity: 0 }\n}\n\n@keyframes bog_molefy_fade_out {\n\tto { opacity: 0 }\n}\n\n@keyframes bog_molefy_rise {\n\tfrom { transform: translateY( 1.5rem ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drop {\n\tfrom { transform: scaleY( .9 ); opacity: 0 }\n}\n\n@keyframes bog_molefy_drawer_left {\n\tfrom { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right {\n\tfrom { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_drawer_left_out {\n\tto { transform: translateX( -100% ) }\n}\n\n@keyframes bog_molefy_drawer_right_out {\n\tto { transform: translateX( 100% ) }\n}\n\n@keyframes bog_molefy_from_right_0 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_right_1 {\n\tfrom { transform: translateX( 35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_0 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@keyframes bog_molefy_from_left_1 {\n\tfrom { transform: translateX( -35% ); opacity: 0 }\n}\n\n@media ( prefers-reduced-motion: reduce ) {\n\t[bog_molefy_app] * {\n\t\tanimation-duration: 1ms !important;\n\t\ttransition-duration: 1ms !important;\n\t}\n}\n");
 })($ || ($ = {}));
 
 ;

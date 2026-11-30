@@ -48383,6 +48383,15 @@ declare namespace $ {
 //# sourceMappingURL=basket.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_basket_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_home extends $mol_icon {
 		path( ): string
 	}
@@ -48392,6 +48401,15 @@ declare namespace $ {
 //# sourceMappingURL=home.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_home_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_car extends $mol_icon {
 		path( ): string
 	}
@@ -48399,6 +48417,15 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=car.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_car_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_silverware extends $mol_icon {
@@ -48446,22 +48473,40 @@ declare namespace $ {
 //# sourceMappingURL=toothbrush.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_glass_cocktail extends $mol_icon {
+	export class $mol_icon_movie extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
-//# sourceMappingURL=cocktail.view.tree.d.ts.map
+//# sourceMappingURL=movie.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_soccer extends $mol_icon {
+	export class $mol_icon_movie_open extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
-//# sourceMappingURL=soccer.view.tree.d.ts.map
+//# sourceMappingURL=open.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_movie_open_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_dumbbell extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=dumbbell.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_taxi extends $mol_icon {
@@ -48473,13 +48518,22 @@ declare namespace $ {
 //# sourceMappingURL=taxi.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_thermometer extends $mol_icon {
+	export class $mol_icon_heart extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
-//# sourceMappingURL=thermometer.view.tree.d.ts.map
+//# sourceMappingURL=heart.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_heart_pulse extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=pulse.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_tshirt_crew extends $mol_icon {
@@ -48491,6 +48545,15 @@ declare namespace $ {
 //# sourceMappingURL=crew.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_tshirt_crew_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_phone extends $mol_icon {
 		path( ): string
 	}
@@ -48498,6 +48561,15 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=phone.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_phone_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_gift extends $mol_icon {
@@ -48509,13 +48581,31 @@ declare namespace $ {
 //# sourceMappingURL=gift.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_cat extends $mol_icon {
+	export class $mol_icon_gift_outline extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
-//# sourceMappingURL=cat.view.tree.d.ts.map
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_paw extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=paw.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_paw_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_circle_multiple extends $mol_icon {
@@ -48527,6 +48617,15 @@ declare namespace $ {
 //# sourceMappingURL=multiple.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_circle_multiple_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_piggy_bank extends $mol_icon {
 		path( ): string
 	}
@@ -48536,6 +48635,15 @@ declare namespace $ {
 //# sourceMappingURL=bank.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_piggy_bank_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_bank extends $mol_icon {
 		path( ): string
 	}
@@ -48543,6 +48651,15 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=bank.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_bank_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_file extends $mol_icon {
@@ -48563,13 +48680,22 @@ declare namespace $ {
 //# sourceMappingURL=document.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_devices extends $mol_icon {
+	export class $mol_icon_file_document_outline extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
-//# sourceMappingURL=devices.view.tree.d.ts.map
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_laptop extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=laptop.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_account_group extends $mol_icon {
@@ -48581,6 +48707,15 @@ declare namespace $ {
 //# sourceMappingURL=group.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_account_group_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_bullhorn extends $mol_icon {
 		path( ): string
 	}
@@ -48588,6 +48723,15 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=bullhorn.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_bullhorn_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_briefcase extends $mol_icon {
@@ -48599,6 +48743,15 @@ declare namespace $ {
 //# sourceMappingURL=briefcase.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_briefcase_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_school extends $mol_icon {
 		path( ): string
 	}
@@ -48606,6 +48759,15 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=school.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_school_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_book extends $mol_icon {
@@ -48626,6 +48788,15 @@ declare namespace $ {
 //# sourceMappingURL=open.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_book_open_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_pill extends $mol_icon {
 		path( ): string
 	}
@@ -48635,22 +48806,22 @@ declare namespace $ {
 //# sourceMappingURL=pill.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_hammer extends $mol_icon {
-		path( ): string
-	}
-	
-}
-
-//# sourceMappingURL=hammer.view.tree.d.ts.map
-declare namespace $ {
-
-	export class $mol_icon_hammer_wrench extends $mol_icon {
+	export class $mol_icon_wrench extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
 //# sourceMappingURL=wrench.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_wrench_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_hand extends $mol_icon {
@@ -48671,6 +48842,15 @@ declare namespace $ {
 //# sourceMappingURL=coin.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_hand_coin_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_sack extends $mol_icon {
 		path( ): string
 	}
@@ -48678,6 +48858,15 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=sack.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_sack_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_airplane extends $mol_icon {
@@ -48698,13 +48887,22 @@ declare namespace $ {
 //# sourceMappingURL=baby.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_baby_carriage extends $mol_icon {
+	export class $mol_icon_baby_face extends $mol_icon {
 		path( ): string
 	}
 	
 }
 
-//# sourceMappingURL=carriage.view.tree.d.ts.map
+//# sourceMappingURL=face.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_baby_face_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_cart extends $mol_icon {
@@ -48716,6 +48914,15 @@ declare namespace $ {
 //# sourceMappingURL=cart.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_cart_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_wallet extends $mol_icon {
 		path( ): string
 	}
@@ -48723,6 +48930,15 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=wallet.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_wallet_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_credit_card extends $mol_icon {
@@ -48734,6 +48950,15 @@ declare namespace $ {
 //# sourceMappingURL=card.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_credit_card_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_safe extends $mol_icon {
 		path( ): string
 	}
@@ -48743,6 +48968,24 @@ declare namespace $ {
 //# sourceMappingURL=safe.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_safe_square extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=square.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_safe_square_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_tag extends $mol_icon {
 		path( ): string
 	}
@@ -48750,6 +48993,15 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=tag.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_tag_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_swap_horizontal extends $mol_icon {
@@ -48780,9 +49032,6 @@ declare namespace $.$$ {
     class $bog_molefy_icon extends $.$bog_molefy_icon {
         path(): string;
     }
-}
-
-declare namespace $ {
 }
 
 declare namespace $ {
@@ -49155,6 +49404,15 @@ declare namespace $ {
 //# sourceMappingURL=filter.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_filter_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_magnify extends $mol_icon {
 		path( ): string
 	}
@@ -49509,6 +49767,15 @@ declare namespace $ {
 //# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_swap_vertical extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=vertical.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_backspace extends $mol_icon {
 		path( ): string
 	}
@@ -49518,7 +49785,16 @@ declare namespace $ {
 //# sourceMappingURL=backspace.view.tree.d.ts.map
 declare namespace $ {
 
-	export class $mol_icon_backspace_outline extends $mol_icon {
+	export class $mol_icon_pencil extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=pencil.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_pencil_outline extends $mol_icon {
 		path( ): string
 	}
 	
@@ -49534,162 +49810,187 @@ declare namespace $ {
 
 declare namespace $ {
 
-	type $mol_button_minor__hint_bog_molefy_entry_1 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__click_bog_molefy_entry_2 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['drop'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__sub_bog_molefy_entry_3 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_button_minor__hint_bog_molefy_entry_4 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_button_minor['hint'] >
-	>
-	type $mol_button_minor__click_bog_molefy_entry_5 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_entry_1 = $mol_type_enforce<
 		ReturnType< $bog_molefy_entry['close'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_entry_6 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_date__value_bog_molefy_entry_7 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['day'] >
-		,
-		ReturnType< $mol_date['value'] >
-	>
-	type $mol_select__value_bog_molefy_entry_8 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['from'] >
-		,
-		ReturnType< $mol_select['value'] >
-	>
-	type $mol_select__dictionary_bog_molefy_entry_9 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['account_names'] >
-		,
-		ReturnType< $mol_select['dictionary'] >
-	>
-	type $bog_molefy_icon__name_bog_molefy_entry_10 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_entry_2 = $mol_type_enforce<
 		string
 		,
-		ReturnType< $bog_molefy_icon['name'] >
+		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_select__value_bog_molefy_entry_11 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['to'] >
-		,
-		ReturnType< $mol_select['value'] >
-	>
-	type $mol_select__dictionary_bog_molefy_entry_12 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['account_names'] >
-		,
-		ReturnType< $mol_select['dictionary'] >
-	>
-	type $mol_view__sub_bog_molefy_entry_13 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['account_fields'] >
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_string__hint_bog_molefy_entry_14 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_string['hint'] >
-	>
-	type $mol_string__keyboard_bog_molefy_entry_15 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_string['keyboard'] >
-	>
-	type $mol_string__value_bog_molefy_entry_16 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['text'] >
-		,
-		ReturnType< $mol_string['value'] >
-	>
-	type $mol_string__submit_bog_molefy_entry_17 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['submit'] >
-		,
-		ReturnType< $mol_string['submit'] >
-	>
-	type $mol_button_minor__hint_bog_molefy_entry_18 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_entry_3 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_entry_19 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['back'] >
+	type $mol_button_minor__click_bog_molefy_entry_4 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['drop'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_entry_20 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_entry_5 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_entry_21 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_entry_6 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__click_bog_molefy_entry_7 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['flip'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_bog_molefy_entry_8 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_view__sub_bog_molefy_entry_9 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_string__hint_bog_molefy_entry_22 = $mol_type_enforce<
+	type $mol_date__value_bog_molefy_entry_10 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['day'] >
+		,
+		ReturnType< $mol_date['value'] >
+	>
+	type $mol_date__trigger_content_bog_molefy_entry_11 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_date['trigger_content'] >
+	>
+	type $bog_molefy_icon__name_bog_molefy_entry_12 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['from_icon'] >
+		,
+		ReturnType< $bog_molefy_icon['name'] >
+	>
+	type $mol_view__sub_bog_molefy_entry_13 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_select__value_bog_molefy_entry_14 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['from'] >
+		,
+		ReturnType< $mol_select['value'] >
+	>
+	type $mol_select__dictionary_bog_molefy_entry_15 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['account_names'] >
+		,
+		ReturnType< $mol_select['dictionary'] >
+	>
+	type $mol_select__trigger_content_bog_molefy_entry_16 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['from_content'] >
+		,
+		ReturnType< $mol_select['trigger_content'] >
+	>
+	type $bog_molefy_icon__name_bog_molefy_entry_17 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $bog_molefy_icon['name'] >
+	>
+	type $mol_select__value_bog_molefy_entry_18 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['to'] >
+		,
+		ReturnType< $mol_select['value'] >
+	>
+	type $mol_select__dictionary_bog_molefy_entry_19 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['account_names'] >
+		,
+		ReturnType< $mol_select['dictionary'] >
+	>
+	type $mol_view__sub_bog_molefy_entry_20 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['account_fields'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_string__hint_bog_molefy_entry_21 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__keyboard_bog_molefy_entry_23 = $mol_type_enforce<
+	type $mol_string__keyboard_bog_molefy_entry_22 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['keyboard'] >
 	>
-	type $mol_string__value_bog_molefy_entry_24 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['got_text'] >
+	type $mol_string__value_bog_molefy_entry_23 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['text'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $mol_string__hint_bog_molefy_entry_25 = $mol_type_enforce<
+	type $mol_string__submit_bog_molefy_entry_24 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['submit'] >
+		,
+		ReturnType< $mol_string['submit'] >
+	>
+	type $mol_button_minor__hint_bog_molefy_entry_25 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_button_minor['hint'] >
+	>
+	type $mol_button_minor__click_bog_molefy_entry_26 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['back'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_bog_molefy_entry_27 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_button_minor['sub'] >
+	>
+	type $mol_view__sub_bog_molefy_entry_28 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['amount_row'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_string__hint_bog_molefy_entry_29 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__value_bog_molefy_entry_26 = $mol_type_enforce<
+	type $mol_string__keyboard_bog_molefy_entry_30 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_string['keyboard'] >
+	>
+	type $mol_string__value_bog_molefy_entry_31 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['got_text'] >
+		,
+		ReturnType< $mol_string['value'] >
+	>
+	type $mol_string__hint_bog_molefy_entry_32 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_string['hint'] >
+	>
+	type $mol_string__value_bog_molefy_entry_33 = $mol_type_enforce<
 		ReturnType< $bog_molefy_entry['note'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $mol_button_minor__title_bog_molefy_entry_27 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['key_title'] >
-		,
-		ReturnType< $mol_button_minor['title'] >
-	>
-	type $mol_button_minor__click_bog_molefy_entry_28 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['press'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_view__sub_bog_molefy_entry_29 = $mol_type_enforce<
-		ReturnType< $bog_molefy_entry['keys'] >
+	type $mol_view__sub_bog_molefy_entry_34 = $mol_type_enforce<
+		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_select__Filter_bog_molefy_entry_30 = $mol_type_enforce<
+	type $mol_select__Filter_bog_molefy_entry_35 = $mol_type_enforce<
 		any
 		,
 		ReturnType< $mol_select['Filter'] >
 	>
-	type $mol_select__value_bog_molefy_entry_31 = $mol_type_enforce<
+	type $mol_select__value_bog_molefy_entry_36 = $mol_type_enforce<
 		ReturnType< $bog_molefy_entry['every'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__dictionary_bog_molefy_entry_32 = $mol_type_enforce<
+	type $mol_select__dictionary_bog_molefy_entry_37 = $mol_type_enforce<
 		({ 
 			'none': string,
 			'day': string,
@@ -49700,74 +50001,120 @@ declare namespace $ {
 		,
 		ReturnType< $mol_select['dictionary'] >
 	>
-	type $mol_button_major__title_bog_molefy_entry_33 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_entry_38 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['key_title'] >
+		,
+		ReturnType< $mol_button_minor['title'] >
+	>
+	type $mol_button_minor__click_bog_molefy_entry_39 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['press'] >
+		,
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_view__sub_bog_molefy_entry_40 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['keys'] >
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_button_minor__title_bog_molefy_entry_41 = $mol_type_enforce<
 		string
 		,
-		ReturnType< $mol_button_major['title'] >
+		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_major__enabled_bog_molefy_entry_34 = $mol_type_enforce<
+	type $mol_button_minor__enabled_bog_molefy_entry_42 = $mol_type_enforce<
 		ReturnType< $bog_molefy_entry['filled'] >
 		,
-		ReturnType< $mol_button_major['enabled'] >
+		ReturnType< $mol_button_minor['enabled'] >
 	>
-	type $mol_button_major__click_bog_molefy_entry_35 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_entry_43 = $mol_type_enforce<
 		ReturnType< $bog_molefy_entry['choose'] >
 		,
-		ReturnType< $mol_button_major['click'] >
+		ReturnType< $mol_button_minor['click'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_entry_36 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_entry_44 = $mol_type_enforce<
 		ReturnType< $bog_molefy_entry['category_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_entry_37 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_entry_45 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__click_bog_molefy_entry_38 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_entry_46 = $mol_type_enforce<
 		ReturnType< $bog_molefy_entry['category_pick'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__style_bog_molefy_entry_39 = $mol_type_enforce<
+	type $mol_button_minor__style_bog_molefy_entry_47 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_entry['category_color'] >,
 		})  & ReturnType< $mol_button_minor['style'] >
 		,
 		ReturnType< $mol_button_minor['style'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_entry_40 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_entry_48 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_entry_41 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_entry_49 = $mol_type_enforce<
 		ReturnType< $bog_molefy_entry['category_buttons'] >
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_major__title_bog_molefy_entry_42 = $mol_type_enforce<
-		string
+	type $bog_molefy_icon__name_bog_molefy_entry_50 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['save_icon'] >
 		,
-		ReturnType< $mol_button_major['title'] >
+		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_button_major__click_bog_molefy_entry_43 = $mol_type_enforce<
+	type $bog_molefy_icon__style_bog_molefy_entry_51 = $mol_type_enforce<
+		({ 
+			'color': ReturnType< $bog_molefy_entry['save_color'] >,
+		})  & ReturnType< $bog_molefy_icon['style'] >
+		,
+		ReturnType< $bog_molefy_icon['style'] >
+	>
+	type $mol_view__sub_bog_molefy_entry_52 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_button_minor__enabled_bog_molefy_entry_53 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['filled'] >
+		,
+		ReturnType< $mol_button_minor['enabled'] >
+	>
+	type $mol_button_minor__click_bog_molefy_entry_54 = $mol_type_enforce<
 		ReturnType< $bog_molefy_entry['submit'] >
 		,
-		ReturnType< $mol_button_major['click'] >
+		ReturnType< $mol_button_minor['click'] >
+	>
+	type $mol_button_minor__sub_bog_molefy_entry_55 = $mol_type_enforce<
+		ReturnType< $bog_molefy_entry['save_content'] >
+		,
+		ReturnType< $mol_button_minor['sub'] >
 	>
 	export class $bog_molefy_entry extends $mol_page {
 		head_title( ): string
+		Cancel( ): $mol_button_minor
 		drop( next?: any ): any
 		Drop_icon( ): $mol_icon_delete_outline
 		Drop( ): $mol_button_minor
-		Close_icon( ): $mol_icon_close
-		Close( ): $mol_button_minor
+		Flip_icon( ): $mol_icon_swap_vertical
+		Flip( ): $mol_button_minor
 		day( next?: string ): string
+		Day_icon( ): $mol_icon_calendar
+		day_title( ): string
+		Day_title( ): $mol_view
 		Day( ): $mol_date
 		from( next?: string ): string
 		account_names( ): Record<string, any>
+		from_icon( ): string
+		From_icon( ): $bog_molefy_icon
+		from_cur( ): string
+		From_cur( ): $mol_view
+		from_content( ): readonly(any)[]
 		From( ): $mol_select
 		Arrow( ): $bog_molefy_icon
 		to( next?: string ): string
@@ -49778,23 +50125,26 @@ declare namespace $ {
 		submit( next?: any ): any
 		Amount( ): $mol_string
 		back( next?: any ): any
-		Back_icon( ): $mol_icon_backspace_outline
+		Back_icon( ): $mol_icon_backspace
 		Back( ): $mol_button_minor
+		amount_row( ): readonly(any)[]
 		Amount_row( ): $mol_view
 		got_text( next?: string ): string
 		Got( ): $mol_string
+		Note_icon( ): $mol_icon_pencil_outline
 		note( next?: string ): string
 		Note( ): $mol_string
+		Note_row( ): $mol_view
+		every( next?: string ): string
+		Repeat( ): $mol_select
 		key_title( id: any): string
 		press( id: any, next?: any ): any
 		Key( id: any): $mol_button_minor
 		keys( ): readonly(any)[]
 		Keys( ): $mol_view
-		every( next?: string ): string
-		Repeat( ): $mol_select
 		filled( ): boolean
 		choose( next?: any ): any
-		Choose( ): $mol_button_major
+		Choose( ): $mol_button_minor
 		category_pick( id: any, next?: any ): any
 		category_color( id: any): string
 		category_icon( id: any): string
@@ -49804,7 +50154,13 @@ declare namespace $ {
 		Category( id: any): $mol_button_minor
 		category_buttons( ): readonly(any)[]
 		Categories( ): $mol_view
-		Save( ): $mol_button_major
+		save_icon( ): string
+		save_color( ): string
+		Save_icon( ): $bog_molefy_icon
+		save_title( ): string
+		Save_title( ): $mol_view
+		save_content( ): readonly(any)[]
+		Save( ): $mol_button_minor
 		fields( ): readonly(any)[]
 		book( ): $bog_molefy_book
 		id( ): string
@@ -49813,11 +50169,13 @@ declare namespace $ {
 		choosing( next?: boolean ): boolean
 		account( ): string
 		close( next?: any ): any
+		flip( next?: any ): any
 		title( ): ReturnType< $bog_molefy_entry['head_title'] >
 		title_out( ): string
 		title_in( ): string
 		title_transfer( ): string
 		title_edit( ): string
+		head( ): readonly(any)[]
 		tools( ): readonly(any)[]
 		body( ): ReturnType< $bog_molefy_entry['fields'] >
 	}
@@ -49832,6 +50190,15 @@ declare namespace $.$$ {
         head_title(): string;
         tools(): $mol_button_minor[];
         fields(): ($mol_view | $.$mol_string | $.$mol_select | $.$mol_date)[];
+        amount_row(): ($.$mol_string | $mol_button_minor | $.$mol_select)[];
+        from_content(): string[] | ($mol_view | $.$bog_molefy_icon)[];
+        from_row(): $bog_molefy_account | undefined;
+        from_icon(): string;
+        from_cur(): string;
+        day_title(): string;
+        save_icon(): string;
+        save_color(): string;
+        save_title(): string;
         filled(): boolean;
         choose(): void;
         account_fields(): ($.$mol_select | $.$bog_molefy_icon)[];
@@ -49881,6 +50248,15 @@ declare namespace $ {
 //# sourceMappingURL=notebook.view.tree.d.ts.map
 declare namespace $ {
 
+	export class $mol_icon_notebook_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
+declare namespace $ {
+
 	export class $mol_icon_currency_usd extends $mol_icon {
 		path( ): string
 	}
@@ -49897,6 +50273,15 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=cog.view.tree.d.ts.map
+declare namespace $ {
+
+	export class $mol_icon_cog_outline extends $mol_icon {
+		path( ): string
+	}
+	
+}
+
+//# sourceMappingURL=outline.view.tree.d.ts.map
 declare namespace $ {
 
 	export class $mol_icon_export extends $mol_icon {
@@ -51422,512 +51807,527 @@ declare namespace $ {
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_list__rows_bog_molefy_settings_22 = $mol_type_enforce<
+	type $mol_list__render_visible_only_bog_molefy_settings_22 = $mol_type_enforce<
+		boolean
+		,
+		ReturnType< $mol_list['render_visible_only'] >
+	>
+	type $mol_list__rows_bog_molefy_settings_23 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['out_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_23 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_24 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_settings_24 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_settings_25 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_25 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_26 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_add_in'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_settings_26 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_settings_27 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_27 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_28 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_list__rows_bog_molefy_settings_28 = $mol_type_enforce<
+	type $mol_list__render_visible_only_bog_molefy_settings_29 = $mol_type_enforce<
+		boolean
+		,
+		ReturnType< $mol_list['render_visible_only'] >
+	>
+	type $mol_list__rows_bog_molefy_settings_30 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['in_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_29 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_31 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_settings_30 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_settings_32 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_31 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_33 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_add'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_settings_32 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_settings_34 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
-	>
-	type $mol_view__sub_bog_molefy_settings_33 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_list__rows_bog_molefy_settings_34 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['account_rows'] >
-		,
-		ReturnType< $mol_list['rows'] >
 	>
 	type $mol_view__sub_bog_molefy_settings_35 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_select__value_bog_molefy_settings_36 = $mol_type_enforce<
+	type $mol_list__render_visible_only_bog_molefy_settings_36 = $mol_type_enforce<
+		boolean
+		,
+		ReturnType< $mol_list['render_visible_only'] >
+	>
+	type $mol_list__rows_bog_molefy_settings_37 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['account_rows'] >
+		,
+		ReturnType< $mol_list['rows'] >
+	>
+	type $mol_view__sub_bog_molefy_settings_38 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_select__value_bog_molefy_settings_39 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['currency'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__dictionary_bog_molefy_settings_37 = $mol_type_enforce<
+	type $mol_select__dictionary_bog_molefy_settings_40 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['currency_names'] >
 		,
 		ReturnType< $mol_select['dictionary'] >
 	>
-	type $mol_select__filter_hint_bog_molefy_settings_38 = $mol_type_enforce<
+	type $mol_select__filter_hint_bog_molefy_settings_41 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_select['filter_hint'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_39 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_42 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_40 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_43 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_41 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_44 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_string__keyboard_bog_molefy_settings_42 = $mol_type_enforce<
+	type $mol_string__keyboard_bog_molefy_settings_45 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['keyboard'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_43 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_46 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__value_bog_molefy_settings_44 = $mol_type_enforce<
+	type $mol_string__value_bog_molefy_settings_47 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['rate'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_45 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_48 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_list__rows_bog_molefy_settings_46 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_settings_49 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['rate_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_47 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_50 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_string__keyboard_bog_molefy_settings_48 = $mol_type_enforce<
+	type $mol_string__keyboard_bog_molefy_settings_51 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['keyboard'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_49 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_52 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__value_bog_molefy_settings_50 = $mol_type_enforce<
+	type $mol_string__value_bog_molefy_settings_53 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['budget'] >
 		,
 		ReturnType< $mol_string['value'] >
-	>
-	type $mol_view__sub_bog_molefy_settings_51 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_check_box__title_bog_molefy_settings_52 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_check_box['title'] >
-	>
-	type $mol_check_box__checked_bog_molefy_settings_53 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['carry'] >
-		,
-		ReturnType< $mol_check_box['checked'] >
 	>
 	type $mol_view__sub_bog_molefy_settings_54 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_55 = $mol_type_enforce<
+	type $mol_check_box__title_bog_molefy_settings_55 = $mol_type_enforce<
+		string
+		,
+		ReturnType< $mol_check_box['title'] >
+	>
+	type $mol_check_box__checked_bog_molefy_settings_56 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['carry'] >
+		,
+		ReturnType< $mol_check_box['checked'] >
+	>
+	type $mol_view__sub_bog_molefy_settings_57 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_paragraph__title_bog_molefy_settings_58 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['repeat_title'] >
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_settings_56 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_settings_59 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_57 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_60 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['repeat_drop'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_settings_58 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_settings_61 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_59 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_62 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_60 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_settings_63 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_list__rows_bog_molefy_settings_61 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_settings_64 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['repeat_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_list__Empty_bog_molefy_settings_62 = $mol_type_enforce<
+	type $mol_list__Empty_bog_molefy_settings_65 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['Repeat_empty'] >
 		,
 		ReturnType< $mol_list['Empty'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_63 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_66 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_view__sub_bog_molefy_settings_64 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_view['sub'] >
-	>
-	type $mol_button_minor__click_bog_molefy_settings_65 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['export'] >
-		,
-		ReturnType< $mol_button_minor['click'] >
-	>
-	type $mol_button_minor__sub_bog_molefy_settings_66 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_button_minor['sub'] >
 	>
 	type $mol_view__sub_bog_molefy_settings_67 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_open__multiple_bog_molefy_settings_68 = $mol_type_enforce<
-		boolean
+	type $mol_button_minor__click_bog_molefy_settings_68 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['export'] >
 		,
-		ReturnType< $mol_button_open['multiple'] >
+		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_open__files_bog_molefy_settings_69 = $mol_type_enforce<
-		ReturnType< $bog_molefy_settings['files'] >
+	type $mol_button_minor__sub_bog_molefy_settings_69 = $mol_type_enforce<
+		readonly(any)[]
 		,
-		ReturnType< $mol_button_open['files'] >
+		ReturnType< $mol_button_minor['sub'] >
 	>
 	type $mol_view__sub_bog_molefy_settings_70 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_71 = $mol_type_enforce<
+	type $mol_button_open__multiple_bog_molefy_settings_71 = $mol_type_enforce<
+		boolean
+		,
+		ReturnType< $mol_button_open['multiple'] >
+	>
+	type $mol_button_open__files_bog_molefy_settings_72 = $mol_type_enforce<
+		ReturnType< $bog_molefy_settings['files'] >
+		,
+		ReturnType< $mol_button_open['files'] >
+	>
+	type $mol_view__sub_bog_molefy_settings_73 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_paragraph__title_bog_molefy_settings_74 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['found'] >
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_button_minor__title_bog_molefy_settings_72 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_settings_75 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_73 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_76 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['restore_append'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__title_bog_molefy_settings_74 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_settings_77 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_75 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_78 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['restore_replace'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_76 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_settings_79 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['restore_status'] >
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_list__rows_bog_molefy_settings_77 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_settings_80 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['restore_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_78 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_81 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_79 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_settings_82 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_lord'] >
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_paragraph__title_bog_molefy_settings_80 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_settings_83 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $bog_keyqr__key_bog_molefy_settings_81 = $mol_type_enforce<
+	type $bog_keyqr__key_bog_molefy_settings_84 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_key'] >
 		,
 		ReturnType< $bog_keyqr['key'] >
 	>
-	type $bog_keyqr__Scan_bog_molefy_settings_82 = $mol_type_enforce<
+	type $bog_keyqr__Scan_bog_molefy_settings_85 = $mol_type_enforce<
 		any
 		,
 		ReturnType< $bog_keyqr['Scan'] >
 	>
-	type $bog_molefy_login__grant_bog_molefy_settings_83 = $mol_type_enforce<
+	type $bog_molefy_login__grant_bog_molefy_settings_86 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['grant'] >
 		,
 		ReturnType< $bog_molefy_login['grant'] >
 	>
-	type $bog_molefy_login__own_bog_molefy_settings_84 = $mol_type_enforce<
+	type $bog_molefy_login__own_bog_molefy_settings_87 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['own'] >
 		,
 		ReturnType< $bog_molefy_login['own'] >
 	>
-	type $mol_button_minor__title_bog_molefy_settings_85 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_settings_88 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_button_minor__click_bog_molefy_settings_86 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_settings_89 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['leave'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_list__rows_bog_molefy_settings_87 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_settings_90 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['key_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_88 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_91 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_89 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_92 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_90 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_93 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__value_bog_molefy_settings_91 = $mol_type_enforce<
+	type $mol_string__value_bog_molefy_settings_94 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_name'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_92 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_95 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['option_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_93 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_96 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_select__value_bog_molefy_settings_94 = $mol_type_enforce<
+	type $mol_select__value_bog_molefy_settings_97 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_icon'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__options_bog_molefy_settings_95 = $mol_type_enforce<
+	type $mol_select__options_bog_molefy_settings_98 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['icon_names'] >
 		,
 		ReturnType< $mol_select['options'] >
 	>
-	type $mol_select__option_content_bog_molefy_settings_96 = $mol_type_enforce<
+	type $mol_select__option_content_bog_molefy_settings_99 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_select['option_content'] >
 	>
-	type $mol_check_box__title_bog_molefy_settings_97 = $mol_type_enforce<
+	type $mol_check_box__title_bog_molefy_settings_100 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_check_box['title'] >
 	>
-	type $mol_check_box__checked_bog_molefy_settings_98 = $mol_type_enforce<
+	type $mol_check_box__checked_bog_molefy_settings_101 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['category_off'] >
 		,
 		ReturnType< $mol_check_box['checked'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_99 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_102 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_100 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_103 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_settings_101 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_settings_104 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_balance'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_102 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_105 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_103 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_106 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__value_bog_molefy_settings_104 = $mol_type_enforce<
+	type $mol_string__value_bog_molefy_settings_107 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_name'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $mol_select__value_bog_molefy_settings_105 = $mol_type_enforce<
+	type $mol_select__value_bog_molefy_settings_108 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_cur'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__dictionary_bog_molefy_settings_106 = $mol_type_enforce<
+	type $mol_select__dictionary_bog_molefy_settings_109 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['currency_names'] >
 		,
 		ReturnType< $mol_select['dictionary'] >
 	>
-	type $mol_select__filter_hint_bog_molefy_settings_107 = $mol_type_enforce<
+	type $mol_select__filter_hint_bog_molefy_settings_110 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_select['filter_hint'] >
 	>
-	type $mol_string__hint_bog_molefy_settings_108 = $mol_type_enforce<
+	type $mol_string__hint_bog_molefy_settings_111 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['hint'] >
 	>
-	type $mol_string__keyboard_bog_molefy_settings_109 = $mol_type_enforce<
+	type $mol_string__keyboard_bog_molefy_settings_112 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_string['keyboard'] >
 	>
-	type $mol_string__value_bog_molefy_settings_110 = $mol_type_enforce<
+	type $mol_string__value_bog_molefy_settings_113 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_init'] >
 		,
 		ReturnType< $mol_string['value'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_settings_111 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_settings_114 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['option_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $mol_view__sub_bog_molefy_settings_112 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_settings_115 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_select__value_bog_molefy_settings_113 = $mol_type_enforce<
+	type $mol_select__value_bog_molefy_settings_116 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_icon'] >
 		,
 		ReturnType< $mol_select['value'] >
 	>
-	type $mol_select__options_bog_molefy_settings_114 = $mol_type_enforce<
+	type $mol_select__options_bog_molefy_settings_117 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['icon_names'] >
 		,
 		ReturnType< $mol_select['options'] >
 	>
-	type $mol_select__option_content_bog_molefy_settings_115 = $mol_type_enforce<
+	type $mol_select__option_content_bog_molefy_settings_118 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_select['option_content'] >
 	>
-	type $mol_check_box__title_bog_molefy_settings_116 = $mol_type_enforce<
+	type $mol_check_box__title_bog_molefy_settings_119 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_check_box['title'] >
 	>
-	type $mol_check_box__checked_bog_molefy_settings_117 = $mol_type_enforce<
+	type $mol_check_box__checked_bog_molefy_settings_120 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_total'] >
 		,
 		ReturnType< $mol_check_box['checked'] >
 	>
-	type $mol_check_box__title_bog_molefy_settings_118 = $mol_type_enforce<
+	type $mol_check_box__title_bog_molefy_settings_121 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_check_box['title'] >
 	>
-	type $mol_check_box__checked_bog_molefy_settings_119 = $mol_type_enforce<
+	type $mol_check_box__checked_bog_molefy_settings_122 = $mol_type_enforce<
 		ReturnType< $bog_molefy_settings['account_off'] >
 		,
 		ReturnType< $mol_check_box['checked'] >
 	>
-	type $mol_expander__label_bog_molefy_settings_120 = $mol_type_enforce<
+	type $mol_expander__label_bog_molefy_settings_123 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['label'] >
 	>
-	type $mol_expander__content_bog_molefy_settings_121 = $mol_type_enforce<
+	type $mol_expander__content_bog_molefy_settings_124 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
 	>
-	type $mol_expander__label_bog_molefy_settings_122 = $mol_type_enforce<
+	type $mol_expander__label_bog_molefy_settings_125 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['label'] >
 	>
-	type $mol_expander__content_bog_molefy_settings_123 = $mol_type_enforce<
+	type $mol_expander__content_bog_molefy_settings_126 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
@@ -51937,12 +52337,12 @@ declare namespace $ {
 		Close_icon( ): $mol_icon_close
 		Close( ): $mol_button_minor
 		open_categories( next?: any ): any
-		Hub_categories_icon( ): $mol_icon_notebook
+		Hub_categories_icon( ): $mol_icon_notebook_outline
 		categories_title( ): string
 		Hub_categories_title( ): $mol_view
 		Hub_categories( ): $mol_button_minor
 		open_accounts( next?: any ): any
-		Hub_accounts_icon( ): $mol_icon_wallet
+		Hub_accounts_icon( ): $mol_icon_wallet_outline
 		accounts_title( ): string
 		Hub_accounts_title( ): $mol_view
 		Hub_accounts( ): $mol_button_minor
@@ -51952,7 +52352,7 @@ declare namespace $ {
 		Hub_currencies_title( ): $mol_view
 		Hub_currencies( ): $mol_button_minor
 		open_settings( next?: any ): any
-		Hub_settings_icon( ): $mol_icon_cog
+		Hub_settings_icon( ): $mol_icon_cog_outline
 		settings_title( ): string
 		Hub_settings_title( ): $mol_view
 		Hub_settings( ): $mol_button_minor
@@ -52478,545 +52878,565 @@ declare namespace $ {
 		,
 		ReturnType< $mol_switch['options'] >
 	>
-	type $mol_date__hint_bog_molefy_app_33 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_33 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_view['sub'] >
+	>
+	type $mol_date__hint_bog_molefy_app_34 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_date['hint'] >
 	>
-	type $mol_date__value_bog_molefy_app_34 = $mol_type_enforce<
+	type $mol_date__value_bog_molefy_app_35 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['day'] >
 		,
 		ReturnType< $mol_date['value'] >
 	>
-	type $mol_date__value_bog_molefy_app_35 = $mol_type_enforce<
+	type $mol_date__trigger_content_bog_molefy_app_36 = $mol_type_enforce<
+		readonly(any)[]
+		,
+		ReturnType< $mol_date['trigger_content'] >
+	>
+	type $mol_date__value_bog_molefy_app_37 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['range_from'] >
 		,
 		ReturnType< $mol_date['value'] >
 	>
-	type $mol_date__value_bog_molefy_app_36 = $mol_type_enforce<
+	type $mol_date__value_bog_molefy_app_38 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['range_till'] >
 		,
 		ReturnType< $mol_date['value'] >
 	>
-	type $mol_view__sub_bog_molefy_app_37 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_39 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['range_fields'] >
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_theme_toggle__theme_auto_bog_molefy_app_38 = $mol_type_enforce<
+	type $bog_theme_toggle__theme_auto_bog_molefy_app_40 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['Theme'] >
 		,
 		ReturnType< $bog_theme_toggle['theme_auto'] >
 	>
-	type $mol_view__sub_bog_molefy_app_39 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_41 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_app_40 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_42 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_41 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_43 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['menu_toggle'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_app_42 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_app_44 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_image__uri_bog_molefy_app_43 = $mol_type_enforce<
+	type $mol_image__uri_bog_molefy_app_45 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_image['uri'] >
 	>
-	type $mol_image__title_bog_molefy_app_44 = $mol_type_enforce<
+	type $mol_image__title_bog_molefy_app_46 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['title'] >
 		,
 		ReturnType< $mol_image['title'] >
 	>
-	type $mol_view__sub_bog_molefy_app_45 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_47 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_46 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_48 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_47 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_49 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_48 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_50 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['search_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_49 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_51 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_50 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_52 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_51 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_53 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['transfer_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_52 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_54 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_app_53 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_55 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_54 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_56 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['settings_toggle'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_app_55 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_app_57 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $bog_molefy_swipe__to_left_bog_molefy_app_56 = $mol_type_enforce<
+	type $bog_molefy_swipe__to_left_bog_molefy_app_58 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['next'] >
 		,
 		ReturnType< $bog_molefy_swipe['to_left'] >
 	>
-	type $bog_molefy_swipe__to_right_bog_molefy_app_57 = $mol_type_enforce<
+	type $bog_molefy_swipe__to_right_bog_molefy_app_59 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['prev'] >
 		,
 		ReturnType< $bog_molefy_swipe['to_right'] >
 	>
-	type $bog_molefy_swipe__to_up_bog_molefy_app_58 = $mol_type_enforce<
+	type $bog_molefy_swipe__to_up_bog_molefy_app_60 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['list_show'] >
 		,
 		ReturnType< $bog_molefy_swipe['to_up'] >
 	>
-	type $bog_molefy_swipe__to_down_bog_molefy_app_59 = $mol_type_enforce<
+	type $bog_molefy_swipe__to_down_bog_molefy_app_61 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['list_hide'] >
 		,
 		ReturnType< $bog_molefy_swipe['to_down'] >
 	>
-	type $mol_button_major__title_bog_molefy_app_60 = $mol_type_enforce<
+	type $mol_button_major__title_bog_molefy_app_62 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_major['title'] >
 	>
-	type $mol_button_major__click_bog_molefy_app_61 = $mol_type_enforce<
+	type $mol_button_major__click_bog_molefy_app_63 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['seed'] >
 		,
 		ReturnType< $mol_button_major['click'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_app_62 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_64 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_63 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_65 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['prev'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__title_bog_molefy_app_64 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_app_66 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['prev_title'] >
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_view__sub_bog_molefy_app_65 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_67 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_app_66 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_68 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_67 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_69 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['next'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__title_bog_molefy_app_68 = $mol_type_enforce<
+	type $mol_button_minor__title_bog_molefy_app_70 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['next_title'] >
 		,
 		ReturnType< $mol_button_minor['title'] >
 	>
-	type $mol_view__sub_bog_molefy_app_69 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_71 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_ring__parts_bog_molefy_app_70 = $mol_type_enforce<
+	type $bog_molefy_ring__parts_bog_molefy_app_72 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['parts'] >
 		,
 		ReturnType< $bog_molefy_ring['parts'] >
 	>
-	type $bog_molefy_ring__income_bog_molefy_app_71 = $mol_type_enforce<
+	type $bog_molefy_ring__income_bog_molefy_app_73 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['income_text'] >
 		,
 		ReturnType< $bog_molefy_ring['income'] >
 	>
-	type $bog_molefy_ring__expense_bog_molefy_app_72 = $mol_type_enforce<
+	type $bog_molefy_ring__expense_bog_molefy_app_74 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['expense_text'] >
 		,
 		ReturnType< $bog_molefy_ring['expense'] >
 	>
-	type $bog_molefy_ring__currency_bog_molefy_app_73 = $mol_type_enforce<
+	type $bog_molefy_ring__currency_bog_molefy_app_75 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['currency'] >
 		,
 		ReturnType< $bog_molefy_ring['currency'] >
 	>
-	type $bog_molefy_ring__pick_bog_molefy_app_74 = $mol_type_enforce<
+	type $bog_molefy_ring__pick_bog_molefy_app_76 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['part_pick'] >
 		,
 		ReturnType< $bog_molefy_ring['pick'] >
 	>
-	type $mol_paragraph__title_bog_molefy_app_75 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_app_77 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['budget_text'] >
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_link__hint_bog_molefy_app_76 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_78 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['list_hint'] >
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_77 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_79 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['view_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_78 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_80 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_79 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_81 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_app_80 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_82 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['balance_sum'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_link__attr_bog_molefy_app_81 = $mol_type_enforce<
+	type $mol_link__attr_bog_molefy_app_83 = $mol_type_enforce<
 		({ 
 			'bog_molefy_app_negative': ReturnType< $bog_molefy_app['balance_minus'] >,
 		})  & ReturnType< $mol_link['attr'] >
 		,
 		ReturnType< $mol_link['attr'] >
 	>
-	type $mol_link__arg_bog_molefy_app_82 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_84 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['view_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_83 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_85 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_84 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_86 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['list_hint'] >
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_85 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_87 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['view_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_86 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_88 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_app_87 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_89 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['sort_hint'] >
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_88 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_90 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['sort_toggle'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_app_89 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_app_91 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['sort_sub'] >
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_90 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_92 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['balance_row'] >
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_app_91 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_app_93 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $bog_molefy_icon__style_bog_molefy_app_92 = $mol_type_enforce<
+	type $bog_molefy_icon__style_bog_molefy_app_94 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_app['group_color'] >,
 		})  & ReturnType< $bog_molefy_icon['style'] >
 		,
 		ReturnType< $bog_molefy_icon['style'] >
 	>
-	type $mol_view__style_bog_molefy_app_93 = $mol_type_enforce<
+	type $mol_view__style_bog_molefy_app_95 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_app['group_ink'] >,
 		})  & ReturnType< $mol_view['style'] >
 		,
 		ReturnType< $mol_view['style'] >
 	>
-	type $mol_view__sub_bog_molefy_app_94 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_96 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_95 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_97 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_amount__attr_bog_molefy_app_96 = $mol_type_enforce<
+	type $bog_molefy_amount__attr_bog_molefy_app_98 = $mol_type_enforce<
 		({ 
 			'bog_molefy_app_negative': ReturnType< $bog_molefy_app['group_minus'] >,
 		})  & ReturnType< $bog_molefy_amount['attr'] >
 		,
 		ReturnType< $bog_molefy_amount['attr'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_app_97 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_99 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_sum'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_list__rows_bog_molefy_app_98 = $mol_type_enforce<
+	type $mol_list__render_visible_only_bog_molefy_app_100 = $mol_type_enforce<
+		boolean
+		,
+		ReturnType< $mol_list['render_visible_only'] >
+	>
+	type $mol_list__rows_bog_molefy_app_101 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_ops'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_expander__label_bog_molefy_app_99 = $mol_type_enforce<
+	type $mol_expander__label_bog_molefy_app_102 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_label'] >
 		,
 		ReturnType< $mol_expander['label'] >
 	>
-	type $mol_expander__content_bog_molefy_app_100 = $mol_type_enforce<
+	type $mol_expander__content_bog_molefy_app_103 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_expander['content'] >
 	>
-	type $mol_paragraph__title_bog_molefy_app_101 = $mol_type_enforce<
+	type $mol_paragraph__title_bog_molefy_app_104 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_paragraph['title'] >
 	>
-	type $mol_list__rows_bog_molefy_app_102 = $mol_type_enforce<
+	type $mol_list__render_visible_only_bog_molefy_app_105 = $mol_type_enforce<
+		boolean
+		,
+		ReturnType< $mol_list['render_visible_only'] >
+	>
+	type $mol_list__rows_bog_molefy_app_106 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $mol_list__Empty_bog_molefy_app_103 = $mol_type_enforce<
+	type $mol_list__Empty_bog_molefy_app_107 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['Groups_empty'] >
 		,
 		ReturnType< $mol_list['Empty'] >
 	>
-	type $mol_link__hint_bog_molefy_app_104 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_108 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_105 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_109 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['minus_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_106 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_110 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_link__hint_bog_molefy_app_107 = $mol_type_enforce<
+	type $mol_link__hint_bog_molefy_app_111 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_link['hint'] >
 	>
-	type $mol_link__arg_bog_molefy_app_108 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_112 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['plus_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_109 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_113 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_110 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_114 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_app_111 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_app_115 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $bog_molefy_icon__style_bog_molefy_app_112 = $mol_type_enforce<
+	type $bog_molefy_icon__style_bog_molefy_app_116 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_app['op_color'] >,
 		})  & ReturnType< $bog_molefy_icon['style'] >
 		,
 		ReturnType< $bog_molefy_icon['style'] >
 	>
-	type $mol_view__attr_bog_molefy_app_113 = $mol_type_enforce<
+	type $mol_view__attr_bog_molefy_app_117 = $mol_type_enforce<
 		({ 
 			'bog_molefy_app_negative': ReturnType< $bog_molefy_app['op_minus'] >,
 		})  & ReturnType< $mol_view['attr'] >
 		,
 		ReturnType< $mol_view['attr'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_app_114 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_118 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_sum'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_view__sub_bog_molefy_app_115 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_119 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_view__sub_bog_molefy_app_116 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_120 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $mol_button_minor__hint_bog_molefy_app_117 = $mol_type_enforce<
+	type $mol_button_minor__hint_bog_molefy_app_121 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_button_minor['hint'] >
 	>
-	type $mol_button_minor__click_bog_molefy_app_118 = $mol_type_enforce<
+	type $mol_button_minor__click_bog_molefy_app_122 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['close'] >
 		,
 		ReturnType< $mol_button_minor['click'] >
 	>
-	type $mol_button_minor__sub_bog_molefy_app_119 = $mol_type_enforce<
+	type $mol_button_minor__sub_bog_molefy_app_123 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_button_minor['sub'] >
 	>
-	type $mol_search__hint_bog_molefy_app_120 = $mol_type_enforce<
+	type $mol_search__hint_bog_molefy_app_124 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_search['hint'] >
 	>
-	type $mol_search__query_bog_molefy_app_121 = $mol_type_enforce<
+	type $mol_search__query_bog_molefy_app_125 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['query'] >
 		,
 		ReturnType< $mol_search['query'] >
 	>
-	type $mol_list__rows_bog_molefy_app_122 = $mol_type_enforce<
+	type $mol_list__rows_bog_molefy_app_126 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['found_rows'] >
 		,
 		ReturnType< $mol_list['rows'] >
 	>
-	type $bog_molefy_icon__name_bog_molefy_app_123 = $mol_type_enforce<
+	type $bog_molefy_icon__name_bog_molefy_app_127 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_icon'] >
 		,
 		ReturnType< $bog_molefy_icon['name'] >
 	>
-	type $bog_molefy_icon__style_bog_molefy_app_124 = $mol_type_enforce<
+	type $bog_molefy_icon__style_bog_molefy_app_128 = $mol_type_enforce<
 		({ 
 			'color': ReturnType< $bog_molefy_app['op_color'] >,
 		})  & ReturnType< $bog_molefy_icon['style'] >
 		,
 		ReturnType< $bog_molefy_icon['style'] >
 	>
-	type $mol_view__sub_bog_molefy_app_125 = $mol_type_enforce<
+	type $mol_view__sub_bog_molefy_app_129 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_view['sub'] >
 	>
-	type $bog_molefy_amount__attr_bog_molefy_app_126 = $mol_type_enforce<
+	type $bog_molefy_amount__attr_bog_molefy_app_130 = $mol_type_enforce<
 		({ 
 			'bog_molefy_app_negative': ReturnType< $bog_molefy_app['op_minus'] >,
 		})  & ReturnType< $bog_molefy_amount['attr'] >
 		,
 		ReturnType< $bog_molefy_amount['attr'] >
 	>
-	type $bog_molefy_amount__value_bog_molefy_app_127 = $mol_type_enforce<
+	type $bog_molefy_amount__value_bog_molefy_app_131 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_sum'] >
 		,
 		ReturnType< $bog_molefy_amount['value'] >
 	>
-	type $mol_view__event_bog_molefy_app_128 = $mol_type_enforce<
+	type $mol_view__event_bog_molefy_app_132 = $mol_type_enforce<
 		({ 
 			click( next?: ReturnType< $bog_molefy_app['close'] > ): ReturnType< $bog_molefy_app['close'] >,
 		}) 
 		,
 		ReturnType< $mol_view['event'] >
 	>
-	type $bog_molefy_book__store_bog_molefy_app_129 = $mol_type_enforce<
+	type $bog_molefy_book__store_bog_molefy_app_133 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['store'] >
 		,
 		ReturnType< $bog_molefy_book['store'] >
 	>
-	type $bog_molefy_book__store_bog_molefy_app_130 = $mol_type_enforce<
+	type $bog_molefy_book__store_bog_molefy_app_134 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['own_store'] >
 		,
 		ReturnType< $bog_molefy_book['store'] >
 	>
-	type $mol_page__title_bog_molefy_app_131 = $mol_type_enforce<
+	type $mol_page__title_bog_molefy_app_135 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_page['title'] >
 	>
-	type $mol_page__body_bog_molefy_app_132 = $mol_type_enforce<
+	type $mol_page__body_bog_molefy_app_136 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['wait_rows'] >
 		,
 		ReturnType< $mol_page['body'] >
 	>
-	type $mol_page__plugins_bog_molefy_app_133 = $mol_type_enforce<
+	type $mol_page__plugins_bog_molefy_app_137 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['plugins'] >
 	>
-	type $mol_page__title_bog_molefy_app_134 = $mol_type_enforce<
+	type $mol_page__title_bog_molefy_app_138 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_page['title'] >
 	>
-	type $mol_page__body_bog_molefy_app_135 = $mol_type_enforce<
+	type $mol_page__body_bog_molefy_app_139 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['body'] >
 	>
-	type $mol_page__title_bog_molefy_app_136 = $mol_type_enforce<
+	type $mol_page__title_bog_molefy_app_140 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_title'] >
 		,
 		ReturnType< $mol_page['title'] >
 	>
-	type $mol_page__attr_bog_molefy_app_137 = $mol_type_enforce<
+	type $mol_page__attr_bog_molefy_app_141 = $mol_type_enforce<
 		({ 
 			'bog_molefy_app_slide': ReturnType< $bog_molefy_app['slide'] >,
 			'bog_molefy_app_listed': ReturnType< $bog_molefy_app['listed'] >,
@@ -53024,122 +53444,127 @@ declare namespace $ {
 		,
 		ReturnType< $mol_page['attr'] >
 	>
-	type $mol_page__head_bog_molefy_app_138 = $mol_type_enforce<
+	type $mol_page__head_bog_molefy_app_142 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['head'] >
 	>
-	type $mol_page__plugins_bog_molefy_app_139 = $mol_type_enforce<
+	type $mol_page__plugins_bog_molefy_app_143 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['plugins'] >
 	>
-	type $mol_page__body_bog_molefy_app_140 = $mol_type_enforce<
+	type $mol_page__body_bog_molefy_app_144 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['main_body'] >
 		,
 		ReturnType< $mol_page['body'] >
 	>
-	type $mol_page__foot_bog_molefy_app_141 = $mol_type_enforce<
+	type $mol_page__foot_bog_molefy_app_145 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['foot'] >
 	>
-	type $mol_link__arg_bog_molefy_app_142 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_146 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_143 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_147 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['group_op_sub'] >
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $mol_page__title_bog_molefy_app_144 = $mol_type_enforce<
+	type $mol_page__title_bog_molefy_app_148 = $mol_type_enforce<
 		string
 		,
 		ReturnType< $mol_page['title'] >
 	>
-	type $mol_page__tools_bog_molefy_app_145 = $mol_type_enforce<
+	type $mol_page__tools_bog_molefy_app_149 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['tools'] >
 	>
-	type $mol_page__body_bog_molefy_app_146 = $mol_type_enforce<
+	type $mol_page__body_bog_molefy_app_150 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_page['body'] >
 	>
-	type $mol_link__arg_bog_molefy_app_147 = $mol_type_enforce<
+	type $mol_link__arg_bog_molefy_app_151 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['op_arg'] >
 		,
 		ReturnType< $mol_link['arg'] >
 	>
-	type $mol_link__sub_bog_molefy_app_148 = $mol_type_enforce<
+	type $mol_link__sub_bog_molefy_app_152 = $mol_type_enforce<
 		readonly(any)[]
 		,
 		ReturnType< $mol_link['sub'] >
 	>
-	type $bog_molefy_entry__book_bog_molefy_app_149 = $mol_type_enforce<
+	type $bog_molefy_entry__book_bog_molefy_app_153 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['Book'] >
 		,
 		ReturnType< $bog_molefy_entry['book'] >
 	>
-	type $bog_molefy_entry__id_bog_molefy_app_150 = $mol_type_enforce<
+	type $bog_molefy_entry__id_bog_molefy_app_154 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['entry_id'] >
 		,
 		ReturnType< $bog_molefy_entry['id'] >
 	>
-	type $bog_molefy_entry__kind_bog_molefy_app_151 = $mol_type_enforce<
+	type $bog_molefy_entry__kind_bog_molefy_app_155 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['entry_kind'] >
 		,
 		ReturnType< $bog_molefy_entry['kind'] >
 	>
-	type $bog_molefy_entry__category_bog_molefy_app_152 = $mol_type_enforce<
+	type $bog_molefy_entry__category_bog_molefy_app_156 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['entry_category'] >
 		,
 		ReturnType< $bog_molefy_entry['category'] >
 	>
-	type $bog_molefy_entry__account_bog_molefy_app_153 = $mol_type_enforce<
+	type $bog_molefy_entry__account_bog_molefy_app_157 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account'] >
 		,
 		ReturnType< $bog_molefy_entry['account'] >
 	>
-	type $bog_molefy_entry__close_bog_molefy_app_154 = $mol_type_enforce<
+	type $bog_molefy_entry__close_bog_molefy_app_158 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['close'] >
 		,
 		ReturnType< $bog_molefy_entry['close'] >
 	>
-	type $bog_molefy_settings__book_bog_molefy_app_155 = $mol_type_enforce<
+	type $bog_molefy_entry__flip_bog_molefy_app_159 = $mol_type_enforce<
+		ReturnType< $bog_molefy_app['entry_flip'] >
+		,
+		ReturnType< $bog_molefy_entry['flip'] >
+	>
+	type $bog_molefy_settings__book_bog_molefy_app_160 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['Book'] >
 		,
 		ReturnType< $bog_molefy_settings['book'] >
 	>
-	type $bog_molefy_settings__close_bog_molefy_app_156 = $mol_type_enforce<
+	type $bog_molefy_settings__close_bog_molefy_app_161 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['close'] >
 		,
 		ReturnType< $bog_molefy_settings['close'] >
 	>
-	type $bog_molefy_settings__leave_bog_molefy_app_157 = $mol_type_enforce<
+	type $bog_molefy_settings__leave_bog_molefy_app_162 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['leave'] >
 		,
 		ReturnType< $bog_molefy_settings['leave'] >
 	>
-	type $bog_molefy_settings__grant_bog_molefy_app_158 = $mol_type_enforce<
+	type $bog_molefy_settings__grant_bog_molefy_app_163 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['grant'] >
 		,
 		ReturnType< $bog_molefy_settings['grant'] >
 	>
-	type $bog_molefy_settings__own_bog_molefy_app_159 = $mol_type_enforce<
+	type $bog_molefy_settings__own_bog_molefy_app_164 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['own_enter'] >
 		,
 		ReturnType< $bog_molefy_settings['own'] >
 	>
-	type $bog_molefy_settings__account_key_bog_molefy_app_160 = $mol_type_enforce<
+	type $bog_molefy_settings__account_key_bog_molefy_app_165 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_key'] >
 		,
 		ReturnType< $bog_molefy_settings['account_key'] >
 	>
-	type $bog_molefy_settings__account_lord_bog_molefy_app_161 = $mol_type_enforce<
+	type $bog_molefy_settings__account_lord_bog_molefy_app_166 = $mol_type_enforce<
 		ReturnType< $bog_molefy_app['account_lord'] >
 		,
 		ReturnType< $bog_molefy_settings['account_lord'] >
@@ -53189,6 +53614,8 @@ declare namespace $ {
 		period( next?: string ): string
 		Period( ): $mol_switch
 		day( next?: string ): string
+		date_title( ): string
+		Date_title( ): $mol_view
 		Date( ): $mol_date
 		range_from( next?: string ): string
 		Range_from( ): $mol_date
@@ -53196,14 +53623,13 @@ declare namespace $ {
 		Range_till( ): $mol_date
 		range_fields( ): readonly(any)[]
 		Range( ): $mol_view
-		Status( ): $giper_baza_status
 		Theme_toggle( ): $bog_theme_toggle
 		Menu_tools( ): $mol_view
 		account_title( ): string
 		slide( next?: string ): string
 		listed( ): boolean
 		menu_toggle( next?: any ): any
-		Menu_icon( ): $mol_icon_filter
+		Menu_icon( ): $mol_icon_filter_outline
 		Menu_link( ): $mol_button_minor
 		Logo( ): $mol_image
 		Account_name_head( ): $mol_view
@@ -53258,7 +53684,7 @@ declare namespace $ {
 		sort_hint( ): string
 		sort_toggle( next?: any ): any
 		Sort_day_icon( ): $mol_icon_sort_calendar_descending
-		Sort_category_icon( ): $mol_icon_tag
+		Sort_category_icon( ): $mol_icon_tag_outline
 		sort_sub( ): readonly(any)[]
 		Sort( ): $mol_button_minor
 		balance_row( ): readonly(any)[]
@@ -53316,6 +53742,7 @@ declare namespace $ {
 		entry_kind( id: any): string
 		entry_category( id: any): string
 		account( ): string
+		entry_flip( id: any, next?: any ): any
 		grant( next?: any ): any
 		own_enter( next?: any ): any
 		account_key( ): string
@@ -53469,7 +53896,7 @@ declare namespace $.$$ {
         by_day(): boolean;
         sort_toggle(): void;
         sort_hint(): "По категориям" | "По дням";
-        sort_sub(): ($mol_icon_tag | $mol_icon_sort_calendar_descending)[];
+        sort_sub(): ($mol_icon_tag_outline | $mol_icon_sort_calendar_descending)[];
         balance_row(): ($mol_button_minor | $.$mol_link)[];
         groups(): Map<string, string[]>;
         group_total(id: string): number;
@@ -53502,6 +53929,7 @@ declare namespace $.$$ {
         op_title(id: string): string;
         op_sum(id: string): string;
         found_rows(): $.$mol_link[];
+        entry_flip(key: string, next?: Event | null): null;
         entry_kind(key: string): string;
         entry_id(key: string): string;
         entry_category(key: string): string;
