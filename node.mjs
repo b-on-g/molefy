@@ -28609,573 +28609,6 @@ var $;
 })($ || ($ = {}));
 
 ;
-	($.$mol_embed_native) = class $mol_embed_native extends ($.$mol_scroll) {
-		uri(next){
-			if(next !== undefined) return next;
-			return "about:config";
-		}
-		title(){
-			return "";
-		}
-		Fallback(){
-			const obj = new this.$.$mol_link();
-			(obj.uri) = () => ((this.uri()));
-			(obj.sub) = () => ([(this.title())]);
-			return obj;
-		}
-		uri_change(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		dom_name(){
-			return "iframe";
-		}
-		window(){
-			return null;
-		}
-		attr(){
-			return {...(super.attr()), "src": (this.uri())};
-		}
-		sub(){
-			return [(this.Fallback())];
-		}
-		message(){
-			return {"hashchange": (next) => (this.uri_change(next))};
-		}
-	};
-	($mol_mem(($.$mol_embed_native.prototype), "uri"));
-	($mol_mem(($.$mol_embed_native.prototype), "Fallback"));
-	($mol_mem(($.$mol_embed_native.prototype), "uri_change"));
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    function $mol_wait_timeout_async(timeout) {
-        const promise = new $mol_promise();
-        const task = new this.$mol_after_timeout(timeout, () => promise.done());
-        return Object.assign(promise, {
-            destructor: () => task.destructor()
-        });
-    }
-    $.$mol_wait_timeout_async = $mol_wait_timeout_async;
-    function $mol_wait_timeout(timeout) {
-        return this.$mol_wire_sync(this).$mol_wait_timeout_async(timeout);
-    }
-    $.$mol_wait_timeout = $mol_wait_timeout;
-})($ || ($ = {}));
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        class $mol_embed_native extends $.$mol_embed_native {
-            window() {
-                $mol_wire_solid();
-                this.uri_resource();
-                return $mol_wire_sync(this).load(this.dom_node_actual());
-            }
-            load(frame) {
-                return new Promise((done, fail) => {
-                    frame.onload = () => {
-                        try {
-                            if (frame.contentWindow.location.href === 'about:blank') {
-                                return;
-                            }
-                        }
-                        catch { }
-                        done(frame.contentWindow);
-                    };
-                    frame.onerror = (event) => {
-                        fail(typeof event === 'string' ? new Error(event) : event.error || event);
-                    };
-                });
-            }
-            uri_resource() {
-                return this.uri().replace(/#.*/, '');
-            }
-            message_listener() {
-                return new $mol_dom_listener($mol_dom_context, 'message', $mol_wire_async(this).message_receive);
-            }
-            sub_visible() {
-                this.window();
-                return super.sub_visible();
-            }
-            message_receive(event) {
-                if (!event)
-                    return;
-                if (event.source !== this.window())
-                    return;
-                if (!Array.isArray(event.data))
-                    return;
-                this.message()[event.data[0]]?.(event);
-            }
-            uri_change(event) {
-                this.$.$mol_wait_timeout(1000);
-                this.uri(event.data[1]);
-            }
-            auto() {
-                return [
-                    this.message_listener(),
-                    this.window(),
-                ];
-            }
-        }
-        __decorate([
-            $mol_mem
-        ], $mol_embed_native.prototype, "window", null);
-        __decorate([
-            $mol_mem
-        ], $mol_embed_native.prototype, "uri_resource", null);
-        __decorate([
-            $mol_mem
-        ], $mol_embed_native.prototype, "message_listener", null);
-        $$.$mol_embed_native = $mol_embed_native;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("mol/embed/native/native.view.css", "[mol_embed_native] {\n\tmin-width: 0;\n\tmin-height: 0;\n\tmax-width: 100%;\n\tmax-height: 100vh;\n\tobject-fit: cover;\n\tdisplay: flex;\n\tflex: 1 1 auto;\n\tobject-position: top left;\n\tborder-radius: var(--mol_gap_round);\n\taspect-ratio: 4/3;\n\tborder: none;\n}\n");
-})($ || ($ = {}));
-
-;
-	($.$mol_frame) = class $mol_frame extends ($.$mol_embed_native) {
-		allow(){
-			return "";
-		}
-		html(){
-			return null;
-		}
-		attr(){
-			return {
-				"tabindex": (this.tabindex()), 
-				"allow": (this.allow()), 
-				"src": (this.uri()), 
-				"srcdoc": (this.html())
-			};
-		}
-		fullscreen(){
-			return true;
-		}
-		accelerometer(){
-			return true;
-		}
-		autoplay(){
-			return true;
-		}
-		encription(){
-			return true;
-		}
-		gyroscope(){
-			return true;
-		}
-		pip(){
-			return true;
-		}
-		clipboard_read(){
-			return true;
-		}
-		clipboard_write(){
-			return true;
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        /**
-         * @see https://mol.hyoo.ru/#!section=demos/demo=mol_frame_demo
-         */
-        class $mol_frame extends $.$mol_frame {
-            window() {
-                // if( this.html() ) return ( this.dom_node() as HTMLIFrameElement ).contentWindow!
-                return super.window();
-            }
-            allow() {
-                return [
-                    ...this.fullscreen() ? ['fullscreen'] : [],
-                    ...this.accelerometer() ? ['accelerometer'] : [],
-                    ...this.autoplay() ? ['autoplay'] : [],
-                    ...this.encription() ? ['encrypted-media'] : [],
-                    ...this.gyroscope() ? ['gyroscope'] : [],
-                    ...this.pip() ? ['picture-in-picture'] : [],
-                    ...this.clipboard_read() ? [`clipboard-read ${this.uri()}`] : [],
-                    ...this.clipboard_write() ? [`clipboard-write ${this.uri()}`] : [],
-                ].join('; ');
-            }
-        }
-        $$.$mol_frame = $mol_frame;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_define($mol_frame, {
-        border: {
-            style: 'none',
-        },
-        maxHeight: $mol_style_unit.vh(100),
-    });
-})($ || ($ = {}));
-
-;
-	($.$giper_web_frame) = class $giper_web_frame extends ($.$mol_frame) {
-		uri(){
-			return "https://web.giper.dev/#mol_lights={lights}/current={current}/query={query}";
-		}
-		query(){
-			return "";
-		}
-	};
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    function parse(theme) {
-        if (theme === 'true')
-            return true;
-        if (theme === 'false')
-            return false;
-        return null;
-    }
-    // Get once because chrome switches to light on print
-    const base = $.$mol_media.match('(prefers-color-scheme: light)');
-    /**
-     * Switcher between light/dark themes (usually for `mol_theme_auto` plugin).
-     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_lights_demo
-     */
-    function $mol_lights(next) {
-        const arg = parse(this.$mol_state_arg.value('mol_lights'));
-        if (next === undefined) {
-            return arg ?? this.$mol_state_local.value('$mol_lights') ?? base;
-        }
-        else {
-            if (arg === null) {
-                this.$mol_state_local.value('$mol_lights', next === base ? null : next);
-            }
-            else {
-                this.$mol_state_arg.value('mol_lights', String(next));
-            }
-            return next;
-        }
-    }
-    $.$mol_lights = $mol_lights;
-})($ || ($ = {}));
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        class $giper_web_frame extends $.$giper_web_frame {
-            uri() {
-                return super.uri()
-                    .replace('{lights}', String(this.$.$mol_lights()))
-                    .replace('{query}', encodeURIComponent(this.query()))
-                    .replace('{current}', encodeURIComponent(this.$.$mol_state_arg.href().replace(/^https?:\/\/|\/?\??#.*$/, '')));
-            }
-        }
-        __decorate([
-            $mol_mem
-        ], $giper_web_frame.prototype, "uri", null);
-        $$.$giper_web_frame = $giper_web_frame;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("giper/web/frame/frame.view.css", "/* @keyframes giper_web_frame_show {\n\tfrom {\n\t\topacity: 0;\n\t}\n}\n\n[giper_web_frame] {\n\tanimation: 5s -1s ease-in giper_web_frame_show;\n} */\n");
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        $mol_style_define($giper_web_frame, {
-            flex: {
-                basis: '4rem',
-                shrink: 0,
-                grow: 0,
-            },
-        });
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-	($.$bog_dock_frame) = class $bog_dock_frame extends ($.$giper_web_frame) {
-		host(){
-			return "https://b-on-g.github.io/dock/";
-		}
-		lights(){
-			return true;
-		}
-		clipboard_read(){
-			return false;
-		}
-		clipboard_write(){
-			return false;
-		}
-	};
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        class $bog_dock_frame extends $.$bog_dock_frame {
-            lights() {
-                return this.$.$mol_lights();
-            }
-            uri() {
-                return super.uri()
-                    .replace(/^[^#]*/, this.host())
-                    .replace(/mol_lights=\w+/, `mol_lights=${this.lights()}`);
-            }
-        }
-        __decorate([
-            $mol_mem
-        ], $bog_dock_frame.prototype, "uri", null);
-        $$.$bog_dock_frame = $bog_dock_frame;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-	($.$bog_dock_side) = class $bog_dock_side extends ($.$mol_view) {
-		close(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Shade(){
-			const obj = new this.$.$mol_view();
-			(obj.event) = () => ({"click": (next) => (this.close(next))});
-			return obj;
-		}
-		lights(){
-			return true;
-		}
-		Frame(){
-			const obj = new this.$.$bog_dock_frame();
-			(obj.lights) = () => ((this.lights()));
-			return obj;
-		}
-		tab_hint(){
-			return (this.$.$mol_locale.text("$bog_dock_side_tab_hint"));
-		}
-		tab_expanded(){
-			return "false";
-		}
-		tab_grab(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		tab_move(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		tab_click(next){
-			if(next !== undefined) return next;
-			return null;
-		}
-		Tab(){
-			const obj = new this.$.$mol_view();
-			(obj.dom_name) = () => ("button");
-			(obj.attr) = () => ({
-				...(this.$.$mol_view.prototype.attr.call(obj)), 
-				"type": "button", 
-				"title": (this.tab_hint()), 
-				"aria-label": (this.tab_hint()), 
-				"aria-expanded": (this.tab_expanded())
-			});
-			(obj.event) = () => ({
-				"pointerdown": (next) => (this.tab_grab(next)), 
-				"pointermove": (next) => (this.tab_move(next)), 
-				"click": (next) => (this.tab_click(next))
-			});
-			return obj;
-		}
-		mode(){
-			return "none";
-		}
-		opened(next){
-			if(next !== undefined) return next;
-			return false;
-		}
-		attr(){
-			return {
-				...(super.attr()), 
-				"bog_dock_side_mode": (this.mode()), 
-				"bog_dock_side_opened": (this.opened())
-			};
-		}
-		sub(){
-			return [
-				(this.Shade()), 
-				(this.Frame()), 
-				(this.Tab())
-			];
-		}
-	};
-	($mol_mem(($.$bog_dock_side.prototype), "close"));
-	($mol_mem(($.$bog_dock_side.prototype), "Shade"));
-	($mol_mem(($.$bog_dock_side.prototype), "Frame"));
-	($mol_mem(($.$bog_dock_side.prototype), "tab_grab"));
-	($mol_mem(($.$bog_dock_side.prototype), "tab_move"));
-	($mol_mem(($.$bog_dock_side.prototype), "tab_click"));
-	($mol_mem(($.$bog_dock_side.prototype), "Tab"));
-	($mol_mem(($.$bog_dock_side.prototype), "opened"));
-
-
-;
-"use strict";
-
-
-;
-"use strict";
-var $;
-(function ($) {
-    var $$;
-    (function ($$) {
-        class $bog_dock_side extends $.$bog_dock_side {
-            static swipe_min = 16;
-            embedded() {
-                const win = this.$.$mol_dom_context;
-                return win.parent !== win.self;
-            }
-            popup() {
-                return Boolean(this.$.$mol_dom_context.opener);
-            }
-            mode() {
-                if (this.embedded() || this.popup())
-                    return 'none';
-                return this.$.$mol_media.match('(min-width: 60rem)') ? 'wide' : 'narrow';
-            }
-            used(next = false) {
-                return next;
-            }
-            opened(next = false) {
-                return next;
-            }
-            toggle(next) {
-                if (next)
-                    this.used(true);
-                this.opened(next);
-            }
-            close() {
-                this.toggle(false);
-                return null;
-            }
-            tab_expanded() {
-                return String(this.opened());
-            }
-            grab_x = 0;
-            swiped = false;
-            tab_grab(event) {
-                if (!event)
-                    return null;
-                this.grab_x = event.clientX;
-                this.swiped = false;
-                const node = event.currentTarget;
-                node?.setPointerCapture?.(event.pointerId);
-                return null;
-            }
-            tab_move(event) {
-                if (!event || !event.buttons || this.swiped)
-                    return null;
-                const shift = event.clientX - this.grab_x;
-                if (Math.abs(shift) < $bog_dock_side.swipe_min)
-                    return null;
-                this.swiped = true;
-                this.toggle(shift > 0);
-                return null;
-            }
-            tab_click(event) {
-                if (!event)
-                    return null;
-                if (this.swiped)
-                    this.swiped = false;
-                else
-                    this.toggle(!this.opened());
-                return null;
-            }
-            lights() {
-                const root = this.$.$mol_view.roots()[0];
-                const theme = root?.Theme?.() ?? root?.Theme_auto?.();
-                return theme?.is_light_now?.() ?? this.$.$mol_lights();
-            }
-            sub() {
-                const mode = this.mode();
-                if (mode === 'none')
-                    return [];
-                if (mode === 'wide')
-                    return [this.Frame()];
-                return [
-                    ...this.opened() ? [this.Shade()] : [],
-                    ...this.used() ? [this.Frame()] : [],
-                    this.Tab(),
-                ];
-            }
-        }
-        __decorate([
-            $mol_mem
-        ], $bog_dock_side.prototype, "mode", null);
-        __decorate([
-            $mol_mem
-        ], $bog_dock_side.prototype, "used", null);
-        __decorate([
-            $mol_mem
-        ], $bog_dock_side.prototype, "opened", null);
-        __decorate([
-            $mol_action
-        ], $bog_dock_side.prototype, "toggle", null);
-        $$.$bog_dock_side = $bog_dock_side;
-    })($$ = $.$$ || ($.$$ = {}));
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($) {
-    $mol_style_attach("bog/dock/side/side.view.css", "[bog_dock_side][mol_view_root] {\n\tdisplay: none;\n\tposition: fixed;\n\tz-index: 1;\n\ttop: 0;\n\tleft: 0;\n\twidth: 4rem;\n\theight: 100%;\n\ttransition: none;\n}\n\n[bog_dock_side][mol_view_root][bog_dock_side_mode=\"wide\"] {\n\tdisplay: flex;\n}\n\n[bog_dock_side_frame] {\n\twidth: 4rem;\n\theight: 100%;\n}\n\nbody:has( > [bog_dock_side_mode=\"wide\"] ) {\n\tpadding-left: 4rem;\n}\n\n[bog_dock_side][mol_view_root][bog_dock_side_mode=\"narrow\"] {\n\tdisplay: block;\n\tz-index: 100;\n\twidth: 0;\n\theight: 0;\n}\n\n[bog_dock_side_mode=\"narrow\"] > [bog_dock_side_shade] {\n\tposition: fixed;\n\tinset: 0;\n\tbackground: #00000059;\n}\n\n[bog_dock_side_mode=\"narrow\"] > [bog_dock_side_frame] {\n\tposition: fixed;\n\ttop: 0;\n\tleft: 0;\n\theight: 100dvh;\n\tvisibility: hidden;\n\ttransform: translateX( -100% );\n\ttransition: transform .2s ease-out, visibility .2s;\n}\n\n[bog_dock_side_mode=\"narrow\"][bog_dock_side_opened=\"true\"] > [bog_dock_side_frame] {\n\tvisibility: visible;\n\ttransform: none;\n\tbox-shadow: 0 0 1.5rem #00000033;\n}\n\n[bog_dock_side_tab] {\n\tposition: fixed;\n\ttop: 50%;\n\tleft: 0;\n\twidth: 1.25rem;\n\theight: 4rem;\n\tmargin: -2rem 0 0;\n\tpadding: 0;\n\tborder: none;\n\tbackground: none;\n\tcursor: pointer;\n\ttouch-action: none;\n\t-webkit-tap-highlight-color: transparent;\n\ttransition: left .2s ease-out;\n}\n\n[bog_dock_side_tab]::before {\n\tcontent: '';\n\twidth: 6px;\n\theight: 100%;\n\tborder-radius: 0 6px 6px 0;\n\tbackground: hsl( 26, 82%, 44% );\n\topacity: .75;\n}\n\n[bog_dock_side_opened=\"true\"] > [bog_dock_side_tab] {\n\tleft: 4rem;\n}\n\n@media print {\n\t[bog_dock_side][mol_view_root][bog_dock_side_mode] { display: none; }\n\tbody:has( > [bog_dock_side_mode=\"wide\"] ) { padding-left: 0; }\n}\n");
-})($ || ($ = {}));
-
-;
 "use strict";
 
 
@@ -29187,6 +28620,7 @@ var $;
     (function ($$) {
         class $bog_molefy_app extends $.$bog_molefy_app {
             auto() {
+                this.glance_keep();
                 this.own_store();
                 this.store();
                 this.lands_keep();
@@ -29239,7 +28673,81 @@ var $;
                 return this.own_store();
             }
             ready() {
-                return Boolean(this.store());
+                try {
+                    return Boolean(this.store());
+                }
+                catch (error) {
+                    if ($mol_promise_like(error) && this.glance_saved())
+                        return true;
+                    throw error;
+                }
+            }
+            glance_key() {
+                return [this.grant()?.pointer ?? '', this.account(), this.period(), ...this.range()].join(' ');
+            }
+            glance_saved(next) {
+                return this.$.$mol_state_local.value('bog_molefy_glance', next);
+            }
+            glance(field, fresh) {
+                try {
+                    return fresh();
+                }
+                catch (error) {
+                    const saved = this.glance_saved();
+                    if (!$mol_promise_like(error) || saved?.key !== this.glance_key())
+                        throw error;
+                    return saved[field];
+                }
+            }
+            glance_fresh() {
+                return {
+                    key: this.glance_key(),
+                    empty: this.Book().empty(),
+                    title: this.account_title_fresh(),
+                    currency: this.currency_fresh(),
+                    parts: this.parts_fresh(),
+                    income: this.income_fresh(),
+                    expense: this.expense_fresh(),
+                    balance: this.balance_sum_fresh(),
+                    minus: this.balance_minus_fresh(),
+                    budget: this.budget_fresh(),
+                };
+            }
+            glance_keep() {
+                try {
+                    const fresh = this.glance_fresh();
+                    if (!$mol_compare_deep(fresh, this.glance_saved()))
+                        this.glance_saved(fresh);
+                }
+                catch (error) {
+                    if (!$mol_promise_like(error))
+                        $mol_fail_log(error);
+                }
+                return null;
+            }
+            account_title() {
+                return this.glance('title', () => this.account_title_fresh());
+            }
+            currency() {
+                return this.glance('currency', () => this.currency_fresh());
+            }
+            parts() {
+                return this.glance('parts', () => this.parts_fresh());
+            }
+            income_text() {
+                return this.glance('income', () => this.income_fresh());
+            }
+            expense_text() {
+                return this.glance('expense', () => this.expense_fresh());
+            }
+            balance_sum() {
+                return this.glance('balance', () => this.balance_sum_fresh());
+            }
+            balance_minus() {
+                return this.glance('minus', () => this.balance_minus_fresh());
+            }
+            budget_text() {
+                return this.glance('budget', () => this.budget_fresh());
             }
             own_enter(key) {
                 if (key === undefined)
@@ -29261,12 +28769,14 @@ var $;
             }
             own_switch(key) {
                 this.mode('own');
+                this.glance_saved(null);
                 this.$.$giper_baza_auth.current($giper_baza_auth.from(key));
                 this.$.$mol_dom_context.location.reload();
             }
             leave() {
                 this.grant(null);
                 this.mode(null);
+                this.glance_saved(null);
                 this.close();
             }
             account_key() {
@@ -29304,7 +28814,7 @@ var $;
                 return [this.Main(), ...this.details()];
             }
             main_body() {
-                if (this.Book().empty())
+                if (this.glance('empty', () => this.Book().empty()))
                     return [this.Seed()];
                 if (this.listed())
                     return [this.Period_bar(), this.Balance_row(), this.Groups()];
@@ -29385,7 +28895,7 @@ var $;
                     category: category || null,
                 };
             }
-            account_title() {
+            account_title_fresh() {
                 return this.account_name(this.account());
             }
             account_current_icon() {
@@ -29412,7 +28922,7 @@ var $;
             account() {
                 return this.arg('account');
             }
-            currency() {
+            currency_fresh() {
                 return this.Book().accounts().get(this.account())?.cur ?? this.Book().currency();
             }
             money(cents) {
@@ -29501,7 +29011,7 @@ var $;
                 }
                 return sums;
             }
-            parts() {
+            parts_fresh() {
                 const sums = this.category_sums();
                 return [...this.Book().categories()]
                     .filter(([id, row]) => row.kind === 'out' && (!row.off || sums.has(id)))
@@ -29515,10 +29025,10 @@ var $;
                 }
                 return sum;
             }
-            income_text() {
+            income_fresh() {
                 return this.money(this.kind_sum('in'));
             }
-            expense_text() {
+            expense_fresh() {
                 return this.money(-this.kind_sum('out'));
             }
             carry() {
@@ -29531,13 +29041,13 @@ var $;
                     return book.balance([this.account(), till]);
                 return book.ops_between([from, till]).reduce((sum, [, op]) => sum + book.op_effect(op, this.account()), 0);
             }
-            balance_minus() {
+            balance_minus_fresh() {
                 return this.period_balance() < 0;
             }
-            balance_sum() {
+            balance_sum_fresh() {
                 return this.money(this.period_balance());
             }
-            budget_text() {
+            budget_fresh() {
                 const budget = $bog_molefy_cents(this.Book().setting('budget'));
                 if (!budget || this.period() !== 'month' || this.account())
                     return '';
@@ -29731,6 +29241,15 @@ var $;
             $mol_mem
         ], $bog_molefy_app.prototype, "repeats_start", null);
         __decorate([
+            $mol_mem
+        ], $bog_molefy_app.prototype, "glance_saved", null);
+        __decorate([
+            $mol_mem
+        ], $bog_molefy_app.prototype, "glance_fresh", null);
+        __decorate([
+            $mol_mem
+        ], $bog_molefy_app.prototype, "glance_keep", null);
+        __decorate([
             $mol_action
         ], $bog_molefy_app.prototype, "leave", null);
         __decorate([
@@ -29777,13 +29296,13 @@ var $;
         ], $bog_molefy_app.prototype, "category_sums", null);
         __decorate([
             $mol_mem
-        ], $bog_molefy_app.prototype, "parts", null);
+        ], $bog_molefy_app.prototype, "parts_fresh", null);
         __decorate([
             $mol_mem
         ], $bog_molefy_app.prototype, "period_balance", null);
         __decorate([
             $mol_mem
-        ], $bog_molefy_app.prototype, "budget_text", null);
+        ], $bog_molefy_app.prototype, "budget_fresh", null);
         __decorate([
             $mol_action
         ], $bog_molefy_app.prototype, "sort_toggle", null);

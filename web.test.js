@@ -7629,6 +7629,41 @@ var $;
 ;
 "use strict";
 var $;
+(function ($) {
+    function parse(theme) {
+        if (theme === 'true')
+            return true;
+        if (theme === 'false')
+            return false;
+        return null;
+    }
+    // Get once because chrome switches to light on print
+    const base = $.$mol_media.match('(prefers-color-scheme: light)');
+    /**
+     * Switcher between light/dark themes (usually for `mol_theme_auto` plugin).
+     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_lights_demo
+     */
+    function $mol_lights(next) {
+        const arg = parse(this.$mol_state_arg.value('mol_lights'));
+        if (next === undefined) {
+            return arg ?? this.$mol_state_local.value('$mol_lights') ?? base;
+        }
+        else {
+            if (arg === null) {
+                this.$mol_state_local.value('$mol_lights', next === base ? null : next);
+            }
+            else {
+                this.$mol_state_arg.value('mol_lights', String(next));
+            }
+            return next;
+        }
+    }
+    $.$mol_lights = $mol_lights;
+})($ || ($ = {}));
+
+;
+"use strict";
+var $;
 (function ($_1) {
     $mol_test({
         'system mode follows the device, not a light choice stored by another app'($) {
@@ -7739,71 +7774,6 @@ var $;
             $mol_assert_equal($bog_id_land_covers(land, master), true);
         },
     });
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($_1) {
-    $mol_test({
-        'frame opens own dock with lights, current app and query'($) {
-            const frame = $bog_dock_frame.make({
-                $,
-                query: () => 'a/b c',
-            });
-            const [host, hash] = frame.uri().split('#');
-            $mol_assert_equal(host, 'https://b-on-g.github.io/dock/');
-            $mol_assert_equal(hash.includes('query=a%2Fb%20c'), true);
-            $mol_assert_equal(hash.includes('{'), false);
-        },
-    });
-})($ || ($ = {}));
-
-;
-"use strict";
-var $;
-(function ($_1) {
-    var $$;
-    (function ($$) {
-        $mol_test({
-            'wide has bar, narrow has tab only, frame has nothing'($) {
-                const make = (wide, embedded) => $bog_dock_side.make({
-                    $: $.$mol_ambient({
-                        $mol_media: class extends $mol_media {
-                            static match() { return wide; }
-                        },
-                    }),
-                    embedded: () => embedded,
-                    popup: () => false,
-                });
-                const wide = make(true, false);
-                $mol_assert_equal(wide.sub(), [wide.Frame()]);
-                const narrow = make(false, false);
-                $mol_assert_equal(narrow.sub(), [narrow.Tab()]);
-                $mol_assert_equal(make(true, true).sub(), []);
-                $mol_assert_equal(make(false, true).sub(), []);
-            },
-            'tab opens by click and by swipe, click after swipe changes nothing'($) {
-                const side = $bog_dock_side.make({ $, mode: () => 'narrow' });
-                const pointer = (clientX) => ({ clientX, buttons: 1, pointerId: 1 });
-                const click = {};
-                side.tab_click(click);
-                $mol_assert_equal(side.sub(), [side.Shade(), side.Frame(), side.Tab()]);
-                side.close();
-                $mol_assert_equal(side.sub(), [side.Frame(), side.Tab()]);
-                side.tab_grab(pointer(2));
-                side.tab_move(pointer(10));
-                $mol_assert_equal(side.opened(), false);
-                side.tab_move(pointer(40));
-                side.tab_click(click);
-                $mol_assert_equal(side.opened(), true);
-                side.tab_grab(pointer(70));
-                side.tab_move(pointer(30));
-                side.tab_click(click);
-                $mol_assert_equal(side.opened(), false);
-            },
-        });
-    })($$ = $_1.$$ || ($_1.$$ = {}));
 })($ || ($ = {}));
 
 ;
@@ -8004,6 +7974,28 @@ var $;
             $mol_assert_equal(app.details(), [app.Entry('out::food')]);
             app.close();
             $mol_assert_equal(app.details(), []);
+        },
+        'money from last visit is shown while the book loads'($) {
+            const app = app_make($);
+            spend(app, 'out::', '300', 'food');
+            app.glance_keep();
+            const saved = app.glance_saved();
+            $mol_assert_equal(saved.balance, app.balance_sum());
+            const loading = () => { throw new Promise(() => { }); };
+            $mol_assert_equal(app.glance('balance', loading), saved.balance);
+            $mol_assert_equal(app.glance('parts', loading), saved.parts);
+            app.next();
+            let thrown = null;
+            try {
+                app.glance('balance', loading);
+            }
+            catch (error) {
+                thrown = error;
+            }
+            $mol_assert_equal($mol_promise_like(thrown), true);
+            app.prev();
+            app.leave();
+            $mol_assert_equal(app.glance_saved(), null);
         },
         'cleanup'($) {
             $.$mol_state_arg.dict({});

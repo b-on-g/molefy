@@ -46900,229 +46900,6 @@ declare namespace $ {
 }
 
 declare namespace $ {
-    function $mol_wait_timeout_async(this: $, timeout: number): Promise<void>;
-    function $mol_wait_timeout(this: $, timeout: number): void;
-}
-
-declare namespace $ {
-
-	type $mol_link__uri_mol_embed_native_1 = $mol_type_enforce<
-		ReturnType< $mol_embed_native['uri'] >
-		,
-		ReturnType< $mol_link['uri'] >
-	>
-	type $mol_link__sub_mol_embed_native_2 = $mol_type_enforce<
-		readonly(any)[]
-		,
-		ReturnType< $mol_link['sub'] >
-	>
-	export class $mol_embed_native extends $mol_scroll {
-		uri( next?: string ): string
-		title( ): string
-		Fallback( ): $mol_link
-		uri_change( next?: any ): any
-		dom_name( ): string
-		window( ): any
-		attr( ): ({ 
-			'src': ReturnType< $mol_embed_native['uri'] >,
-		})  & ReturnType< $mol_scroll['attr'] >
-		sub( ): readonly(any)[]
-		message( ): ({ 
-			hashchange( next?: ReturnType< $mol_embed_native['uri_change'] > ): ReturnType< $mol_embed_native['uri_change'] >,
-		}) 
-	}
-	
-}
-
-//# sourceMappingURL=native.view.tree.d.ts.map
-declare namespace $.$$ {
-    class $mol_embed_native extends $.$mol_embed_native {
-        window(): Window;
-        load(frame: HTMLIFrameElement): Promise<Window>;
-        uri_resource(): string;
-        message_listener(): $mol_dom_listener;
-        sub_visible(): readonly $mol_view_content[];
-        message_receive(event?: MessageEvent<[string, string]>): void;
-        uri_change(event: MessageEvent<[string, string]>): void;
-        auto(): ($mol_dom_listener | Window)[];
-    }
-}
-
-declare namespace $ {
-}
-
-declare namespace $ {
-
-	export class $mol_frame extends $mol_embed_native {
-		allow( ): string
-		html( ): any
-		attr( ): ({ 
-			'tabindex': ReturnType< $mol_frame['tabindex'] >,
-			'allow': ReturnType< $mol_frame['allow'] >,
-			'src': ReturnType< $mol_frame['uri'] >,
-			'srcdoc': ReturnType< $mol_frame['html'] >,
-		}) 
-		fullscreen( ): boolean
-		accelerometer( ): boolean
-		autoplay( ): boolean
-		encription( ): boolean
-		gyroscope( ): boolean
-		pip( ): boolean
-		clipboard_read( ): boolean
-		clipboard_write( ): boolean
-	}
-	
-}
-
-//# sourceMappingURL=frame.view.tree.d.ts.map
-declare namespace $.$$ {
-    /**
-     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_frame_demo
-     */
-    class $mol_frame extends $.$mol_frame {
-        window(): any;
-        allow(): string;
-    }
-}
-
-declare namespace $ {
-}
-
-declare namespace $ {
-    /**
-     * Switcher between light/dark themes (usually for `mol_theme_auto` plugin).
-     * @see https://mol.hyoo.ru/#!section=demos/demo=mol_lights_demo
-     */
-    function $mol_lights(this: $, next?: boolean): boolean;
-}
-
-declare namespace $ {
-
-	export class $giper_web_frame extends $mol_frame {
-		uri( ): string
-		query( ): string
-	}
-	
-}
-
-//# sourceMappingURL=frame.view.tree.d.ts.map
-declare namespace $.$$ {
-    class $giper_web_frame extends $.$giper_web_frame {
-        uri(): string;
-    }
-}
-
-declare namespace $ {
-}
-
-declare namespace $.$$ {
-}
-
-declare namespace $ {
-
-	export class $bog_dock_frame extends $giper_web_frame {
-		host( ): string
-		lights( ): boolean
-		clipboard_read( ): boolean
-		clipboard_write( ): boolean
-	}
-	
-}
-
-//# sourceMappingURL=frame.view.tree.d.ts.map
-declare namespace $.$$ {
-    class $bog_dock_frame extends $.$bog_dock_frame {
-        lights(): boolean;
-        uri(): string;
-    }
-}
-
-declare namespace $ {
-
-	type $mol_view__event_bog_dock_side_1 = $mol_type_enforce<
-		({ 
-			click( next?: ReturnType< $bog_dock_side['close'] > ): ReturnType< $bog_dock_side['close'] >,
-		}) 
-		,
-		ReturnType< $mol_view['event'] >
-	>
-	type $bog_dock_frame__lights_bog_dock_side_2 = $mol_type_enforce<
-		ReturnType< $bog_dock_side['lights'] >
-		,
-		ReturnType< $bog_dock_frame['lights'] >
-	>
-	type $mol_view__dom_name_bog_dock_side_3 = $mol_type_enforce<
-		string
-		,
-		ReturnType< $mol_view['dom_name'] >
-	>
-	type $mol_view__attr_bog_dock_side_4 = $mol_type_enforce<
-		({ 
-			'type': string,
-			'title': ReturnType< $bog_dock_side['tab_hint'] >,
-			'aria-label': ReturnType< $bog_dock_side['tab_hint'] >,
-			'aria-expanded': ReturnType< $bog_dock_side['tab_expanded'] >,
-		})  & ReturnType< $mol_view['attr'] >
-		,
-		ReturnType< $mol_view['attr'] >
-	>
-	type $mol_view__event_bog_dock_side_5 = $mol_type_enforce<
-		({ 
-			pointerdown( next?: ReturnType< $bog_dock_side['tab_grab'] > ): ReturnType< $bog_dock_side['tab_grab'] >,
-			pointermove( next?: ReturnType< $bog_dock_side['tab_move'] > ): ReturnType< $bog_dock_side['tab_move'] >,
-			click( next?: ReturnType< $bog_dock_side['tab_click'] > ): ReturnType< $bog_dock_side['tab_click'] >,
-		}) 
-		,
-		ReturnType< $mol_view['event'] >
-	>
-	export class $bog_dock_side extends $mol_view {
-		close( next?: any ): any
-		Shade( ): $mol_view
-		lights( ): boolean
-		Frame( ): $bog_dock_frame
-		tab_hint( ): string
-		tab_expanded( ): string
-		tab_grab( next?: any ): any
-		tab_move( next?: any ): any
-		tab_click( next?: any ): any
-		Tab( ): $mol_view
-		mode( ): string
-		opened( next?: boolean ): boolean
-		attr( ): ({ 
-			'bog_dock_side_mode': ReturnType< $bog_dock_side['mode'] >,
-			'bog_dock_side_opened': ReturnType< $bog_dock_side['opened'] >,
-		})  & ReturnType< $mol_view['attr'] >
-		sub( ): readonly(any)[]
-	}
-	
-}
-
-//# sourceMappingURL=side.view.tree.d.ts.map
-declare namespace $.$$ {
-    class $bog_dock_side extends $.$bog_dock_side {
-        static swipe_min: number;
-        embedded(): boolean;
-        popup(): boolean;
-        mode(): "none" | "wide" | "narrow";
-        used(next?: boolean): boolean;
-        opened(next?: boolean): boolean;
-        toggle(next: boolean): void;
-        close(): null;
-        tab_expanded(): string;
-        grab_x: number;
-        swiped: boolean;
-        tab_grab(event?: PointerEvent): null;
-        tab_move(event?: PointerEvent): null;
-        tab_click(event?: Event): null;
-        lights(): boolean;
-        sub(): ($mol_view | $.$bog_dock_frame)[];
-    }
-}
-
-declare namespace $ {
-}
-
-declare namespace $ {
 
 	type $mol_view__attr_bog_molefy_app_1 = $mol_type_enforce<
 		({ 
@@ -48183,6 +47960,20 @@ declare namespace $ {
 }
 
 //# sourceMappingURL=app.view.tree.d.ts.map
+declare namespace $ {
+    type $bog_molefy_app_glance = {
+        key: string;
+        empty: boolean;
+        title: string;
+        currency: string;
+        parts: $bog_molefy_ring_part[];
+        income: string;
+        expense: string;
+        balance: string;
+        minus: boolean;
+        budget: string;
+    };
+}
 declare namespace $.$$ {
     class $bog_molefy_app extends $.$bog_molefy_app {
         auto(): void;
@@ -48196,6 +47987,19 @@ declare namespace $.$$ {
         own_store(): $bog_molefy_store | null;
         store(): $bog_molefy_store | null;
         ready(): boolean;
+        glance_key(): string;
+        glance_saved(next?: $bog_molefy_app_glance | null): $bog_molefy_app_glance | null;
+        glance<Field extends keyof $bog_molefy_app_glance>(field: Field, fresh: () => $bog_molefy_app_glance[Field]): $bog_molefy_app_glance[Field];
+        glance_fresh(): $bog_molefy_app_glance;
+        glance_keep(): null;
+        account_title(): string;
+        currency(): string;
+        parts(): $bog_molefy_ring_part[];
+        income_text(): string;
+        expense_text(): string;
+        balance_sum(): string;
+        balance_minus(): boolean;
+        budget_text(): string;
         own_enter(key?: string): null;
         own_make(): void;
         own_switch(key: string): void;
@@ -48236,7 +48040,7 @@ declare namespace $.$$ {
             op: string | null;
             category: string | null;
         };
-        account_title(): string;
+        account_title_fresh(): string;
         account_current_icon(): string;
         account_current_balance(): string;
         account_pick_showed(next?: boolean): boolean;
@@ -48265,7 +48069,7 @@ declare namespace $.$$ {
             category: string | null;
         };
         account(): string;
-        currency(): string;
+        currency_fresh(): string;
         money(cents: number): string;
         period(next?: string): string;
         day(next?: string): string;
@@ -48284,20 +48088,20 @@ declare namespace $.$$ {
         ops(): [string, $bog_molefy_op][];
         op_value(op: $bog_molefy_op): number;
         category_sums(): Map<string, number>;
-        parts(): {
+        parts_fresh(): {
             id: string;
             name: string;
             icon: string;
             sum: number;
         }[];
         kind_sum(kind: $bog_molefy_kind): number;
-        income_text(): string;
-        expense_text(): string;
+        income_fresh(): string;
+        expense_fresh(): string;
         carry(): boolean;
         period_balance(): number;
-        balance_minus(): boolean;
-        balance_sum(): string;
-        budget_text(): string;
+        balance_minus_fresh(): boolean;
+        balance_sum_fresh(): string;
+        budget_fresh(): string;
         part_pick(id?: string): string;
         account_links(): $.$mol_link[];
         account_arg(id: string): {
